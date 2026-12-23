@@ -7,7 +7,7 @@ This roadmap organizes development into 8 incremental phases with explicit deliv
 ## Phase 1 — Project Foundation & Architecture (Current — Completed)
 **Goal:** Establish a reproducible, modular repository without premature implementation.
 
-- [x] Verify working directory (`C:\Users\mdabd\TrustRAG`), existing `venv` (Python 3.12.6), and Git installation
+- [x] Verify working directory (`D:\TrustRAG`, relocated from `C:\Users\mdabd\TrustRAG`), fresh `venv` (Python 3.12.6), and Git installation
 - [x] Create modular folder hierarchy for all research components
 - [x] Initialize local Git repository
 - [x] Author `.gitignore`, `.env.example`, `requirements.txt`, `configs/default.yaml`
