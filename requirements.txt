@@ -1,0 +1,59 @@
+# TrustRAG — Open-Source, Local-First Dependencies (Python 3.12 / Windows)
+# NOTE: Do NOT install until approved. All core dependencies are free & open-source.
+# Versions use lower bounds / compatible ranges to avoid premature lock conflicts.
+
+# --- Core Configuration & Utilities ---
+python-dotenv>=1.0.1
+pydantic>=2.7,<3.0
+pyyaml>=6.0.1
+tqdm>=4.66
+
+# --- Scientific Computing & Data Handling ---
+numpy>=1.26,<3.0
+scipy>=1.13
+pandas>=2.2
+scikit-learn>=1.5
+
+# --- Document Processing ---
+pypdf>=4.2
+python-docx>=1.1
+beautifulsoup4>=4.12
+lxml>=5.2
+# Optional faster/layout-aware PDF parser:
+# pymupdf>=1.24
+
+# --- Embeddings, Retrieval & Reranking (Local) ---
+torch>=2.3
+transformers>=4.42
+accelerate>=0.31
+sentence-transformers>=3.0
+faiss-cpu>=1.8
+rank-bm25>=0.2.2
+# Optional alternative local vector stores:
+# chromadb>=0.5
+# qdrant-client>=1.10
+
+# --- Local LLM Serving Client ---
+httpx>=0.27
+ollama>=0.3
+
+# --- NLP / Sentence & Claim Splitting ---
+nltk>=3.8.1
+# Optional heavier NLP pipeline:
+# spacy>=3.7
+
+# --- Visualization & Research Reporting ---
+matplotlib>=3.9
+seaborn>=0.13
+
+# --- Interactive Research UI ---
+streamlit>=1.36
+
+# --- Testing & Code Quality ---
+pytest>=8.2
+ruff>=0.5
+
+# --- Optional Experiment Tracking & Evaluation Extras ---
+# mlflow>=2.14
+# datasets>=2.20
+# ragas>=0.1.14  # Verify LLM-judge compatibility with local Ollama before enabling

@@ -1,0 +1,78 @@
+# TrustRAG Default Pipeline Configuration (Phase 1 template)
+# Values are initial design defaults — NOT tuned experimental results.
+
+project:
+  name: TrustRAG
+  seed: 42
+  mode: trustrag  # baseline | trustrag
+
+paths:
+  raw_data: data/raw
+  processed_data: data/processed
+  benchmarks: data/benchmarks
+  indices: data/indices
+  results: experiments/results
+
+document_processing:
+  chunk_strategy: recursive  # fixed | recursive | semantic
+  chunk_size: 512
+  chunk_overlap: 64
+
+retrieval:
+  strategy: hybrid  # dense | sparse | hybrid
+  embedding_model: BAAI/bge-small-en-v1.5
+  top_k_dense: 10
+  top_k_sparse: 10
+  top_k_fused: 8
+  rrf_k: 60
+  use_reranker: true
+  reranker_model: BAAI/bge-reranker-base
+  top_k_final: 5
+
+adaptive_retrieval:
+  enabled: true
+  max_rounds: 2
+  trigger_uncertainty_threshold: 0.55
+  expand_top_k_step: 5
+
+generation:
+  backend: ollama  # ollama | transformers
+  model: llama3.2:3b
+  temperature: 0.1
+  max_tokens: 512
+  require_inline_citations: true
+  consistency_samples: 1  # Increase (e.g., 3-5) for semantic entropy / self-consistency
+
+verification:
+  nli_model: MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli
+  entailment_threshold: 0.60
+  contradiction_threshold: 0.65
+  check_citations: true
+  check_conflicts: true
+
+uncertainty:
+  # Weights for initial heuristic composite uncertainty (to be calibrated in Phase 5)
+  weights:
+    retrieval: 0.25
+    semantic: 0.25
+    nli_verification: 0.30
+    conflict: 0.20
+  refusal_threshold: 0.55
+  min_evidence_score: 0.35
+  calibration_method: temperature  # none | temperature | platt | isotonic
+
+evaluation:
+  metrics:
+    - exact_match
+    - token_f1
+    - recall_at_k
+    - mrr
+    - faithfulness
+    - citation_precision
+    - citation_recall
+    - conflict_detection_f1
+    - auroc_hallucination
+    - ece
+    - brier_score
+    - selective_risk_aurc
+    - refusal_precision_recall
