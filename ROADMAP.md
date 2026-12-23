@@ -20,7 +20,7 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 
 ---
 
-## Phase 2A — Research Methodology & Hardware Configuration Upgrade (Current — Completed)
+## Phase 2A — Research Methodology & Hardware Configuration Upgrade (Completed)
 **Goal:** Align the repository with a rigorous, falsifiable, hardware-aware evaluation protocol *before* installing packages or writing pipeline code.
 
 - [x] Define project title, primary research question, and falsifiable hypotheses (non-novelty framed)
@@ -30,38 +30,50 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 - [x] Create hardware-aware CPU-only dependency installation plan ([docs/installation_plan.md](docs/installation_plan.md)) with runtime D-drive cache enforcement
 - [x] Create pilot benchmark plan ([docs/pilot_plan.md](docs/pilot_plan.md)) to measure speed, RAM, cache usage, and quality before full execution
 - [x] Create blank manual failure-analysis template for ~30 failed cases ([experiments/templates/](experiments/templates/))
-- [x] Keep dependencies uninstalled, models/Ollama un-downloaded, permanent OS settings untouched, and zero fabricated results
+- [x] Committed locally (`fe90ce5`)
 
-**Exit criteria:** Reviewed and approved research design, hardware/cache plan, and Phase 2B implementation plan. **Approval required before starting Phase 2B.**
+**Exit criteria:** Approved research design, hardware/cache plan, and Phase 2B implementation plan.
 
 ---
 
-## Phase 2B — Environment Bootstrap, Cache Enforcement & Core Baseline (Pending Approval)
+## Phase 2B — Environment Bootstrap, Cache Enforcement & Core Baseline (Completed)
 **Goal:** Install CPU-only dependencies safely with D-drive cache enforcement, stand up core schemas/config/utils, and build a tested Conventional RAG + Prompt-Based Abstention baseline.
 
-**Detailed Implementation Plan:**
-1. **Session-scoped cache enforcement:** Add `scripts/set_session_env.ps1` (process-scoped `HF_HOME`, `OLLAMA_MODELS`, `PIP_CACHE_DIR`, `TMP`, `TEMP`—no permanent OS edits) and `src/trustrag/utils/env.py` (loads `.env` and enforces/verifies cache env vars *before* any ML imports).
-2. **Approved dependency installation:** Execute [docs/installation_plan.md](docs/installation_plan.md) step-by-step in `D:\TrustRAG\venv`:
-   - Install **CPU-only PyTorch** first (`--index-url https://download.pytorch.org/whl/cpu`).
-   - Install core, retrieval, NLP, testing, and HTTP/Ollama Python packages with `PIP_CACHE_DIR`, `TMP`, and `TEMP` directed to `D:\TrustRAG_cache`.
-   - Record installed exact versions (`pip freeze`) in `experiments/artifacts/` (or lock reference).
-   - Verify `torch.cuda.is_available() == False`, cache paths resolve to `D:\TrustRAG_cache\*`, and `faiss-cpu` imports cleanly on Python 3.12.
-3. **Configuration, schemas, and utilities:**
-   - `src/trustrag/config.py` (Pydantic config loading `configs/default.yaml` + `.env` overrides + ablation configuration presets for all 6 configs).
-   - `src/trustrag/schemas.py` (`Document`, `Chunk`, `RetrievedChunk`, `BenchmarkExample`, `EvidenceCondition`, `Claim`, `ClaimVerification`, `ConflictPair`, `EvidenceSufficiencyResult`, `UncertaintyEstimate`, `TrustRAGResponse`, `ExperimentRecord`, `CheckpointState`).
-   - `src/trustrag/utils/` (structured logging, deterministic seeding, hardware/RAM profiler helper, atomic JSONL checkpoint writer & resumer).
-4. **Document processing:** `loaders.py` (TXT/MD/PDF/DOCX/HTML) and `chunker.py` (fixed/recursive chunking with deterministic IDs & metadata).
-5. **Sequential local model wrapper & dense retrieval:**
-   - Model lifecycle manager ensuring one heavy model occupies RAM at a time with explicit unload + `gc.collect()`.
-   - `src/trustrag/retrieval/dense.py` (`BAAI/bge-small-en-v1.5` + `faiss-cpu` with index save/load and NumPy cosine fallback).
-6. **Generation layer & baseline configs (Configs 1 & 2):**
-   - `src/trustrag/generation/llm_client.py` (Ollama adapter targeting `qwen2.5:1.5b` + explicit test-only mock client gated against experimental runs).
-   - `src/trustrag/generation/generator.py` (standard grounded prompt and explicit prompt-based abstention prompt).
-   - `src/trustrag/baselines/` implementing **Config 1: Conventional RAG** and **Config 2: Prompt-Based Abstention RAG** over fixed supplied contexts and retrieved contexts.
-7. **Unit tests (mock-based software verification only):** Tests for env/cache enforcement, config loading, checkpoint/resume round-trip, loaders/chunkers, dense index save/load, and Config 1 & 2 smoke paths.
-8. **Optional local Ollama setup (only when separately approved):** Verify `ollama` binary and pull `qwen2.5:1.5b` with `OLLAMA_MODELS=D:\TrustRAG_cache\ollama_models`.
+**Completed Work (Verified 2026-12-24):**
+- [x] **Session-scoped cache enforcement:** `scripts/set_session_env.ps1` and `src/trustrag/utils/env.py` (`bootstrap_cache_env`, `assert_caches_under_root`) enforcing `D:\TrustRAG_cache\*` with zero permanent OS changes.
+- [x] **Dependencies installed in `D:\TrustRAG\venv` (Python 3.12.6, 70 packages):** Locked in [experiments/artifacts/pip_freeze_phase2b.txt](experiments/artifacts/pip_freeze_phase2b.txt).
+  - Verified CPU-only PyTorch: **`torch==2.16.0+cpu`**, **`torch.cuda.is_available() == False`**.
+  - Verified retrieval/NLP/baseline stack including **`faiss-cpu==1.16.1`**, `sentence-transformers==6.3.0`, `transformers==5.27.1`, `rank-bm25==0.2.2`, `nltk==3.10.4`, `httpx==0.29.0`, `ollama==0.6.5`, `psutil==7.2.2`, `pytest==9.2.0`, `ruff==0.17.8`.
+  - Deferred: `streamlit` (Phase 8), `accelerate`, `matplotlib`/`seaborn` (Phase 7), `datasets`/`mlflow`/`ragas`.
+  - Cache & disk snapshot after install: `D:\TrustRAG_cache\pip` = 275.69 MB; `huggingface`, `ollama_models`, `tmp` = **0 MB** (no models downloaded); `venv` = 1.27 GB; `C:` free = 17.54 GB; `D:` free = 58.41 GB.
+- [x] **Core config, schemas & utilities:** `src/trustrag/config.py` (YAML + env overrides + 6-config presets `C1`–`C6` with `adaptive_retrieval.enabled = False`), `src/trustrag/schemas.py`, `src/trustrag/utils/logging_utils.py`, `seeding.py`, `profiling.py`, and atomic fsynced `checkpoint.py`.
+- [x] **Document processing & dense retrieval:** `loaders.py` (TXT/MD/PDF/DOCX/HTML), `chunker.py` (fixed/recursive), and `dense.py` (lazy `SentenceTransformerEmbedder` with `unload()` + `DenseRetriever` with `faiss-cpu` and exact NumPy cosine fallback).
+- [x] **LLM clients & controlled baselines (`C1` & `C2`):** `llm_client.py` (`OllamaClient` + strictly test-only `MockLLMClient` + `assert_not_mock_for_experiment` guard), `generator.py` (standard vs. abstention prompts, citation/abstention parsers), and `src/trustrag/baselines/conventional_rag.py`.
+- [x] **Automated tests & lint (`pyproject.toml` configured):** **`pytest -v`: `17 passed in 8.15s`**; **`ruff check src tests`: `All checks passed!`** (all tests use offline deterministic fixtures and test-only mocking; zero fabricated results).
 
-**Exit criteria:** Passing unit tests, verified CPU-only PyTorch and D-drive cache enforcement, reproducible checkpoint/resume test, and runnable Config 1 & Config 2 code (plus optional live Ollama smoke check).
+**Not done yet (by design, awaiting separate approval):**
+- [ ] Local Ollama application installation and pulling `qwen2.5:1.5b` into `D:\TrustRAG_cache\ollama_models`
+- [ ] Downloading Hugging Face models into `D:\TrustRAG_cache\huggingface`
+
+**Pre-restart note:** Live free RAM before restart was tight (`0.57–0.88 GB / 7.69 GB`). Restarting the laptop to clear background memory before real model loading is recommended.
+
+**Exit criteria:** Met — clean committed codebase, CPU-only PyTorch & FAISS verified, D-drive cache isolation verified, and passing unit/integration tests.
+
+---
+
+## Phase 2C — Post-Restart Resume & Pre-Phase-3 Verification (Next)
+**Goal:** Confirm clean hardware headroom and session environment after reboot before building Phase 3 or enabling local models.
+
+**Resume Checklist:**
+1. Open terminal in `D:\TrustRAG` (do not modify `C:\Users\mdabd\TrustRAG`).
+2. Dot-source session-scoped cache env: `. .\scripts\set_session_env.ps1`.
+3. Recheck free RAM (`Get-CimInstance Win32_OperatingSystem`) and free disk on `C:` and `D:`.
+4. Confirm repo health: `git status`, `git log -n 5 --oneline`, and quick smoke run `.\venv\Scripts\python.exe -m pytest`.
+5. **Decision gate (user approval required before downloading/installing):**
+   - Option A: Proceed straight to **Phase 3** (paired benchmark construction, BM25/hybrid retrieval & reranking code — zero model downloads needed yet).
+   - Option B: Separately approve Ollama setup + pulling `qwen2.5:1.5b` into `D:\TrustRAG_cache\ollama_models` for a live `C1`/`C2` baseline smoke check.
+
+**Exit criteria:** Healthy post-restart RAM headroom verified and approved path chosen (Phase 3 and/or live Ollama smoke test).
 
 ---
 
