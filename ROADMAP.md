@@ -1,151 +1,155 @@
 # TrustRAG Implementation Roadmap
 
-This roadmap organizes development into 8 incremental phases with explicit deliverables, evaluation checkpoints, and exit criteria. Each phase keeps the system runnable, testable, and comparable against the conventional RAG baseline.
+Project: **TrustRAG: A Controlled Evaluation of Evidence Verification and Uncertainty-Aware Abstention in Retrieval-Augmented Generation**
+
+Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and must not be modified).
 
 ---
 
-## Phase 1 — Project Foundation & Architecture (Current — Completed)
+## Phase 1 — Project Foundation & Architecture (Completed)
 **Goal:** Establish a reproducible, modular repository without premature implementation.
 
-- [x] Verify working directory (`D:\TrustRAG`, relocated from `C:\Users\mdabd\TrustRAG`), fresh `venv` (Python 3.12.6), and Git installation
+- [x] Verify working directory, `venv` (Python 3.12.6), and Git installation
 - [x] Create modular folder hierarchy for all research components
-- [x] Initialize local Git repository
-- [x] Author `.gitignore`, `.env.example`, `requirements.txt`, `configs/default.yaml`
-- [x] Author `README.md`, `docs/architecture.md`, `experiments/README.md`, and `ROADMAP.md`
-- [x] Propose free, open-source, local-first stack
+- [x] Initialize local Git repository (`75e8528`)
+- [x] Author initial `.gitignore`, `.env.example`, `requirements.txt`, `configs/default.yaml`
+- [x] Author initial `README.md`, `docs/architecture.md`, `experiments/README.md`, and `ROADMAP.md`
+- [x] Complete D-drive repository relocation and cache path commit (`95cf52f`)
 
-**Exit criteria:** Clean repository structure, approved dependency list ready for Phase 2.
+**Exit criteria:** Clean, committed D-drive repository structure.
 
 ---
 
-## Phase 2 — Environment Bootstrap & Conventional RAG Baseline
-**Goal:** Stand up core schemas, document ingestion, local vector retrieval, local LLM generation, and a clean conventional RAG baseline.
+## Phase 2A — Research Methodology & Hardware Configuration Upgrade (Current — Completed)
+**Goal:** Align the repository with a rigorous, falsifiable, hardware-aware evaluation protocol *before* installing packages or writing pipeline code.
+
+- [x] Define project title, primary research question, and falsifiable hypotheses (non-novelty framed)
+- [x] Verify related work references (`arXiv:2608.22228`, `arXiv:2609.37469`) before citing
+- [x] Author [RESEARCH_DESIGN.md](RESEARCH_DESIGN.md) covering paired stress testing (50 × 4 = 200 test cases), dev/test leakage prevention, 6 configurations (1,200 evaluations), separate adaptive retrieval track, metrics, paired bootstrap CIs, factual vs. evidence-supported correctness, limitations, and optional Colab execution
+- [x] Update `README.md`, `docs/architecture.md`, `configs/default.yaml`, `.env.example`, `.gitignore`, `experiments/README.md`, and `ROADMAP.md`
+- [x] Create hardware-aware CPU-only dependency installation plan ([docs/installation_plan.md](docs/installation_plan.md)) with runtime D-drive cache enforcement
+- [x] Create pilot benchmark plan ([docs/pilot_plan.md](docs/pilot_plan.md)) to measure speed, RAM, cache usage, and quality before full execution
+- [x] Create blank manual failure-analysis template for ~30 failed cases ([experiments/templates/](experiments/templates/))
+- [x] Keep dependencies uninstalled, models/Ollama un-downloaded, permanent OS settings untouched, and zero fabricated results
+
+**Exit criteria:** Reviewed and approved research design, hardware/cache plan, and Phase 2B implementation plan. **Approval required before starting Phase 2B.**
+
+---
+
+## Phase 2B — Environment Bootstrap, Cache Enforcement & Core Baseline (Pending Approval)
+**Goal:** Install CPU-only dependencies safely with D-drive cache enforcement, stand up core schemas/config/utils, and build a tested Conventional RAG + Prompt-Based Abstention baseline.
+
+**Detailed Implementation Plan:**
+1. **Session-scoped cache enforcement:** Add `scripts/set_session_env.ps1` (process-scoped `HF_HOME`, `OLLAMA_MODELS`, `PIP_CACHE_DIR`, `TMP`, `TEMP`—no permanent OS edits) and `src/trustrag/utils/env.py` (loads `.env` and enforces/verifies cache env vars *before* any ML imports).
+2. **Approved dependency installation:** Execute [docs/installation_plan.md](docs/installation_plan.md) step-by-step in `D:\TrustRAG\venv`:
+   - Install **CPU-only PyTorch** first (`--index-url https://download.pytorch.org/whl/cpu`).
+   - Install core, retrieval, NLP, testing, and HTTP/Ollama Python packages with `PIP_CACHE_DIR`, `TMP`, and `TEMP` directed to `D:\TrustRAG_cache`.
+   - Record installed exact versions (`pip freeze`) in `experiments/artifacts/` (or lock reference).
+   - Verify `torch.cuda.is_available() == False`, cache paths resolve to `D:\TrustRAG_cache\*`, and `faiss-cpu` imports cleanly on Python 3.12.
+3. **Configuration, schemas, and utilities:**
+   - `src/trustrag/config.py` (Pydantic config loading `configs/default.yaml` + `.env` overrides + ablation configuration presets for all 6 configs).
+   - `src/trustrag/schemas.py` (`Document`, `Chunk`, `RetrievedChunk`, `BenchmarkExample`, `EvidenceCondition`, `Claim`, `ClaimVerification`, `ConflictPair`, `EvidenceSufficiencyResult`, `UncertaintyEstimate`, `TrustRAGResponse`, `ExperimentRecord`, `CheckpointState`).
+   - `src/trustrag/utils/` (structured logging, deterministic seeding, hardware/RAM profiler helper, atomic JSONL checkpoint writer & resumer).
+4. **Document processing:** `loaders.py` (TXT/MD/PDF/DOCX/HTML) and `chunker.py` (fixed/recursive chunking with deterministic IDs & metadata).
+5. **Sequential local model wrapper & dense retrieval:**
+   - Model lifecycle manager ensuring one heavy model occupies RAM at a time with explicit unload + `gc.collect()`.
+   - `src/trustrag/retrieval/dense.py` (`BAAI/bge-small-en-v1.5` + `faiss-cpu` with index save/load and NumPy cosine fallback).
+6. **Generation layer & baseline configs (Configs 1 & 2):**
+   - `src/trustrag/generation/llm_client.py` (Ollama adapter targeting `qwen2.5:1.5b` + explicit test-only mock client gated against experimental runs).
+   - `src/trustrag/generation/generator.py` (standard grounded prompt and explicit prompt-based abstention prompt).
+   - `src/trustrag/baselines/` implementing **Config 1: Conventional RAG** and **Config 2: Prompt-Based Abstention RAG** over fixed supplied contexts and retrieved contexts.
+7. **Unit tests (mock-based software verification only):** Tests for env/cache enforcement, config loading, checkpoint/resume round-trip, loaders/chunkers, dense index save/load, and Config 1 & 2 smoke paths.
+8. **Optional local Ollama setup (only when separately approved):** Verify `ollama` binary and pull `qwen2.5:1.5b` with `OLLAMA_MODELS=D:\TrustRAG_cache\ollama_models`.
+
+**Exit criteria:** Passing unit tests, verified CPU-only PyTorch and D-drive cache enforcement, reproducible checkpoint/resume test, and runnable Config 1 & Config 2 code (plus optional live Ollama smoke check).
+
+---
+
+## Phase 3 — Paired Benchmark Construction, Hybrid Retrieval & Reranking
+**Goal:** Construct the leak-free dev and paired test benchmarks, and build sparse/hybrid/reranking retrieval for the separate adaptive/retrieval track.
 
 **Tasks:**
-1. Obtain approval and install core dependencies from `requirements.txt` into `venv`.
-2. Verify local LLM execution (Ollama server + lightweight open-weights model, or HF Transformers fallback) and document hardware specs (CPU/RAM/GPU).
-3. Implement `src/trustrag/config.py` (Pydantic config + `.env` overrides) and `src/trustrag/schemas.py` (`Document`, `Chunk`, `RetrievedChunk`, `Claim`, `VerificationResult`, `UncertaintyEstimate`, `TrustRAGResponse`).
-4. Implement `src/trustrag/utils/` (structured logging, deterministic seed helper, lightweight JSON/disk cache).
-5. Implement `src/trustrag/document_processing/` (`loaders.py` for PDF/TXT/MD/DOCX/HTML; `chunker.py` with fixed & recursive chunkers and rich metadata).
-6. Implement `src/trustrag/retrieval/dense.py` using `sentence-transformers` + `faiss-cpu` with index save/load.
-7. Implement `src/trustrag/generation/llm_client.py` (Ollama adapter + mocked client for tests) and `generator.py` (grounded prompting with chunk IDs).
-8. Implement `src/trustrag/baselines/` (simple retrieve-then-generate conventional RAG baseline).
-9. Add unit tests for loaders, chunkers, dense index round-trip, and baseline pipeline.
+1. Create **separate development set** (e.g., 15–20 base questions × 4 conditions = 60–80 cases) for threshold tuning and calibration, plus **50 base test questions × 4 conditions = 200 paired test cases** (`complete`, `partial`, `missing`, `contradictory`).
+2. Enforce identical question wording across all 4 conditions, control superficial cues (passage count, length, lexical overlap, position, entity salience), and verify zero base-question overlap between dev and test sets.
+3. Track lightweight benchmark annotations and manifests in Git under `data/benchmarks/`; exclude bulky source corpora.
+4. Implement `src/trustrag/retrieval/sparse.py` (BM25), `hybrid.py` (RRF / weighted fusion), and `reranker.py` (`cross-encoder/ms-marco-MiniLM-L-6-v2`), with sequential load/unload support.
+5. Add retrieval metrics (`Recall@k`, `MRR`, `nDCG@k`).
 
-**Exit criteria:** Reproducible end-to-end Conventional RAG run over a small sample corpus with saved config/seed and passing unit tests.
+**Exit criteria:** Audited, leak-free dev/test benchmark manifests with cue-control audit; tested hybrid + reranker modules.
 
 ---
 
-## Phase 3 — Hybrid Retrieval & Reranking
-**Goal:** Improve evidence recall and precision before adding verification.
+## Phase 4 — Evidence Sufficiency, Claim Verification, Conflict & Citation Checks
+**Goal:** Implement the modular verification components toggled across Configs 3–6.
 
 **Tasks:**
-1. Implement `src/trustrag/retrieval/sparse.py` (`rank-bm25` lexical retriever with index persistence).
-2. Implement `src/trustrag/retrieval/hybrid.py` (Reciprocal Rank Fusion and configurable weighted score fusion).
-3. Implement `src/trustrag/retrieval/reranker.py` (local cross-encoder reranking with `BAAI/bge-reranker-base` or lighter alternative).
-4. Add semantic chunking option to `chunker.py` if ablation warrants it.
-5. Add retrieval evaluation metrics (`Recall@k`, `MRR`, `nDCG@k`) to compare Dense vs. Sparse vs. Hybrid vs. Hybrid+Reranker.
+1. Implement **pre-generation evidence sufficiency checker** (coverage of question aspects, explicit answer-span/support signal, NLI/cross-encoder sufficiency score—explicitly referencing RINSE concepts without claiming novelty).
+2. Implement `claim_extractor.py` (deterministic sentence/clause splitting baseline + optional local decomposition).
+3. Implement `evidence_verifier.py` (`cross-encoder/nli-deberta-v3-small`, batched CPU scoring for claim–chunk entailment/neutral/contradiction).
+4. Implement `conflict_detector.py` (pairwise NLI contradiction scoring across supplied/retrieved passages with severity aggregation).
+5. Implement `citation_verifier.py` (inline chunk ID existence check + claim-to-cited-chunk entailment check).
+6. Add labeled unit-test fixtures covering supported, unsupported, mis-cited, partial, missing, and contradictory cases.
 
-**Exit criteria:** Retrieval ablation table logged in `experiments/results/` showing reproducible comparisons.
+**Exit criteria:** Independently toggleable verification modules (`evidence_sufficiency`, `claim_verification`, `contradiction_detection`) with passing unit tests.
 
 ---
 
-## Phase 4 — Evidence Verification, Conflict Detection & Citation Verification
-**Goal:** Detect hallucinations, unsupported statements, broken citations, and contradictory evidence.
+## Phase 5 — Uncertainty Estimation, Calibration & Selective Refusal
+**Goal:** Combine verification signals into a calibrated uncertainty score and deterministic abstention policy tuned strictly on the **development** set.
 
 **Tasks:**
-1. Implement `src/trustrag/verification/claim_extractor.py` (sentence/atomic claim decomposition with heuristic fallback and optional local LLM decomposition).
-2. Implement `src/trustrag/verification/evidence_verifier.py` (batched NLI entailment/neutral/contradiction scoring per `(claim, chunk)` pair using local DeBERTa NLI model).
-3. Implement `src/trustrag/verification/conflict_detector.py` (pairwise NLI contradiction matrix over top-k retrieved chunks with severity aggregation and conflicting snippet pairs).
-4. Implement `src/trustrag/verification/citation_verifier.py` (parse inline `[doc_id]`/`[chunk_id]` tags, check existence/mapping, and verify entailment of cited claims by cited chunks).
-5. Build a small, labeled unit-test fixture set covering supported, unsupported, hallucinated, mis-cited, and mutually contradicting passages.
+1. Implement `src/trustrag/uncertainty/estimator.py` (modular signals aligned with active verification toggles so ablations remove signals cleanly rather than leaving dead weight).
+2. Implement `src/trustrag/uncertainty/calibration.py` (temperature / Platt / isotonic scaling fit strictly on dev split; Brier score, ECE, reliability diagrams).
+3. Implement `src/trustrag/uncertainty/refusal.py` (`ANSWER`, `ANSWER_WITH_CAUTION`, `REFUSE_INSUFFICIENT_EVIDENCE`, `REFUSE_CONFLICTING_SOURCES` with explicit signal attribution).
+4. Freeze dev-tuned thresholds and weights in a versioned manifest under `experiments/configs/` before touching the test set.
 
-**Exit criteria:** Claim-level verification reports, conflict alerts, and citation precision/recall working end-to-end with unit tests.
+**Exit criteria:** Calibrated uncertainty estimator and frozen refusal thresholds validated on dev split only.
 
 ---
 
-## Phase 5 — Uncertainty Estimation, Calibration & Intelligent Refusal
-**Goal:** Quantify reliability rigorously and refuse to answer when evidence is inadequate or unreliable.
+## Phase 6 — Pilot Benchmark & Full TrustRAG Orchestration
+**Goal:** Validate actual hardware feasibility, latency, RAM, and output quality on a dev-set pilot **before** running the 1,200-evaluation test suite.
 
 **Tasks:**
-1. Implement `src/trustrag/uncertainty/estimator.py`:
-   - Retrieval uncertainty (normalized similarity gap, top-k score variance/entropy, low coverage penalty)
-   - Semantic/generation uncertainty (optional multi-sample self-consistency / embedding dispersion)
-   - Verification uncertainty (fraction of unsupported/contradicted claims, minimum entailment margin)
-   - Conflict uncertainty (aggregated inter-source contradiction score)
-   - Configurable composite uncertainty score + per-signal attribution
-2. Implement `src/trustrag/uncertainty/calibration.py`:
-   - Held-out calibration fitting (temperature scaling, Platt scaling, isotonic regression)
-   - Expected Calibration Error (ECE), Brier score, reliability diagram export
-3. Implement `src/trustrag/uncertainty/refusal.py`:
-   - Thresholded abstention policy (`ANSWER`, `ANSWER_WITH_CAUTION`, `REFUSE_INSUFFICIENT_EVIDENCE`, `REFUSE_CONFLICTING_SOURCES`)
-   - Human-readable refusal explanations citing the exact triggering signals.
+1. Implement `src/trustrag/pipeline.py` supporting both **fixed-context ablation mode** (Configs 1–6, identical supplied evidence) and **adaptive retrieval mode** (`adaptive.py`, separate evaluation track).
+2. Implement checkpointing & resumption per `(config_id, example_id)` with atomic JSONL writes.
+3. Execute [docs/pilot_plan.md](docs/pilot_plan.md) on a **dev-set subset** (never test set): measure stage-by-stage latency, peak RAM, cache footprint, interrupt/resume correctness, and qualitative output quality.
+4. Decide **Proceed locally** vs. **Adjust parameters/models** vs. **Run heavy batches on optional Google Colab**.
 
-**Exit criteria:** Calibrated uncertainty estimator and deterministic refusal policy validated on synthetic/held-out QA splits (including unanswerable and conflicting queries).
+**Exit criteria:** Logged pilot report with measured CPU/RAM/latency numbers and explicit go/adjust decision before full test run.
 
 ---
 
-## Phase 6 — Adaptive Retrieval & Full TrustRAG Orchestration
-**Goal:** Close the loop so uncertainty triggers targeted retrieval before refusing or answering.
-
-**Tasks:**
-1. Implement `src/trustrag/retrieval/adaptive.py`:
-   - Uncertainty-triggered retrieval loop bounded by `max_rounds`
-   - Strategies: expand `top_k`, switch/reweight sparse vs. dense, query reformulation/decomposition via local LLM
-   - Track per-round uncertainty trajectory and latency cost
-2. Implement `src/trustrag/pipeline.py` integrating ingestion/retrieval → adaptive loop → generation → verification → conflict & citation checks → uncertainty → refusal/response.
-3. Add latency/token/model-call telemetry per stage so accuracy–cost trade-offs are measurable.
-4. Write end-to-end integration tests using mocked LLM/NLI components and a smoke test with real local models.
-
-**Exit criteria:** Complete `TrustRAGPipeline` returning structured, inspectable `TrustRAGResponse` objects.
-
----
-
-## Phase 7 — Benchmarking, Ablations & Comparative Evaluation
-**Goal:** Rigorously compare TrustRAG against Conventional RAG using public, free benchmark datasets and controlled ablations.
-
-**Candidate Public Benchmarks (free, local-downloadable):**
-- **Answerable multi-hop / factoid QA:** HotpotQA (distractor dev subset), Natural Questions (subset), or SQuAD v2 (contains unanswerable questions!)
-- **Faithfulness / hallucination detection:** HaluEval (QA subset) or FEVER-style verification subset
-- **Conflicting sources:** Curated synthetic/modified contradiction test set derived from public QA passages (clearly documented as synthetic)
+## Phase 7 — Controlled 1,200-Evaluation Study, Separate Adaptive Track & Analysis
+**Goal:** Execute the full controlled study, statistical analysis, and manual failure analysis.
 
 **Tasks:**
 1. Implement `src/trustrag/evaluation/metrics.py`:
-   - Answer quality: Exact Match, Token F1
-   - Retrieval: Recall@k, MRR, nDCG@k
-   - Faithfulness & grounding: Supported-claim ratio, Citation Precision/Recall
-   - Conflict detection: Precision, Recall, F1
-   - Uncertainty & hallucination detection: AUROC, AUPRC, ECE, Brier score
-   - Selective QA & refusal: Risk-Coverage curve, AURC, Refusal Precision/Recall/F1
-   - Efficiency: Median/p95 latency per query, adaptive rounds triggered
-2. Implement `src/trustrag/evaluation/evaluator.py` and `experiments/scripts/` runners saving JSON/CSV outputs + plots.
-3. Execute controlled ablations (keeping corpus, seed, and LLM fixed):
-   - A0: Conventional Dense RAG baseline
-   - A1: + Hybrid retrieval & reranking
-   - A2: + Claim/NLI verification & citation checks
-   - A3: + Conflict detection
-   - A4: + Calibrated uncertainty & selective refusal
-   - A5: + Adaptive retrieval (full TrustRAG)
-4. Generate plots (reliability diagrams, risk-coverage curves, ablation bar charts) strictly from logged runs.
+   - Factual correctness vs. evidence-supported correctness (reported separately!)
+   - Answer accuracy (EM, Token F1, rubric-verified label)
+   - Unsupported claim rate & citation correctness
+   - Refusal precision, recall, F1 (by condition)
+   - Contradiction detection F1
+   - Calibration: Brier score, ECE
+   - Selective QA: Risk–coverage curve, AURC
+   - Efficiency: median/p95 latency, peak RAM, stage breakdown
+2. Implement **paired bootstrap CIs grouped by `base_question_id`** (e.g., 10,000 resamples).
+3. Run the **1,200 fixed-context test evaluations** (50 base × 4 conditions × 6 configs) with checkpointing/resumption, recording configs, seeds, model IDs, git commit, hardware specs, and raw predictions.
+4. Run the **separate adaptive retrieval experiment** (clearly separated table/section from fixed-context ablations).
+5. Complete **manual failure analysis** on ~30 failed cases using [experiments/templates/failure_analysis_template.csv](experiments/templates/failure_analysis_template.csv).
+6. Evaluate all falsifiable hypotheses objectively—report null, mixed, or unfavorable results transparently.
 
-**Exit criteria:** Reproducible experiment logs, summary tables, error analysis, and failure-mode documentation.
+**Exit criteria:** Complete raw predictions, reproducible manifests, bootstrap CIs, plots, failure analysis, and documented limitations.
 
 ---
 
-## Phase 8 — Interactive Research UI & Documentation Polish
-**Goal:** Build a transparent research demo and prepare final reporting assets.
+## Phase 8 — Interactive Research UI & Final Reporting
+**Goal:** Provide transparent inspection of results and code hygiene.
 
 **Tasks:**
-1. Implement `ui/app.py` (Streamlit):
-   - Local document upload & index build panel
-   - Side-by-side Conventional RAG vs. TrustRAG view
-   - Highlighted inline citations with linked source snippets
-   - Claim-level verification badges (`SUPPORTED`, `UNSUPPORTED`, `CONTRADICTED`)
-   - Inter-source conflict alert panel
-   - Uncertainty signal breakdown chart + refusal reason display
-   - Adaptive retrieval round trace
-2. Document setup, CLI usage, reproduction commands, and known limitations in `README.md`.
-3. Run final code quality checks (`ruff`, `pytest`).
+1. Implement `ui/app.py` (Streamlit) displaying side-by-side outputs, evidence condition, claim verification badges, conflict alerts, uncertainty breakdown, and refusal rationale.
+2. Polish final `README.md`, limitations, replication instructions, and optional Colab notebook.
+3. Run `ruff` and `pytest` across repository.
 
 ---
 
@@ -153,8 +157,11 @@ This roadmap organizes development into 8 incremental phases with explicit deliv
 
 | Risk | Mitigation |
 | --- | --- |
-| Windows CPU-only / limited VRAM slows NLI or LLM | Use compact quantized Ollama models (`1.5B–3B`), small embedding models (`bge-small`), batched NLI inference, and disk caching |
-| `faiss-cpu` / `torch` wheel conflicts on Python 3.12 | Pin compatible ranges, verify in `venv` step-by-step during Phase 2, keep `chromadb` / NumPy cosine fallback option |
-| LLM-judge evaluation requires expensive APIs | Rely on local NLI cross-encoders + deterministic metrics (`EM`, `F1`, `AUROC`, `ECE`, `AURC`) rather than paid judges |
-| Uncalibrated heuristic weights misclassify refusal | Fit calibration strictly on a held-out validation split before reporting test-set AURC/ECE |
-| Circularity in using the same model to generate and verify | Separate generation (causal LLM via Ollama) from verification (independent DeBERTa NLI encoder) |
+| 8 GB RAM exhaustion / disk thrashing on CPU | Sequential model loading with explicit unload/GC; compact initial models (`bge-small`, `MiniLM-L-6`, `deberta-v3-small`, `qwen2.5:1.5b`); pilot RAM gating; optional Google Colab |
+| C: drive space exhaustion from caches | Runtime-enforced `D:\TrustRAG_cache\*` vars (`HF_HOME`, `OLLAMA_MODELS`, `PIP_CACHE_DIR`, `TMP`, `TEMP`) in install, Ollama, and Python bootstrap |
+| Accidental CUDA PyTorch install | Install CPU-only PyTorch explicitly first via PyTorch CPU wheel index before other packages |
+| Dev/test leakage or superficial benchmark cues | Base-question-level split enforced programmatically; length/position/lexical/entity cue audit prior to test runs |
+| Slow CPU runtime for 1,200 evaluations | Pilot extrapolation first; checkpointing/resumption per record; optional Google Colab execution using identical configs |
+| Weak small-LLM instruction following (`qwen2.5:1.5b`) | Pilot quality check before full run; report model-capacity limitation honestly; optional larger model on Colab |
+| Accidental misuse of mock outputs | Mock client strictly flagged for tests only; runner refuses `mock` backend unless explicit test-only flag is passed |
+| Confirming expectations / cherry-picking | Pre-registered falsifiable hypotheses in [RESEARCH_DESIGN.md](RESEARCH_DESIGN.md); separate adaptive vs. fixed-context runs; paired bootstrap CIs |

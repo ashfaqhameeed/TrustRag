@@ -30,15 +30,32 @@ htmlcov/
 # Jupyter & notebooks
 .ipynb_checkpoints/
 
-# Local data, indices & downloaded models (keep .gitkeep files)
+# Local raw corpora, processed chunks & vector/BM25 indices (keep .gitkeep)
 data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
-data/benchmarks/*
-!data/benchmarks/.gitkeep
 data/indices/*
 !data/indices/.gitkeep
+
+# Benchmarks: TRACK lightweight annotations & manifests; EXCLUDE large datasets/archives
+data/benchmarks/*
+!data/benchmarks/.gitkeep
+!data/benchmarks/README.md
+!data/benchmarks/annotations/
+!data/benchmarks/dev/
+!data/benchmarks/test/
+!data/benchmarks/*.json
+!data/benchmarks/*.jsonl
+!data/benchmarks/*.csv
+data/benchmarks/**/*.parquet
+data/benchmarks/**/*.zip
+data/benchmarks/**/*.tar
+data/benchmarks/**/*.tar.gz
+data/benchmarks/**/*.gz
+data/benchmarks/large/
+
+# Caches, temporary files & model weights
 models/
 *.safetensors
 *.gguf
@@ -50,10 +67,19 @@ models/
 *.pkl
 .cache/
 hf_cache/
+TrustRAG_cache/
+tmp/
 
-# Experiment outputs (keep configs, scripts, and README tracked)
+# Experiment outputs:
+# - TRACK configs/, scripts/, templates/, and lightweight finalized artifacts/
+# - EXCLUDE bulky/in-progress results/, checkpoints/, logs, and scratch files
 experiments/results/*
 !experiments/results/.gitkeep
+experiments/artifacts/**/*.pt
+experiments/artifacts/**/*.pth
+experiments/artifacts/**/*.bin
+experiments/artifacts/**/*.pkl
+experiments/artifacts/**/*.parquet
 mlruns/
 *.log
 
