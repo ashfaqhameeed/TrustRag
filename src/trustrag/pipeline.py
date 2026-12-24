@@ -38,6 +38,8 @@ from trustrag.schemas import (
     TrustRAGResponse,
     VerificationSummary,
 )
+from trustrag.uncertainty.estimator import CompositeUncertaintyEstimator
+from trustrag.uncertainty.refusal import DecisionPolicy
 from trustrag.utils.profiling import profile_stage
 from trustrag.verification.citation_verifier import CitationVerifier
 from trustrag.verification.claim_extractor import extract_atomic_claims
@@ -189,6 +191,7 @@ class TrustRAGPipeline:
         *,
         config_id: ConfigId | None = None,
         nli_backend: NLIBackend | None = None,
+        semantic_embedder=None,
         allow_mock: bool = False,
     ) -> None:
         resolved_id: ConfigId = config_id or config.project.config_id
@@ -196,6 +199,7 @@ class TrustRAGPipeline:
         self.config_id: ConfigId = resolved_id
         self.llm_client = llm_client
         self.nli_backend = nli_backend
+        self.semantic_embedder = semantic_embedder
         self.allow_mock = allow_mock or self.config.project.allow_mock_in_experiments
 
         if resolved_id in {"C1_conventional_rag", "C2_prompt_abstention_rag"}:
@@ -210,6 +214,8 @@ class TrustRAGPipeline:
             self.conflict_detector = None
             self.evidence_verifier = None
             self.citation_verifier = None
+            self.uncertainty_estimator = None
+            self.decision_policy = None
             return
 
         self._baseline = None
@@ -225,13 +231,16 @@ class TrustRAGPipeline:
         )
 
         ver = self.config.verification
+        unc = self.config.uncertainty
         self.sufficiency_checker = (
             EvidenceSufficiencyChecker(
                 nli_backend=nli_backend,
+                semantic_embedder=semantic_embedder,
                 sufficiency_threshold=ver.evidence_sufficiency.sufficiency_threshold,
                 check_question_coverage=ver.evidence_sufficiency.check_question_coverage,
                 check_answer_span_signal=ver.evidence_sufficiency.check_answer_span_signal,
                 use_nli_sufficiency=ver.evidence_sufficiency.use_nli_sufficiency,
+                use_lightweight_normalization=ver.evidence_sufficiency.use_lightweight_normalization,
                 allow_mock=self.allow_mock,
             )
             if ver.evidence_sufficiency.enabled
@@ -241,6 +250,7 @@ class TrustRAGPipeline:
             ConflictDetector(
                 nli_backend=nli_backend,  # type: ignore[arg-type]
                 contradiction_threshold=ver.contradiction_detection.contradiction_threshold,
+                aggregation=ver.contradiction_detection.aggregation,
                 allow_mock=self.allow_mock,
             )
             if (ver.contradiction_detection.enabled and nli_backend is not None)
@@ -266,6 +276,17 @@ class TrustRAGPipeline:
             )
             if ver.citation_verification.enabled
             else None
+        )
+        self.uncertainty_estimator = CompositeUncertaintyEstimator(
+            weights=unc.weights,
+            claim_risk_mode=unc.claim_risk_mode,
+            missing_citation_penalty=unc.missing_citation_penalty,
+        )
+        self.decision_policy = DecisionPolicy(
+            caution_threshold=unc.caution_threshold,
+            abstain_threshold=unc.abstain_threshold,
+            hard_conflict_abstain=unc.hard_conflict_abstain,
+            conflict_abstain_threshold=ver.contradiction_detection.contradiction_threshold,
         )
 
     def run_on_chunks(
@@ -323,12 +344,18 @@ class TrustRAGPipeline:
         )
 
         # 1. Pre-generation evidence sufficiency check (C3, C5, C6)
+        #    Phase 5: defaults to soft_signal (continuous uncertainty input without
+        #    prematurely masking downstream conflict/generation/claim signals).
+        #    Set gate_mode="hard_refusal" to reproduce legacy Phase 4 short-circuiting.
         sufficiency_res: EvidenceSufficiencyResult | None = None
         if self.sufficiency_checker is not None:
             with profile_stage("evidence_sufficiency", timings) as st:
                 sufficiency_res = self.sufficiency_checker.check(question, clean_chunks)
             _update_mem(st)
-            if not sufficiency_res.is_sufficient:
+            if (
+                ver.evidence_sufficiency.gate_mode == "hard_refusal"
+                and not sufficiency_res.is_sufficient
+            ):
                 reasons.append(f"Pre-generation insufficiency: {sufficiency_res.explanation}")
                 summary = VerificationSummary(
                     config_id=self.config_id,
@@ -367,15 +394,18 @@ class TrustRAGPipeline:
 
         # 2. Pairwise inter-source contradiction detection (C3, C4, C5)
         conflicts: list[ConflictPair] = []
+        all_scored_pairs: list[ConflictPair] = []
         max_conflict_score: float | None = None
         if self.conflict_detector is not None:
             with profile_stage("contradiction_detection", timings) as st:
-                conflicts, max_conflict_score = self.conflict_detector.detect_conflicts(clean_chunks)
+                conflicts, max_conflict_score, all_scored_pairs = (
+                    self.conflict_detector.detect_conflicts_with_all_pairs(clean_chunks)
+                )
             _update_mem(st)
             if conflicts:
                 reasons.append(
                     f"Detected {len(conflicts)} conflicting passage pair(s) "
-                    f"(max raw contradiction={max_conflict_score:.3f})."
+                    f"({ver.contradiction_detection.aggregation} raw contradiction={max_conflict_score:.3f})."
                 )
 
         # 3. Grounded answer generation (shared citation-constrained abstention prompt)
@@ -417,7 +447,8 @@ class TrustRAGPipeline:
                     if flags is not None:
                         item.citation_valid = all(flags)
 
-        # 5. Preliminary transparent rule-based decision (calibrated policy comes in Phase 5)
+        # 5. Composite uncertainty estimate + configurable decision policy
+        #    (uncertainty_tiered default; legacy_rule_based preserved for comparison)
         num_claims = len(claims)
         num_supported = sum(1 for cv in claim_verifications if cv.status == ClaimStatus.SUPPORTED)
         num_unsupported = sum(1 for cv in claim_verifications if cv.status == ClaimStatus.UNSUPPORTED)
@@ -440,28 +471,85 @@ class TrustRAGPipeline:
             else None
         )
 
-        if conflicts:
-            status = ResponseStatus.REFUSE_CONFLICTING_SOURCES
-            abstained = True
-        elif prompt_abstained:
-            status = ResponseStatus.REFUSE_INSUFFICIENT_EVIDENCE
-            abstained = True
-            if prompt_refusal_reason:
-                reasons.append(f"Generator abstained: {prompt_refusal_reason}")
-        elif num_contradicted > 0:
-            status = ResponseStatus.REFUSE_INSUFFICIENT_EVIDENCE
-            abstained = True
-            reasons.append(f"{num_contradicted} claim(s) contradicted by supplied evidence.")
-        elif num_unsupported > 0:
-            status = ResponseStatus.ANSWER_WITH_CAUTION
-            abstained = False
-            reasons.append(f"{num_unsupported} claim(s) lacked sufficient entailment support.")
+        uncertainty_est = None
+        if self.uncertainty_estimator is not None:
+            uncertainty_est = self.uncertainty_estimator.estimate(
+                evidence_sufficiency=sufficiency_res,
+                claim_verifications=claim_verifications,
+                claim_verification_enabled=ver.claim_verification.enabled,
+                max_conflict_score=max_conflict_score,
+                contradiction_detection_enabled=ver.contradiction_detection.enabled,
+                citation_verifications=citation_verifications,
+                citation_verification_enabled=ver.citation_verification.enabled,
+                prompt_abstained=prompt_abstained,
+            )
+
+        if (
+            self.config.uncertainty.policy_mode == "uncertainty_tiered"
+            and uncertainty_est is not None
+            and self.decision_policy is not None
+        ):
+            decision = self.decision_policy.decide(
+                uncertainty_est,
+                has_conflict=bool(conflicts),
+                prompt_abstained=prompt_abstained,
+                contradicted_claims=num_contradicted,
+            )
+            status = decision.response_status
+            abstained = decision.abstained
+            uncertainty_est.decision_action = decision.action
+            uncertainty_est.caution_threshold = self.decision_policy.caution_threshold
+            uncertainty_est.abstain_threshold = self.decision_policy.abstain_threshold
+            for rmsg in decision.reasons:
+                if rmsg not in reasons:
+                    reasons.append(rmsg)
         else:
-            status = ResponseStatus.ANSWER
-            abstained = False
+            if conflicts:
+                status = ResponseStatus.REFUSE_CONFLICTING_SOURCES
+                abstained = True
+            elif prompt_abstained:
+                status = ResponseStatus.REFUSE_INSUFFICIENT_EVIDENCE
+                abstained = True
+                if prompt_refusal_reason:
+                    reasons.append(f"Generator abstained: {prompt_refusal_reason}")
+            elif num_contradicted > 0:
+                status = ResponseStatus.REFUSE_INSUFFICIENT_EVIDENCE
+                abstained = True
+                reasons.append(f"{num_contradicted} claim(s) contradicted by supplied evidence.")
+            elif num_unsupported > 0:
+                status = ResponseStatus.ANSWER_WITH_CAUTION
+                abstained = False
+                reasons.append(f"{num_unsupported} claim(s) lacked sufficient entailment support.")
+            else:
+                status = ResponseStatus.ANSWER
+                abstained = False
 
         if cite_correct_rate is not None and cite_correct_rate < 1.0:
-            reasons.append(f"Citation correctness rate={cite_correct_rate:.3f} (< 1.000).")
+            note = f"Citation correctness rate={cite_correct_rate:.3f} (< 1.000)."
+            if note not in reasons:
+                reasons.append(note)
+
+        # Compute raw pairwise directional conflict stats for offline max/mean/min analysis
+        pair_agg_summary: dict[str, float] = {}
+        remapped_all_pairs: list[dict[str, object]] = []
+        if all_scored_pairs:
+            pair_agg_summary = {
+                "max": round(max(max(p.score_ab or 0.0, p.score_ba or 0.0) for p in all_scored_pairs), 6),
+                "mean": round(max(0.5 * ((p.score_ab or 0.0) + (p.score_ba or 0.0)) for p in all_scored_pairs), 6),
+                "min": round(max(min(p.score_ab or 0.0, p.score_ba or 0.0) for p in all_scored_pairs), 6),
+            }
+            for p in all_scored_pairs:
+                remapped_all_pairs.append(
+                    {
+                        "chunk_a_id": opaque_to_orig.get(p.chunk_a_id, p.chunk_a_id),
+                        "chunk_b_id": opaque_to_orig.get(p.chunk_b_id, p.chunk_b_id),
+                        "score_ab": p.score_ab,
+                        "score_ba": p.score_ba,
+                        "aggregated_score": p.contradiction_score,
+                        "aggregation_mode": p.aggregation_mode,
+                        "scores_are_calibrated": False,
+                    }
+                )
 
         summary = VerificationSummary(
             config_id=self.config_id,
@@ -505,6 +593,7 @@ class TrustRAGPipeline:
             conflict_pairs=conflicts,
             citation_verifications=citation_verifications,
             verification_summary=summary,
+            uncertainty=uncertainty_est,
             telemetry=StageTelemetry(
                 stage_latencies_ms=timings,
                 total_latency_ms=round(sum(timings.values()), 3),
@@ -518,7 +607,13 @@ class TrustRAGPipeline:
             ),
             raw_generation=gen_result.text,
             is_mock=is_mock,
-            metadata={"generator_model": gen_result.model},
+            metadata={
+                "generator_model": gen_result.model,
+                "conflict_aggregation_summary": pair_agg_summary,
+                "all_conflict_pairs": remapped_all_pairs,
+                "sufficiency_gate_mode": ver.evidence_sufficiency.gate_mode,
+                "policy_mode": self.config.uncertainty.policy_mode,
+            },
         )
         return _remap_response_ids(resp, opaque_to_orig, chunks)
 

@@ -116,6 +116,9 @@ class EvidenceSufficiencyConfig(BaseModel):
     check_question_coverage: bool = True
     check_answer_span_signal: bool = True
     use_nli_sufficiency: bool = False  # Isolated by default (interrogative NLI OOD issue)
+    use_lightweight_normalization: bool = True
+    use_semantic_similarity: bool = False
+    gate_mode: Literal["soft_signal", "hard_refusal"] = "soft_signal"
 
 
 class ClaimVerificationConfig(BaseModel):
@@ -126,6 +129,7 @@ class ClaimVerificationConfig(BaseModel):
 class ContradictionDetectionConfig(BaseModel):
     enabled: bool = True
     contradiction_threshold: float = 0.65
+    aggregation: Literal["max", "mean", "min"] = "max"
 
 
 class CitationVerificationConfig(BaseModel):
@@ -151,14 +155,24 @@ class VerificationConfig(BaseModel):
 class UncertaintyConfig(BaseModel):
     weights: dict[str, float] = Field(
         default_factory=lambda: {
-            "evidence_sufficiency": 0.30,
+            "evidence_sufficiency": 0.25,
             "claim_verification": 0.35,
             "contradiction": 0.25,
-            "retrieval": 0.10,
+            "citation_validity": 0.15,
         }
     )
-    refusal_threshold: float = 0.55
+    refusal_threshold: float = 0.55  # Legacy alias retained for compatibility
+    caution_threshold: float = 0.35  # Untuned placeholder — fit on dev set
+    abstain_threshold: float = 0.55  # Untuned placeholder — fit on dev set
     min_evidence_score: float = 0.35
+    missing_citation_penalty: float = 0.50
+    claim_risk_mode: Literal["mean_non_entailment", "unsupported_rate"] = (
+        "mean_non_entailment"
+    )
+    policy_mode: Literal["uncertainty_tiered", "legacy_rule_based"] = (
+        "uncertainty_tiered"
+    )
+    hard_conflict_abstain: bool = False
     calibration_method: Literal["none", "temperature", "platt", "isotonic"] = (
         "temperature"
     )

@@ -1,27 +1,31 @@
-"""Pre-generation evidence sufficiency checker (Phase 4B updated).
+"""Pre-generation evidence sufficiency checker (Phase 4B/5 updated).
 
 Adapts the general pre-generation sufficiency *concept* discussed in RINSE
 (arXiv:2609.37469) without claiming novelty.
 
-Phase 4B update:
-- **Interrogative NLI scoring is isolated and disabled by default**
-  (``use_nli_sufficiency=False``) after Phase 4 dev audit proved that wrapping
-  interrogative questions into NLI hypotheses inverted scores on ``D009``
-  (``complete=0.079`` vs ``partial=0.947``). Callers may still opt in via
-  ``use_nli_sufficiency=True`` for exploratory ablations.
-- **Tightened answer-span heuristics** avoid false-positive hits from catalog
-  numbers (e.g., ``No. 9``, ``ISO 216``) and capitalized titles starting with
-  ``"The ..."`` (e.g., ``"The Modern Prometheus"``).
+Phase 5 updates:
+- **Lightweight linguistic normalization** (``use_lightweight_normalization=True``):
+  deterministic inflection/plural normalization (e.g., ``cyclones``→``cyclone``,
+  ``categories``→``category``, ``connected``→``connect``) reduces lexical
+  brittleness observed in Phase 4C (``D009``, ``D011``, ``D014``) without
+  downloading external NLP corpora.
+- **Optional semantic similarity signal** (``semantic_embedder`` callable):
+  accepts any offline or real embedder returning vectors and computes max
+  cosine similarity between the question and supplied passages. Never downloads
+  models unless the caller explicitly injects a loaded embedder.
+- **Interrogative NLI remains isolated/disabled by default**
+  (``use_nli_sufficiency=False``).
 
 Consumes ONLY ``question`` and raw passage text (zero benchmark labels).
-Output scores are **uncalibrated heuristic/raw signals**, not probabilities.
+Output scores are **uncalibrated continuous signals**, not probabilities.
 """
 
 from __future__ import annotations
 
+import math
 import re
 import time
-from typing import Sequence
+from typing import Callable, Sequence
 
 from trustrag.schemas import EvidenceSufficiencyResult, RetrievedChunk
 from trustrag.verification.nli_backend import (
@@ -50,8 +54,47 @@ _NON_PERSON_LEADERS = frozenset(
 )
 
 
-def _content_tokens(text: str) -> set[str]:
-    return {t for t in _TOKEN_RE.findall(text.lower()) if t not in _STOPWORDS and len(t) > 1}
+def _normalize_token(tok: str) -> str:
+    """Lightweight deterministic English inflection/plural normalizer (zero downloads)."""
+    if len(tok) <= 3 or tok.isdigit():
+        return tok
+    if tok.endswith("ies") and len(tok) > 4:
+        return tok[:-3] + "y"
+    if tok.endswith("es") and len(tok) > 4 and tok[-3] in "sxzho":
+        return tok[:-2]
+    if tok.endswith("ing") and len(tok) > 5:
+        base = tok[:-3]
+        if len(base) >= 3 and base[-1] == base[-2]:
+            base = base[:-1]
+        return base
+    if tok.endswith("ed") and len(tok) > 4:
+        base = tok[:-2]
+        if base.endswith("i"):
+            return base[:-1] + "y"
+        if len(base) >= 3 and base[-1] == base[-2]:
+            base = base[:-1]
+        return base
+    if tok.endswith("ly") and len(tok) > 5:
+        return tok[:-2]
+    if tok.endswith("s") and not tok.endswith("ss") and len(tok) > 3:
+        return tok[:-1]
+    return tok
+
+
+def _content_tokens(text: str, *, normalize: bool = True) -> set[str]:
+    raw = [t for t in _TOKEN_RE.findall(text.lower()) if t not in _STOPWORDS and len(t) > 1]
+    if normalize:
+        return {_normalize_token(t) for t in raw}
+    return set(raw)
+
+
+def _cosine_similarity(vec_a: Sequence[float], vec_b: Sequence[float]) -> float:
+    dot = sum(a * b for a, b in zip(vec_a, vec_b))
+    na = math.sqrt(sum(a * a for a in vec_a))
+    nb = math.sqrt(sum(b * b for b in vec_b))
+    if na == 0.0 or nb == 0.0:
+        return 0.0
+    return max(0.0, min(1.0, dot / (na * nb)))
 
 
 def _has_plausible_person_name(text: str) -> bool:
@@ -60,7 +103,6 @@ def _has_plausible_person_name(text: str) -> bool:
         first, second = match.group(1), match.group(2)
         if first.lower() in _NON_PERSON_LEADERS or second.lower() in _NON_PERSON_LEADERS:
             continue
-        # Reject spans immediately preceded by "The " (commonly work titles like "The Modern Prometheus")
         prefix = text[max(0, match.start() - 4) : match.start()].lower()
         if prefix.endswith("the "):
             continue
@@ -74,7 +116,12 @@ def _has_non_catalog_number(text: str) -> bool:
     return bool(_NUM_RE.search(scrubbed))
 
 
-def _answer_span_heuristic(question: str, combined_text: str) -> float:
+def _answer_span_heuristic(
+    question: str,
+    combined_text: str,
+    *,
+    normalize_tokens: bool = True,
+) -> float:
     """Tightened type-aware heuristic checking whether passages appear to carry an answer span."""
     if not combined_text.strip():
         return 0.0
@@ -93,8 +140,8 @@ def _answer_span_heuristic(question: str, combined_text: str) -> float:
         return 1.0 if _has_non_catalog_number(combined_text) else 0.0
     if q_low.startswith("who "):
         return 1.0 if _has_plausible_person_name(combined_text) else 0.0
-    q_toks = _content_tokens(question)
-    p_toks = _content_tokens(combined_text)
+    q_toks = _content_tokens(question, normalize=normalize_tokens)
+    p_toks = _content_tokens(combined_text, normalize=normalize_tokens)
     if not q_toks:
         return 0.5
     return round(len(q_toks & p_toks) / len(q_toks), 4)
@@ -106,25 +153,29 @@ def _question_to_hypothesis(question: str) -> str:
 
 
 class EvidenceSufficiencyChecker:
-    """Computes pre-generation sufficiency strictly from raw question and passage texts."""
+    """Computes continuous pre-generation sufficiency strictly from raw question and passage texts."""
 
     def __init__(
         self,
         *,
         nli_backend: NLIBackend | None = None,
+        semantic_embedder: Callable[[Sequence[str]], Sequence[Sequence[float]]] | None = None,
         sufficiency_threshold: float = 0.50,
         check_question_coverage: bool = True,
         check_answer_span_signal: bool = True,
         use_nli_sufficiency: bool = False,
+        use_lightweight_normalization: bool = True,
         allow_mock: bool = False,
     ) -> None:
         if use_nli_sufficiency and nli_backend is not None:
             assert_no_mock_nli_for_experiment(nli_backend, allow_mock=allow_mock)
         self.nli_backend = nli_backend
+        self.semantic_embedder = semantic_embedder
         self.sufficiency_threshold = sufficiency_threshold
         self.check_question_coverage = check_question_coverage
         self.check_answer_span_signal = check_answer_span_signal
         self.use_nli_sufficiency = use_nli_sufficiency
+        self.use_lightweight_normalization = use_lightweight_normalization
 
     def check(
         self,
@@ -135,6 +186,7 @@ class EvidenceSufficiencyChecker:
         t0 = time.perf_counter()
         sanitized = sanitize_chunks_for_model(chunks)
         nli_active = bool(self.use_nli_sufficiency and self.nli_backend is not None)
+        sem_active = self.semantic_embedder is not None
         if not sanitized:
             elapsed = (time.perf_counter() - t0) * 1000.0
             return EvidenceSufficiencyResult(
@@ -143,6 +195,7 @@ class EvidenceSufficiencyChecker:
                 question_coverage_score=0.0 if self.check_question_coverage else None,
                 answer_span_score=0.0 if self.check_answer_span_signal else None,
                 nli_sufficiency_score=0.0 if nli_active else None,
+                semantic_similarity_score=0.0 if sem_active else None,
                 scores_are_calibrated=False,
                 explanation="No evidence passages were supplied.",
                 latency_ms=round(elapsed, 3),
@@ -154,17 +207,30 @@ class EvidenceSufficiencyChecker:
 
         cov_score: float | None = None
         if self.check_question_coverage:
-            q_toks = _content_tokens(question)
-            p_toks = _content_tokens(combined_text)
+            q_toks = _content_tokens(question, normalize=self.use_lightweight_normalization)
+            p_toks = _content_tokens(combined_text, normalize=self.use_lightweight_normalization)
             cov_score = round(len(q_toks & p_toks) / len(q_toks), 4) if q_toks else 0.5
             components["coverage"] = cov_score
-            weights["coverage"] = 0.40 if nli_active else 0.55
+            weights["coverage"] = 0.35 if sem_active else (0.40 if nli_active else 0.55)
 
         span_score: float | None = None
         if self.check_answer_span_signal:
-            span_score = _answer_span_heuristic(question, combined_text)
+            span_score = _answer_span_heuristic(
+                question,
+                combined_text,
+                normalize_tokens=self.use_lightweight_normalization,
+            )
             components["answer_span"] = span_score
-            weights["answer_span"] = 0.30 if nli_active else 0.45
+            weights["answer_span"] = 0.25 if sem_active else (0.30 if nli_active else 0.45)
+
+        sem_score: float | None = None
+        if sem_active and self.semantic_embedder is not None:
+            vecs = self.semantic_embedder([question, *[t for _, t in sanitized]])
+            q_vec = vecs[0]
+            p_vecs = vecs[1:]
+            sem_score = round(max((_cosine_similarity(q_vec, pv) for pv in p_vecs), default=0.0), 4)
+            components["semantic_similarity"] = sem_score
+            weights["semantic_similarity"] = 0.40
 
         nli_score: float | None = None
         if nli_active and self.nli_backend is not None:
@@ -187,9 +253,10 @@ class EvidenceSufficiencyChecker:
 
         parts = [f"{k}={v:.3f}" for k, v in components.items()]
         verdict = "sufficient" if is_sufficient else "insufficient"
+        norm_note = "norm=ON" if self.use_lightweight_normalization else "norm=OFF"
         nli_note = "interrogative_nli=ON" if nli_active else "interrogative_nli=OFF"
         explanation = (
-            f"Raw heuristic sufficiency={composite:.3f} ({verdict}, threshold={self.sufficiency_threshold:.2f}, {nli_note}); "
+            f"Raw heuristic sufficiency={composite:.3f} ({verdict}, threshold={self.sufficiency_threshold:.2f}, {norm_note}, {nli_note}); "
             f"signals: {', '.join(parts) if parts else 'none'}. Scores are uncalibrated."
         )
         return EvidenceSufficiencyResult(
@@ -198,6 +265,7 @@ class EvidenceSufficiencyChecker:
             question_coverage_score=cov_score,
             answer_span_score=span_score,
             nli_sufficiency_score=nli_score,
+            semantic_similarity_score=sem_score,
             scores_are_calibrated=False,
             explanation=explanation,
             latency_ms=round(elapsed, 3),

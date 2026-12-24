@@ -190,16 +190,23 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 
 ---
 
-## Phase 5 — Uncertainty Estimation, Calibration & Selective Refusal
+## Phase 5 — Uncertainty Estimation, Calibration & Selective Refusal (Local Complete — Colab & Manual Review Pending)
 **Goal:** Combine verification signals into a calibrated uncertainty score and deterministic abstention policy tuned strictly on the **development** set.
 
-**Tasks:**
-1. Implement `src/trustrag/uncertainty/estimator.py` (modular signals aligned with active verification toggles so ablations remove signals cleanly rather than leaving dead weight).
-2. Implement `src/trustrag/uncertainty/calibration.py` (temperature / Platt / isotonic scaling fit strictly on dev split; Brier score, ECE, reliability diagrams).
-3. Implement `src/trustrag/uncertainty/refusal.py` (`ANSWER`, `ANSWER_WITH_CAUTION`, `REFUSE_INSUFFICIENT_EVIDENCE`, `REFUSE_CONFLICTING_SOURCES` with explicit signal attribution).
-4. Freeze dev-tuned thresholds and weights in a versioned manifest under `experiments/configs/` before touching the test set.
+**Completed Local Work (2026-12-25):**
+- [x] **Trailing citation fix (`src/trustrag/verification/claim_extractor.py`):** Removed `\[` from sentence-split lookahead, merged standalone citation-only lines back to the preceding sentence, and preserved invalid citation IDs (`[cb]`, `[3]`) for `CitationVerifier` to flag invalid while keeping literal placeholders rejected.
+- [x] **Continuous soft sufficiency gate + lexical normalization (`evidence_sufficiency.py`, `config.py`, `pipeline.py`):** Default `gate_mode="soft_signal"` prevents premature short-circuit masking while preserving `gate_mode="hard_refusal"` for comparison; added deterministic inflection/plural normalization (`use_lightweight_normalization=True`) and optional injected `semantic_embedder` cosine similarity (zero offline downloads).
+- [x] **Configurable bidirectional contradiction aggregation (`conflict_detector.py`):** Added `max` / `mean` / `min` modes preserving raw `score_ab`/`score_ba` on `ConflictPair` and per-case `conflict_aggregation_summary`.
+- [x] **Composite uncertainty estimator & tiered policy (`src/trustrag/uncertainty/estimator.py`, `refusal.py`):** Active-weight renormalization over `evidence_sufficiency`, `claim_verification`, `contradiction`, and `citation_validity` (zero dead weights in `C4`–`C6`); `ANSWER` / `ANSWER_WITH_CAUTION` / `ABSTAIN` tiers (`legacy_rule_based` preserved for comparison). Raw scores always tagged `scores_are_calibrated=False`.
+- [x] **Manual-review gate, calibrators & question-grouped CV (`src/trustrag/uncertainty/calibration.py`):** `require_manual_review_for_calibration()` blocks final fitting on `provisional_pending_manual_review` data or any `split != "dev"`. Added `IdentityUncalibrated`, `TemperatureScaler`, `PlattScaler`, `IsotonicCalibrator`, `make_question_grouped_folds()`, and `run_grouped_cv_calibration()` strictly separating policy selection from outer held-out validation.
+- [x] **Calibration & selective QA metrics (`src/trustrag/evaluation/calibration_metrics.py`):** Brier score, ECE + reliability bins, risk–coverage curve, AURC, answer accuracy, unsupported answer rate, false refusal rate, and refusal P/R/F1.
+- [x] **Phase 5 Colab notebook & contract tests:** Created [notebooks/TrustRAG_Phase5_Colab.ipynb](notebooks/TrustRAG_Phase5_Colab.ipynb) (dev `v1.1` only, `C1`/`C2` + unmasked `C3` feature collection, stops before calibrator fitting) and `tests/unit/test_phase5_uncertainty.py`; added Phase 5 notebook to `test_notebook_contracts.py`.
 
-**Exit criteria:** Calibrated uncertainty estimator and frozen refusal thresholds validated on dev split only.
+**Pending Before Final Calibrator Fit:**
+- [ ] Run [notebooks/TrustRAG_Phase5_Colab.ipynb](notebooks/TrustRAG_Phase5_Colab.ipynb) on Google Colab T4 to collect all `64` unmasked dev `v1.1` feature rows + `C1`/`C2` baseline outputs.
+- [ ] Complete mandatory manual review of dev benchmark annotations (`annotation_status="manually_reviewed"`) before fitting the final calibrator and freezing thresholds in `experiments/configs/`.
+
+**Exit criteria:** Local implementation, tests, lint, protected hashes, and rebuilt ZIP passing. **Stopped before GPU execution & calibration fitting.**
 
 ---
 

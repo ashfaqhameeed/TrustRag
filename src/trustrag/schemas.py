@@ -93,6 +93,7 @@ class EvidenceSufficiencyResult(BaseModel):
     question_coverage_score: float | None = None
     answer_span_score: float | None = None
     nli_sufficiency_score: float | None = None
+    semantic_similarity_score: float | None = None
     scores_are_calibrated: bool = False
     explanation: str = ""
     latency_ms: float = 0.0
@@ -131,6 +132,9 @@ class ConflictPair(BaseModel):
     chunk_a_id: str
     chunk_b_id: str
     contradiction_score: float
+    score_ab: float | None = None
+    score_ba: float | None = None
+    aggregation_mode: Literal["max", "mean", "min"] = "max"
     snippet_a: str = ""
     snippet_b: str = ""
     scores_are_calibrated: bool = False
@@ -179,6 +183,10 @@ class UncertaintyEstimate(BaseModel):
     active_weights: dict[str, float] = Field(default_factory=dict)
     raw_uncertainty: float = 0.0
     calibrated_confidence: float | None = None
+    scores_are_calibrated: bool = False
+    decision_action: Literal["ANSWER", "ANSWER_WITH_CAUTION", "ABSTAIN"] | None = None
+    caution_threshold: float | None = None
+    abstain_threshold: float | None = None
     trigger_reasons: list[str] = Field(default_factory=list)
 
 

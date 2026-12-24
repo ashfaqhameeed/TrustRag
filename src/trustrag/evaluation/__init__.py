@@ -11,6 +11,13 @@ from trustrag.evaluation.benchmark_validator import (
     validate_paired_benchmarks,
     validate_retrieval_corpus,
 )
+from trustrag.evaluation.calibration_metrics import (
+    compute_aurc,
+    compute_brier_score,
+    compute_ece,
+    compute_risk_coverage_curve,
+    compute_selective_qa_metrics,
+)
 from trustrag.evaluation.metrics import (
     evaluate_retrieval_run,
     ndcg_at_k,
@@ -30,6 +37,11 @@ __all__ = [
     "REQUIRED_CONDITIONS",
     "build_retrieval_corpus_from_examples",
     "check_opaque_id_leakage",
+    "compute_aurc",
+    "compute_brier_score",
+    "compute_ece",
+    "compute_risk_coverage_curve",
+    "compute_selective_qa_metrics",
     "evaluate_retrieval_run",
     "evaluate_sufficiency_on_dev",
     "inspect_citation_format",

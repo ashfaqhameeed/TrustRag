@@ -106,6 +106,10 @@ def _assert_zero_leakage(llm: MockLLMClient, nli: MockNLIBackend) -> None:
 
 def test_six_config_matrix_and_zero_label_leakage() -> None:
     cfg = load_config("configs/default.yaml", enforce_cache_env=False)
+    # Explicitly test preserved Phase 4 legacy hard-refusal & rule-based policy here;
+    # Phase 5 soft_signal + uncertainty_tiered policy is covered in test_phase5_uncertainty.py.
+    cfg.verification.evidence_sufficiency.gate_mode = "hard_refusal"
+    cfg.uncertainty.policy_mode = "legacy_rule_based"
 
     # C1 & C2 delegate cleanly to baseline
     for cid in ("C1_conventional_rag", "C2_prompt_abstention_rag"):
@@ -182,6 +186,7 @@ def test_six_config_matrix_and_zero_label_leakage() -> None:
 def test_opaque_ids_mask_condition_names_embedded_in_chunk_ids() -> None:
     """Regression: dev_D001_contradictory_p2_abc123 must NOT leak into LLM or NLI inputs."""
     cfg = load_config("configs/default.yaml", enforce_cache_env=False)
+    cfg.uncertainty.policy_mode = "legacy_rule_based"
     chunks = [
         RetrievedChunk(
             chunk=Chunk(

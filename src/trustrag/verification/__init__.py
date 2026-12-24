@@ -2,7 +2,11 @@
 
 from trustrag.verification.citation_verifier import CitationVerifier
 from trustrag.verification.claim_extractor import extract_atomic_claims
-from trustrag.verification.conflict_detector import ConflictDetector
+from trustrag.verification.conflict_detector import (
+    ConflictDetector,
+    ContradictionAggregation,
+    aggregate_directional_contradiction,
+)
 from trustrag.verification.evidence_sufficiency import EvidenceSufficiencyChecker
 from trustrag.verification.evidence_verifier import EvidenceVerifier
 from trustrag.verification.nli_backend import (
@@ -25,6 +29,7 @@ __all__ = [
     "CANDIDATE_NLI_MODELS",
     "CitationVerifier",
     "ConflictDetector",
+    "ContradictionAggregation",
     "EvidenceSufficiencyChecker",
     "EvidenceVerifier",
     "FORBIDDEN_LEAKAGE_KEYS",
@@ -34,6 +39,7 @@ __all__ = [
     "NLIScore",
     "NLI_SANITY_CHECKS",
     "assert_no_mock_nli_for_experiment",
+    "aggregate_directional_contradiction",
     "evaluate_nli_model_on_dev",
     "extract_atomic_claims",
     "run_nli_sanity_checks",

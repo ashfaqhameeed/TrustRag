@@ -1,6 +1,6 @@
 # TrustRAG: A Controlled Evaluation of Evidence Verification and Uncertainty-Aware Abstention in Retrieval-Augmented Generation
 
-> **Status:** Phase 1–4, **Phase 4B (Exploratory NLI Audit)**, and **Phase 4C (Real-Model Dev `v1.1` Verification Audit)** complete. Concrete `[c1]` citation prompts verified (`0` literal placeholders, `0` prefixed echoes across `120` runs); notebook contract bugs fixed & regression-tested; hard pre-gen sufficiency gate (`85%` abstention on `C3`/`C5`/`C6`) and `claim_extractor` trailing-citation bug documented for pre-Phase 5 correction. All benchmark cases remain **`provisional_pending_manual_review`**. Stopped before Phase 5.
+> **Status:** Phase 1–4C and **Phase 5 (Uncertainty Calibration & Intelligent Abstention — Local Implementation Complete)** done. Trailing-citation bug fixed, continuous soft sufficiency signal + lightweight normalization, `max`/`mean`/`min` bidirectional contradiction aggregation, active-weight composite uncertainty estimator, `ANSWER`/`CAUTION`/`ABSTAIN` policy, manual-review calibration gate, question-grouped CV, selective QA metrics, and `TrustRAG_Phase5_Colab.ipynb` ready. All benchmark cases remain **`provisional_pending_manual_review`**. Stopped before Phase 5 GPU feature collection & calibration fitting.
 
 TrustRAG is a modular, research-oriented, local-first framework for the **controlled empirical evaluation** of evidence verification, contradiction detection, and uncertainty-aware abstention in Retrieval-Augmented Generation (RAG).
 
@@ -62,7 +62,8 @@ TrustRAG/
 │   ├── TrustRAG_Phase3D_Colab.ipynb # Corrected Phase 3D T4 notebook (unique IDs, warmup, CUDA sync, provenance)
 │   ├── TrustRAG_Phase4_Colab.ipynb  # Phase 4 T4 notebook (dev-only NLI verification & C3-C6 smoke)
 │   ├── TrustRAG_Phase4B_Colab.ipynb # Phase 4B T4 notebook (sequential 3-model NLI comparison, dev v1.1)
-│   └── TrustRAG_Phase4C_Colab.ipynb # Phase 4C T4 notebook (citations, sufficiency & C1-C6, dev v1.1)
+│   ├── TrustRAG_Phase4C_Colab.ipynb # Phase 4C T4 notebook (citations, sufficiency & C1-C6, dev v1.1)
+│   └── TrustRAG_Phase5_Colab.ipynb  # Phase 5 T4 notebook (unmasked 64-case dev v1.1 feature collection)
 ├── scripts/                         # Session env & Colab ZIP export helpers
 ├── src/trustrag/                    # Modular Python package (scaffolding)
 ├── tests/                           # Unit & integration tests (mock LLM allowed here only)

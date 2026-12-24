@@ -61,13 +61,20 @@ def test_evaluate_sufficiency_on_dev_v1_1_offline() -> None:
     assert d004["partial"]["is_sufficient"] is False
     assert d004["missing"]["is_sufficient"] is False
 
-    # D009 has interrogative NLI disabled; lexical fallback still under-scores D009_complete
-    # (exact-token mismatch: "cyclones"/"Category 5" vs "cyclone"/"five"/"categories") —
-    # documented as an explicit diagnostic case for C3 vs C4 in Phase 4C.
-    d009 = {r["condition"]: r for r in summary["spotlight"]["D009"]}
+    # D009 has interrogative NLI disabled; Phase 4C raw un-normalized fallback scored 0.3636,
+    # whereas Phase 5 lightweight normalization raises D009_complete above 0.50.
+    checker_raw = EvidenceSufficiencyChecker(
+        use_nli_sufficiency=False,
+        use_lightweight_normalization=False,
+        sufficiency_threshold=0.50,
+    )
+    summary_raw, _ = evaluate_sufficiency_on_dev(checker_raw, v1_1)
+    d009_raw = {r["condition"]: r for r in summary_raw["spotlight"]["D009"]}
+    d009_norm = {r["condition"]: r for r in summary["spotlight"]["D009"]}
     assert all(r["nli_sufficiency_score"] is None for r in records)
-    assert d009["complete"]["score"] < 0.50
-    assert d009["partial"]["score"] < 0.50
+    assert d009_raw["complete"]["score"] < 0.50
+    assert d009_norm["complete"]["score"] > d009_raw["complete"]["score"]
+    assert d009_norm["complete"]["score"] >= 0.50
 
     # Overall untuned dev v1.1 ordering holds across conditions
     bc = summary["by_condition"]
