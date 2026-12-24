@@ -190,23 +190,23 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 
 ---
 
-## Phase 5 — Uncertainty Estimation, Calibration & Selective Refusal (Local Complete — Colab & Manual Review Pending)
+## Phase 5 — Uncertainty Estimation, Calibration & Selective Refusal (Feature Collection Audited — Manual Review Pending)
 **Goal:** Combine verification signals into a calibrated uncertainty score and deterministic abstention policy tuned strictly on the **development** set.
 
-**Completed Local Work (2026-12-25):**
+**Completed Local & T4 Feature Collection Work (2026-12-25):**
 - [x] **Trailing citation fix (`src/trustrag/verification/claim_extractor.py`):** Removed `\[` from sentence-split lookahead, merged standalone citation-only lines back to the preceding sentence, and preserved invalid citation IDs (`[cb]`, `[3]`) for `CitationVerifier` to flag invalid while keeping literal placeholders rejected.
 - [x] **Continuous soft sufficiency gate + lexical normalization (`evidence_sufficiency.py`, `config.py`, `pipeline.py`):** Default `gate_mode="soft_signal"` prevents premature short-circuit masking while preserving `gate_mode="hard_refusal"` for comparison; added deterministic inflection/plural normalization (`use_lightweight_normalization=True`) and optional injected `semantic_embedder` cosine similarity (zero offline downloads).
-- [x] **Configurable bidirectional contradiction aggregation (`conflict_detector.py`):** Added `max` / `mean` / `min` modes preserving raw `score_ab`/`score_ba` on `ConflictPair` and per-case `conflict_aggregation_summary`.
+- [x] **Configurable bidirectional contradiction aggregation (`conflict_detector.py`):** Added `max` / `mean` / `min` modes preserving raw `score_ab`/`score_ba` on `ConflictPair` and per-case `conflict_aggregation_summary` + `all_conflict_pairs`.
 - [x] **Composite uncertainty estimator & tiered policy (`src/trustrag/uncertainty/estimator.py`, `refusal.py`):** Active-weight renormalization over `evidence_sufficiency`, `claim_verification`, `contradiction`, and `citation_validity` (zero dead weights in `C4`–`C6`); `ANSWER` / `ANSWER_WITH_CAUTION` / `ABSTAIN` tiers (`legacy_rule_based` preserved for comparison). Raw scores always tagged `scores_are_calibrated=False`.
-- [x] **Manual-review gate, calibrators & question-grouped CV (`src/trustrag/uncertainty/calibration.py`):** `require_manual_review_for_calibration()` blocks final fitting on `provisional_pending_manual_review` data or any `split != "dev"`. Added `IdentityUncalibrated`, `TemperatureScaler`, `PlattScaler`, `IsotonicCalibrator`, `make_question_grouped_folds()`, and `run_grouped_cv_calibration()` strictly separating policy selection from outer held-out validation.
+- [x] **Manual-review gate, calibrators & question-grouped CV (`src/trustrag/uncertainty/calibration.py`):** `require_manual_review_for_calibration()` blocks final fitting on `provisional_pending_manual_review` data or any `split != "dev"`. Added `IdentityUncalibrated`, `TemperatureScaler`, `PlattScaler`, `IsotonicCalibrator`, `make_question_grouped_folds()`, and `run_grouped_cv_calibration()` strictly separating policy selection from outer held-out validation with distinct targets (`evidence_supported_correct`, `factual_correct`, `appropriate_abstention`).
 - [x] **Calibration & selective QA metrics (`src/trustrag/evaluation/calibration_metrics.py`):** Brier score, ECE + reliability bins, risk–coverage curve, AURC, answer accuracy, unsupported answer rate, false refusal rate, and refusal P/R/F1.
-- [x] **Phase 5 Colab notebook & contract tests:** Created [notebooks/TrustRAG_Phase5_Colab.ipynb](notebooks/TrustRAG_Phase5_Colab.ipynb) (dev `v1.1` only, `C1`/`C2` + unmasked `C3` feature collection, stops before calibrator fitting) and `tests/unit/test_phase5_uncertainty.py`; added Phase 5 notebook to `test_notebook_contracts.py`.
+- [x] **Real-model T4 dev `v1.1` feature collection & audit (`192` genuine runs):** Validated unmodified `phase5_dev_v1_1_summary.json`, `phase5_dev_v1_1_c1_c2.jsonl` (`128` rows), and `phase5_dev_v1_1_features.jsonl` (`64` rows, `0` leaks, `calibration_fitted: false`, peak CUDA `3,818.3 MB`). Audited in [experiments/artifacts/phase5_feature_collection_report.md](experiments/artifacts/phase5_feature_collection_report.md): `0/16` false refusals on `complete` (vs `3/5` in Phase 4C); trailing-citation fix verified (`50/64` checked, `14/14` zeros explained by `9` prompt abstentions + `5` uncited outputs, `0` dropped tags); linear dilution diagnosed on `contradictory` (`15/16` NLI-detected yet only `1/16` abstained under untuned `hard_conflict_abstain=False`, `mean`/`min >= 0.65` F1=`0.8824` vs `max` `0.7895`).
+- [x] **64-case manual dev review worksheet:** Generated `data/benchmarks/dev/dev_v1_1_manual_review_worksheet.csv` (all `16` base questions / `64` cases kept `provisional_pending_manual_review` with blank reviewer fields for factual, evidence-support, and abstention labels).
 
 **Pending Before Final Calibrator Fit:**
-- [ ] Run [notebooks/TrustRAG_Phase5_Colab.ipynb](notebooks/TrustRAG_Phase5_Colab.ipynb) on Google Colab T4 to collect all `64` unmasked dev `v1.1` feature rows + `C1`/`C2` baseline outputs.
-- [ ] Complete mandatory manual review of dev benchmark annotations (`annotation_status="manually_reviewed"`) before fitting the final calibrator and freezing thresholds in `experiments/configs/`.
+- [ ] Complete human verification in `data/benchmarks/dev/dev_v1_1_manual_review_worksheet.csv` and create a manually-reviewed dev benchmark file before fitting the final calibrator and freezing thresholds in `experiments/configs/` (evaluating `hard_conflict_abstain` / conflict interaction + `mean`/`min` vs `max` aggregation inside question-grouped CV).
 
-**Exit criteria:** Local implementation, tests, lint, protected hashes, and rebuilt ZIP passing. **Stopped before GPU execution & calibration fitting.**
+**Exit criteria:** Feature collection audited, report & manual review worksheet saved, tests/lint/hashes/ZIP green. **Stopped before calibration fitting.**
 
 ---
 

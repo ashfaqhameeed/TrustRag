@@ -1,6 +1,6 @@
 # TrustRAG: A Controlled Evaluation of Evidence Verification and Uncertainty-Aware Abstention in Retrieval-Augmented Generation
 
-> **Status:** Phase 1–4C and **Phase 5 (Uncertainty Calibration & Intelligent Abstention — Local Implementation Complete)** done. Trailing-citation bug fixed, continuous soft sufficiency signal + lightweight normalization, `max`/`mean`/`min` bidirectional contradiction aggregation, active-weight composite uncertainty estimator, `ANSWER`/`CAUTION`/`ABSTAIN` policy, manual-review calibration gate, question-grouped CV, selective QA metrics, and `TrustRAG_Phase5_Colab.ipynb` ready. All benchmark cases remain **`provisional_pending_manual_review`**. Stopped before Phase 5 GPU feature collection & calibration fitting.
+> **Status:** Phase 1–4C and **Phase 5 Dev `v1.1` Feature Collection (`192` genuine T4 runs)** audited & archived; `64`-case manual dev annotation review worksheet generated (`dev_v1_1_manual_review_worksheet.csv`). Trailing-citation fix verified live (`50/64` checked, `0` dropped trailing tags, `0/16` false refusals on `complete`); linear conflict dilution diagnosed for calibration. All benchmark cases remain **`provisional_pending_manual_review`**. Stopped before manual review & calibration fitting.
 
 TrustRAG is a modular, research-oriented, local-first framework for the **controlled empirical evaluation** of evidence verification, contradiction detection, and uncertainty-aware abstention in Retrieval-Augmented Generation (RAG).
 
