@@ -48,7 +48,14 @@ def test_assert_caches_under_root_fails_outside_root(
         assert_caches_under_root(tmp_path / "allowed")
 
 
-def test_load_default_yaml_preserves_phase2a_hardware_and_methodology() -> None:
+def test_load_default_yaml_preserves_phase2a_hardware_and_methodology(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("TRUSTRAG_DEVICE", raising=False)
+    monkeypatch.delenv("TRUSTRAG_EXECUTION_BACKEND", raising=False)
+    monkeypatch.delenv("TRUSTRAG_LLM_BACKEND", raising=False)
+    monkeypatch.delenv("TRUSTRAG_LLM_MODEL", raising=False)
+    monkeypatch.delenv("TRUSTRAG_LLM_DTYPE", raising=False)
     cfg = load_config("configs/default.yaml", enforce_cache_env=False)
     assert cfg.runtime.device == "cpu"
     assert cfg.runtime.sequential_model_loading is True

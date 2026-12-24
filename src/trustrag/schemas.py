@@ -146,6 +146,7 @@ class TrustRAGResponse(BaseModel):
     abstained: bool = False
     refusal_reason: str | None = None
     cited_chunk_ids: list[str] = Field(default_factory=list)
+    refusal_cited_chunk_ids: list[str] = Field(default_factory=list)
     retrieved_chunks: list[RetrievedChunk] = Field(default_factory=list)
     evidence_sufficiency: EvidenceSufficiencyResult | None = None
     claim_verifications: list[ClaimVerification] = Field(default_factory=list)

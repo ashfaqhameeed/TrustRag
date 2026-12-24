@@ -55,7 +55,17 @@ def test_profiling_and_logging_smoke(tmp_path: Path) -> None:
 
     hw = get_hardware_summary()
     assert "python_version" in hw
-    assert hw["cuda_available"] is False
+    try:
+        import torch
+
+        expected_cuda = bool(torch.cuda.is_available())
+    except ImportError:
+        expected_cuda = False
+    assert hw["cuda_available"] is expected_cuda
+    if expected_cuda:
+        assert hw["gpu_name"] is not None
+    else:
+        assert hw["gpu_name"] is None
 
     log_file = tmp_path / "test.log"
     logger = setup_logging("INFO", log_file=log_file, json_format=True)

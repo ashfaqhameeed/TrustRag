@@ -109,7 +109,9 @@ class BaselineRAGPipeline:
             if abstained
             else ResponseStatus.ANSWER
         )
-        cited_ids = extract_citations(gen_result.text) if not abstained else []
+        all_extracted_citations = extract_citations(gen_result.text)
+        cited_ids = [] if abstained else all_extracted_citations
+        refusal_cited_ids = all_extracted_citations if abstained else []
         total_ms = round(sum(timings.values()), 3)
 
         return TrustRAGResponse(
@@ -123,6 +125,7 @@ class BaselineRAGPipeline:
             abstained=abstained,
             refusal_reason=refusal_reason,
             cited_chunk_ids=cited_ids,
+            refusal_cited_chunk_ids=refusal_cited_ids,
             retrieved_chunks=list(chunks),
             telemetry=StageTelemetry(
                 stage_latencies_ms=timings,

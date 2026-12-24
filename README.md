@@ -1,6 +1,6 @@
 # TrustRAG: A Controlled Evaluation of Evidence Verification and Uncertainty-Aware Abstention in Retrieval-Augmented Generation
 
-> **Status:** Phase 1, 2A, 2B, and 2C (Google Colab Integration) Complete. Local model weights & Ollama are **not** installed locally; Colab T4 smoke-test notebook and source ZIP exporter are ready to execute. Awaiting approval before Phase 3.
+> **Status:** Phase 1, 2A, 2B, and 2C (Google Colab Integration & Real T4 Smoke Tests) Complete. Real `C1`/`C2` smoke-test results (`n=6`, `is_mock=false`) are logged in [experiments/artifacts/phase2c_smoke_report.md](experiments/artifacts/phase2c_smoke_report.md). Awaiting approval before Phase 3.
 
 TrustRAG is a modular, research-oriented, local-first framework for the **controlled empirical evaluation** of evidence verification, contradiction detection, and uncertainty-aware abstention in Retrieval-Augmented Generation (RAG).
 
@@ -108,8 +108,9 @@ For GPU-accelerated runs (verified: Tesla T4 15 GB VRAM, CUDA available, PyTorch
    ```
    Produces `D:\TrustRAG_exports\TrustRAG_colab_src.zip`.
 2. **Open [notebooks/TrustRAG_Colab.ipynb](notebooks/TrustRAG_Colab.ipynb) in Google Colab** (`Runtime → Change runtime type → T4 GPU`).
-3. **Run Cells 1–9 sequentially:** verifies CUDA PyTorch, mounts Google Drive for persistent checkpoints/results, uploads & extracts the ZIP, installs only missing cloud deps while pinning Colab's existing CUDA PyTorch, runs offline `pytest`, loads `Qwen/Qwen2.5-1.5B-Instruct` (FP16) + `BAAI/bge-small-en-v1.5`, runs real `C1`/`C2` baseline smoke tests (answerable, unanswerable, contradictory), and saves raw JSONL predictions + latency/RAM/VRAM telemetry to Google Drive.
-4. **Methodology parity:** [configs/colab.yaml](configs/colab.yaml) preserves the exact 6 configurations, 50 base test questions, 200 paired test cases, 1,200 planned evaluations, and `adaptive_retrieval.enabled: false`. Never mix Colab GPU latency with local CPU latency inside the same comparison table.
+3. **Run Cells 1–9 sequentially:** verifies CUDA PyTorch, mounts Google Drive (with automatic fallback to temporary `/content/TrustRAG_runs` if Drive auth fails), uploads & extracts the ZIP, installs only missing cloud deps while pinning Colab's existing CUDA PyTorch, runs offline `pytest`, loads `Qwen/Qwen2.5-1.5B-Instruct` (FP16) + `BAAI/bge-small-en-v1.5`, runs real `C1`/`C2` baseline smoke tests (answerable, unanswerable, contradictory), logs answers/evidence/answer & refusal citations/latency/RAM/VRAM, and exports results (auto-downloading locally when running on temporary storage).
+4. **Verified initial smoke test:** Real Tesla T4 results (`6` records, `is_mock=false`) are preserved untouched at [experiments/artifacts/phase2c_c1_c2_smoke.jsonl](experiments/artifacts/phase2c_c1_c2_smoke.jsonl) and analyzed in [experiments/artifacts/phase2c_smoke_report.md](experiments/artifacts/phase2c_smoke_report.md).
+5. **Methodology parity:** [configs/colab.yaml](configs/colab.yaml) preserves the exact 6 configurations, 50 base test questions, 200 paired test cases, 1,200 planned evaluations, and `adaptive_retrieval.enabled: false`. Never mix Colab GPU latency with local CPU latency inside the same comparison table.
 
 ## Planning & Design Documents
 

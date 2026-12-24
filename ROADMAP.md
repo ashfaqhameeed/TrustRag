@@ -73,10 +73,14 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 - [x] **Portable source ZIP exporter:** Added [scripts/build_colab_zip.py](scripts/build_colab_zip.py) exporting `D:\TrustRAG_exports\TrustRAG_colab_src.zip` (excluding `.git`, `.env`, credentials, `venv`, caches, raw data, results, and model weights).
 - [x] **Offline local tests & docs:** Expanded offline unit tests covering portability, `configs/colab.yaml`, `TransformersClient` (mocked HF classes, zero downloads), ZIP exclusions, and notebook cell validity; updated `README.md` and `.gitignore`.
 
-**Pending User Execution (in Google Colab):**
-- [ ] Upload `D:\TrustRAG_exports\TrustRAG_colab_src.zip` and run [notebooks/TrustRAG_Colab.ipynb](notebooks/TrustRAG_Colab.ipynb) on T4 GPU to collect actual initial `C1`/`C2` smoke-test outputs in Google Drive.
+**Completed Real-Model Smoke Test & Finalization (Verified 2026-12-24):**
+- [x] Executed real `C1`/`C2` smoke tests in Google Colab (**Tesla T4**, `Qwen/Qwen2.5-1.5B-Instruct` FP16 + `BAAI/bge-small-en-v1.5`, `is_mock: false`); untouched raw outputs saved at [experiments/artifacts/phase2c_c1_c2_smoke.jsonl](experiments/artifacts/phase2c_c1_c2_smoke.jsonl) (SHA-256 `1f0e9f30bfe5a2833253f77b43f3fd89d2e15164cbb7b5cc8bf6f0a91634d5c2`).
+- [x] Computed actual metrics and documented findings (semantic vs. structured abstention, `C1` choosing `[p2]` under contradiction, `refusal_cited_chunk_ids` separation from answer `cited_chunk_ids`) in [experiments/artifacts/phase2c_smoke_report.md](experiments/artifacts/phase2c_smoke_report.md).
+- [x] Added backwards-compatible `refusal_cited_chunk_ids` field on `TrustRAGResponse` and populated it in `BaselineRAGPipeline` when `abstained=True` (keeping `cited_chunk_ids == []` for answered-claim precision).
+- [x] Fixed cross-platform tests (`test_checkpoint_and_profiling.py` environment-aware CUDA check; `test_env_and_config.py` isolating `TRUSTRAG_*` env overrides).
+- [x] Updated [notebooks/TrustRAG_Colab.ipynb](notebooks/TrustRAG_Colab.ipynb) with Google Drive auth fallback, ephemeral-storage warnings, `refusal_cited_chunk_ids` logging/display, and manual browser download helper.
 
-**Exit criteria:** Met locally — portable codebase, passing offline tests, valid Colab notebook, and clean exported source ZIP ready for T4 smoke tests. **Approval required before starting Phase 3.**
+**Exit criteria:** Met — real T4 smoke test validated and preserved, cross-platform tests fixed, notebook fallback hardened, report finalized, and ZIP rebuilt. **Approval required before starting Phase 3.**
 
 ---
 

@@ -62,6 +62,23 @@ def test_c1_and_c2_paired_examples_with_mock_test_client(sample_paired_examples)
     assert all(r.base_question_id == "T001" for r in c2_responses)
 
 
+def test_c2_refusal_keeps_answer_citations_empty_and_preserves_refusal_citations(
+    sample_paired_examples,
+) -> None:
+    cfg = load_config("configs/default.yaml", enforce_cache_env=False)
+    c2_mock = MockLLMClient(
+        default_response=(
+            f"{ABSTENTION_MARKER}: Conflicting dates in [p1] (1980) and [p2] (1985)."
+        )
+    )
+    c2 = BaselineRAGPipeline(cfg, c2_mock, config_id="C2_prompt_abstention_rag", allow_mock=True)
+    resp = c2.run_example(sample_paired_examples[3])
+    assert resp.abstained is True
+    assert resp.status == ResponseStatus.REFUSE_INSUFFICIENT_EVIDENCE
+    assert resp.cited_chunk_ids == []
+    assert resp.refusal_cited_chunk_ids == ["p1", "p2"]
+
+
 def test_c1_retrieve_then_generate_end_to_end(test_embedder) -> None:
     cfg = load_config("configs/default.yaml", enforce_cache_env=False)
     retriever = DenseRetriever(test_embedder, prefer_faiss=False)
