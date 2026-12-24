@@ -1,0 +1,1130 @@
+{
+  "dense": [
+    {
+      "id": "D001",
+      "retrieved_ids": [
+        "dev_D001_complete_p3_bcb9cad3",
+        "dev_D001_contradictory_p2_38455eb5",
+        "dev_D001_partial_p1_d44323b6",
+        "dev_D001_complete_p2_a268e257",
+        "dev_D001_complete_p1_dace83d3",
+        "dev_D002_partial_p1_2940dfb3",
+        "dev_D003_contradictory_p1_c059211f",
+        "dev_D008_complete_p3_8d1e8974",
+        "dev_D001_missing_p2_82371652",
+        "dev_D002_contradictory_p2_e243a3a8"
+      ],
+      "relevant_ids": [
+        "dev_D001_complete_p3_bcb9cad3"
+      ],
+      "latency_ms": 12.238
+    },
+    {
+      "id": "D002",
+      "retrieved_ids": [
+        "dev_D002_complete_p3_1d905051",
+        "dev_D002_partial_p1_2940dfb3",
+        "dev_D002_contradictory_p2_e243a3a8",
+        "dev_D002_missing_p1_03e23eb9",
+        "dev_D002_complete_p1_27ab4bc8",
+        "dev_D010_complete_p1_db8b813c",
+        "dev_D010_contradictory_p3_67290598",
+        "dev_D008_complete_p1_5982896b",
+        "dev_D002_complete_p2_29e5df03",
+        "dev_D007_contradictory_p3_00fb22ed"
+      ],
+      "relevant_ids": [
+        "dev_D002_complete_p3_1d905051"
+      ],
+      "latency_ms": 105.708
+    },
+    {
+      "id": "D003",
+      "retrieved_ids": [
+        "dev_D003_complete_p1_8f6e0121",
+        "dev_D003_contradictory_p1_c059211f",
+        "dev_D003_partial_p3_5fff009d",
+        "dev_D003_missing_p3_10573e6c",
+        "dev_D003_complete_p2_f45cac07",
+        "dev_D003_complete_p3_1dd29b13",
+        "dev_D006_missing_p3_e6cb4750",
+        "dev_D009_complete_p2_97e4aa28",
+        "dev_D005_missing_p3_e945f211",
+        "dev_D014_contradictory_p2_41ff37fc"
+      ],
+      "relevant_ids": [
+        "dev_D003_complete_p1_8f6e0121"
+      ],
+      "latency_ms": 11.698
+    },
+    {
+      "id": "D004",
+      "retrieved_ids": [
+        "dev_D004_complete_p1_e7bc7e29",
+        "dev_D004_contradictory_p1_fda6cbd2",
+        "dev_D004_partial_p1_6d2779cd",
+        "dev_D004_missing_p2_043f9da2",
+        "dev_D004_complete_p2_8846b424",
+        "dev_D002_contradictory_p2_e243a3a8",
+        "dev_D002_missing_p1_03e23eb9",
+        "dev_D002_complete_p1_27ab4bc8",
+        "dev_D004_complete_p3_a84ebb88",
+        "dev_D002_partial_p1_2940dfb3"
+      ],
+      "relevant_ids": [
+        "dev_D004_complete_p1_e7bc7e29"
+      ],
+      "latency_ms": 12.072
+    },
+    {
+      "id": "D005",
+      "retrieved_ids": [
+        "dev_D005_complete_p1_c9b50513",
+        "dev_D005_contradictory_p3_938dc874",
+        "dev_D005_complete_p3_b3116453",
+        "dev_D005_partial_p1_7503ef3e",
+        "dev_D014_contradictory_p2_41ff37fc",
+        "dev_D014_complete_p3_26842b70",
+        "dev_D005_complete_p2_9c9578ee",
+        "dev_D003_complete_p2_f45cac07",
+        "dev_D005_missing_p3_e945f211",
+        "dev_D003_complete_p1_8f6e0121"
+      ],
+      "relevant_ids": [
+        "dev_D005_complete_p1_c9b50513"
+      ],
+      "latency_ms": 12.057
+    },
+    {
+      "id": "D006",
+      "retrieved_ids": [
+        "dev_D006_complete_p2_5b620e8d",
+        "dev_D006_contradictory_p1_90ac546f",
+        "dev_D006_partial_p3_a6a754f3",
+        "dev_D006_complete_p3_dbadc842",
+        "dev_D006_missing_p3_e6cb4750",
+        "dev_D006_complete_p1_6c4fe9e4",
+        "dev_D010_partial_p1_cad93243",
+        "dev_D010_complete_p1_db8b813c",
+        "dev_D010_contradictory_p3_67290598",
+        "dev_D005_missing_p3_e945f211"
+      ],
+      "relevant_ids": [
+        "dev_D006_complete_p2_5b620e8d"
+      ],
+      "latency_ms": 11.618
+    },
+    {
+      "id": "D007",
+      "retrieved_ids": [
+        "dev_D007_contradictory_p3_00fb22ed",
+        "dev_D007_complete_p3_26d57293",
+        "dev_D007_partial_p2_784f0fce",
+        "dev_D007_complete_p1_56fdb3b6",
+        "dev_D010_complete_p1_db8b813c",
+        "dev_D007_complete_p2_33b56a92",
+        "dev_D010_contradictory_p3_67290598",
+        "dev_D007_missing_p1_af1135e0",
+        "dev_D008_complete_p1_5982896b",
+        "dev_D016_partial_p1_5ff90936"
+      ],
+      "relevant_ids": [
+        "dev_D007_complete_p3_26d57293"
+      ],
+      "latency_ms": 11.88
+    },
+    {
+      "id": "D008",
+      "retrieved_ids": [
+        "dev_D008_contradictory_p1_e70339bb",
+        "dev_D008_complete_p2_0a8d87f7",
+        "dev_D008_partial_p3_9a5ec718",
+        "dev_D008_complete_p1_5982896b",
+        "dev_D008_complete_p3_8d1e8974",
+        "dev_D016_missing_p3_63e4172f",
+        "dev_D008_missing_p2_3cb653b8",
+        "dev_D016_partial_p1_5ff90936",
+        "dev_D013_missing_p3_fce1d04f",
+        "dev_D002_contradictory_p2_e243a3a8"
+      ],
+      "relevant_ids": [
+        "dev_D008_complete_p2_0a8d87f7"
+      ],
+      "latency_ms": 12.362
+    },
+    {
+      "id": "D009",
+      "retrieved_ids": [
+        "dev_D009_complete_p1_2b752015",
+        "dev_D009_contradictory_p3_23cfff78",
+        "dev_D009_partial_p3_387ba2c9",
+        "dev_D009_complete_p2_97e4aa28",
+        "dev_D005_missing_p3_e945f211",
+        "dev_D009_complete_p3_0f7e0f23",
+        "dev_D006_missing_p3_e6cb4750",
+        "dev_D002_complete_p1_27ab4bc8",
+        "dev_D014_complete_p3_26842b70",
+        "dev_D014_missing_p2_a288b2d2"
+      ],
+      "relevant_ids": [
+        "dev_D009_complete_p1_2b752015"
+      ],
+      "latency_ms": 12.086
+    },
+    {
+      "id": "D010",
+      "retrieved_ids": [
+        "dev_D010_contradictory_p3_67290598",
+        "dev_D010_complete_p1_db8b813c",
+        "dev_D010_partial_p1_cad93243",
+        "dev_D010_complete_p2_2ef23dc0",
+        "dev_D010_complete_p3_c409f049",
+        "dev_D002_missing_p1_03e23eb9",
+        "dev_D006_missing_p3_e6cb4750",
+        "dev_D010_missing_p1_5513944c",
+        "dev_D006_complete_p2_5b620e8d",
+        "dev_D006_contradictory_p1_90ac546f"
+      ],
+      "relevant_ids": [
+        "dev_D010_complete_p1_db8b813c"
+      ],
+      "latency_ms": 12.25
+    },
+    {
+      "id": "D011",
+      "retrieved_ids": [
+        "dev_D011_complete_p2_84736945",
+        "dev_D011_contradictory_p2_f525591c",
+        "dev_D011_partial_p1_d21cc23d",
+        "dev_D011_complete_p1_22aa7cc8",
+        "dev_D011_missing_p1_bc6832c7",
+        "dev_D011_complete_p3_96cef2a5",
+        "dev_D014_contradictory_p2_41ff37fc",
+        "dev_D005_missing_p3_e945f211",
+        "dev_D014_complete_p3_26842b70",
+        "dev_D003_complete_p1_8f6e0121"
+      ],
+      "relevant_ids": [
+        "dev_D011_complete_p2_84736945"
+      ],
+      "latency_ms": 14.454
+    },
+    {
+      "id": "D012",
+      "retrieved_ids": [
+        "dev_D012_contradictory_p1_a754c7a9",
+        "dev_D012_complete_p2_4bb42e44",
+        "dev_D012_partial_p2_67e2db40",
+        "dev_D012_missing_p2_b2c2e0f9",
+        "dev_D012_complete_p1_25fe77c9",
+        "dev_D012_complete_p3_f539ef6a",
+        "dev_D010_contradictory_p3_67290598",
+        "dev_D009_complete_p2_97e4aa28",
+        "dev_D010_complete_p1_db8b813c",
+        "dev_D010_partial_p1_cad93243"
+      ],
+      "relevant_ids": [
+        "dev_D012_complete_p2_4bb42e44"
+      ],
+      "latency_ms": 11.585
+    },
+    {
+      "id": "D013",
+      "retrieved_ids": [
+        "dev_D013_contradictory_p1_f897e91b",
+        "dev_D013_complete_p1_8fc786bc",
+        "dev_D013_partial_p1_e2ddf77c",
+        "dev_D013_complete_p2_08f55fc5",
+        "dev_D003_complete_p1_8f6e0121",
+        "dev_D016_contradictory_p1_57f156fa",
+        "dev_D013_complete_p3_0a9a5150",
+        "dev_D013_missing_p3_fce1d04f",
+        "dev_D002_complete_p2_29e5df03",
+        "dev_D010_complete_p1_db8b813c"
+      ],
+      "relevant_ids": [
+        "dev_D013_complete_p1_8fc786bc"
+      ],
+      "latency_ms": 14.075
+    },
+    {
+      "id": "D014",
+      "retrieved_ids": [
+        "dev_D014_complete_p3_26842b70",
+        "dev_D014_contradictory_p2_41ff37fc",
+        "dev_D014_partial_p3_f2b7b3f3",
+        "dev_D014_missing_p2_a288b2d2",
+        "dev_D012_complete_p3_f539ef6a",
+        "dev_D009_complete_p2_97e4aa28",
+        "dev_D010_partial_p1_cad93243",
+        "dev_D005_complete_p3_b3116453",
+        "dev_D011_missing_p1_bc6832c7",
+        "dev_D009_complete_p1_2b752015"
+      ],
+      "relevant_ids": [
+        "dev_D014_complete_p3_26842b70"
+      ],
+      "latency_ms": 11.489
+    },
+    {
+      "id": "D015",
+      "retrieved_ids": [
+        "dev_D015_complete_p3_12cc373d",
+        "dev_D015_contradictory_p2_c351cdf2",
+        "dev_D015_partial_p1_8d895c37",
+        "dev_D015_complete_p2_25ca491b",
+        "dev_D004_partial_p1_6d2779cd",
+        "dev_D015_missing_p2_de259220",
+        "dev_D002_missing_p1_03e23eb9",
+        "dev_D004_complete_p3_a84ebb88",
+        "dev_D004_complete_p2_8846b424",
+        "dev_D002_partial_p1_2940dfb3"
+      ],
+      "relevant_ids": [
+        "dev_D015_complete_p3_12cc373d"
+      ],
+      "latency_ms": 12.019
+    },
+    {
+      "id": "D016",
+      "retrieved_ids": [
+        "dev_D016_contradictory_p1_57f156fa",
+        "dev_D016_complete_p2_5f3b0f8a",
+        "dev_D016_partial_p1_5ff90936",
+        "dev_D016_missing_p3_63e4172f",
+        "dev_D008_complete_p1_5982896b",
+        "dev_D008_complete_p3_8d1e8974",
+        "dev_D002_partial_p1_2940dfb3",
+        "dev_D016_complete_p3_b375c688",
+        "dev_D002_contradictory_p2_e243a3a8",
+        "dev_D008_partial_p3_9a5ec718"
+      ],
+      "relevant_ids": [
+        "dev_D016_complete_p2_5f3b0f8a"
+      ],
+      "latency_ms": 13.324
+    }
+  ],
+  "bm25": [
+    {
+      "id": "D001",
+      "retrieved_ids": [
+        "dev_D001_complete_p3_bcb9cad3",
+        "dev_D001_contradictory_p2_38455eb5",
+        "dev_D001_missing_p2_82371652",
+        "dev_D001_partial_p1_d44323b6",
+        "dev_D015_complete_p3_12cc373d",
+        "dev_D015_contradictory_p2_c351cdf2",
+        "dev_D008_complete_p3_8d1e8974",
+        "dev_D001_complete_p2_a268e257",
+        "dev_D001_complete_p1_dace83d3",
+        "dev_D016_complete_p2_5f3b0f8a"
+      ],
+      "relevant_ids": [
+        "dev_D001_complete_p3_bcb9cad3"
+      ],
+      "latency_ms": 0.417
+    },
+    {
+      "id": "D002",
+      "retrieved_ids": [
+        "dev_D002_partial_p1_2940dfb3",
+        "dev_D002_contradictory_p2_e243a3a8",
+        "dev_D002_complete_p3_1d905051",
+        "dev_D003_complete_p1_8f6e0121",
+        "dev_D003_contradictory_p1_c059211f",
+        "dev_D006_complete_p2_5b620e8d",
+        "dev_D006_contradictory_p1_90ac546f",
+        "dev_D006_partial_p3_a6a754f3",
+        "dev_D002_missing_p1_03e23eb9",
+        "dev_D015_complete_p3_12cc373d"
+      ],
+      "relevant_ids": [
+        "dev_D002_complete_p3_1d905051"
+      ],
+      "latency_ms": 0.537
+    },
+    {
+      "id": "D003",
+      "retrieved_ids": [
+        "dev_D003_complete_p1_8f6e0121",
+        "dev_D003_contradictory_p1_c059211f",
+        "dev_D003_partial_p3_5fff009d",
+        "dev_D002_contradictory_p2_e243a3a8",
+        "dev_D002_complete_p3_1d905051",
+        "dev_D003_missing_p3_10573e6c",
+        "dev_D002_partial_p1_2940dfb3",
+        "dev_D006_complete_p2_5b620e8d",
+        "dev_D006_contradictory_p1_90ac546f",
+        "dev_D014_complete_p3_26842b70"
+      ],
+      "relevant_ids": [
+        "dev_D003_complete_p1_8f6e0121"
+      ],
+      "latency_ms": 0.436
+    },
+    {
+      "id": "D004",
+      "retrieved_ids": [
+        "dev_D004_complete_p1_e7bc7e29",
+        "dev_D004_contradictory_p1_fda6cbd2",
+        "dev_D004_partial_p1_6d2779cd",
+        "dev_D004_missing_p2_043f9da2",
+        "dev_D015_complete_p1_3e5a383f",
+        "dev_D004_complete_p2_8846b424",
+        "dev_D006_complete_p3_dbadc842",
+        "dev_D014_missing_p2_a288b2d2",
+        "dev_D001_complete_p1_dace83d3",
+        "dev_D004_complete_p3_a84ebb88"
+      ],
+      "relevant_ids": [
+        "dev_D004_complete_p1_e7bc7e29"
+      ],
+      "latency_ms": 0.405
+    },
+    {
+      "id": "D005",
+      "retrieved_ids": [
+        "dev_D005_complete_p1_c9b50513",
+        "dev_D005_contradictory_p3_938dc874",
+        "dev_D005_complete_p3_b3116453",
+        "dev_D004_partial_p1_6d2779cd",
+        "dev_D005_partial_p1_7503ef3e",
+        "dev_D003_complete_p2_f45cac07",
+        "dev_D005_complete_p2_9c9578ee",
+        "dev_D010_partial_p1_cad93243",
+        "dev_D009_partial_p3_387ba2c9",
+        "dev_D010_complete_p1_db8b813c"
+      ],
+      "relevant_ids": [
+        "dev_D005_complete_p1_c9b50513"
+      ],
+      "latency_ms": 0.424
+    },
+    {
+      "id": "D006",
+      "retrieved_ids": [
+        "dev_D006_complete_p2_5b620e8d",
+        "dev_D006_contradictory_p1_90ac546f",
+        "dev_D006_partial_p3_a6a754f3",
+        "dev_D006_complete_p3_dbadc842",
+        "dev_D006_missing_p3_e6cb4750",
+        "dev_D001_complete_p1_dace83d3",
+        "dev_D001_complete_p2_a268e257",
+        "dev_D001_complete_p3_bcb9cad3",
+        "dev_D001_contradictory_p2_38455eb5",
+        "dev_D001_partial_p1_d44323b6"
+      ],
+      "relevant_ids": [
+        "dev_D006_complete_p2_5b620e8d"
+      ],
+      "latency_ms": 0.473
+    },
+    {
+      "id": "D007",
+      "retrieved_ids": [
+        "dev_D007_contradictory_p3_00fb22ed",
+        "dev_D007_complete_p3_26d57293",
+        "dev_D007_partial_p2_784f0fce",
+        "dev_D007_missing_p1_af1135e0",
+        "dev_D007_complete_p1_56fdb3b6",
+        "dev_D013_complete_p1_8fc786bc",
+        "dev_D013_contradictory_p1_f897e91b",
+        "dev_D007_complete_p2_33b56a92",
+        "dev_D008_contradictory_p1_e70339bb",
+        "dev_D008_complete_p2_0a8d87f7"
+      ],
+      "relevant_ids": [
+        "dev_D007_complete_p3_26d57293"
+      ],
+      "latency_ms": 0.536
+    },
+    {
+      "id": "D008",
+      "retrieved_ids": [
+        "dev_D008_contradictory_p1_e70339bb",
+        "dev_D008_complete_p2_0a8d87f7",
+        "dev_D008_partial_p3_9a5ec718",
+        "dev_D007_partial_p2_784f0fce",
+        "dev_D003_complete_p1_8f6e0121",
+        "dev_D003_contradictory_p1_c059211f",
+        "dev_D002_partial_p1_2940dfb3",
+        "dev_D002_contradictory_p2_e243a3a8",
+        "dev_D002_complete_p3_1d905051",
+        "dev_D013_complete_p1_8fc786bc"
+      ],
+      "relevant_ids": [
+        "dev_D008_complete_p2_0a8d87f7"
+      ],
+      "latency_ms": 0.599
+    },
+    {
+      "id": "D009",
+      "retrieved_ids": [
+        "dev_D009_partial_p3_387ba2c9",
+        "dev_D009_contradictory_p3_23cfff78",
+        "dev_D009_complete_p1_2b752015",
+        "dev_D013_partial_p1_e2ddf77c",
+        "dev_D014_complete_p3_26842b70",
+        "dev_D004_partial_p1_6d2779cd",
+        "dev_D013_complete_p1_8fc786bc",
+        "dev_D013_contradictory_p1_f897e91b",
+        "dev_D005_complete_p1_c9b50513",
+        "dev_D005_contradictory_p3_938dc874"
+      ],
+      "relevant_ids": [
+        "dev_D009_complete_p1_2b752015"
+      ],
+      "latency_ms": 0.555
+    },
+    {
+      "id": "D010",
+      "retrieved_ids": [
+        "dev_D010_complete_p1_db8b813c",
+        "dev_D010_contradictory_p3_67290598",
+        "dev_D010_partial_p1_cad93243",
+        "dev_D003_complete_p1_8f6e0121",
+        "dev_D003_contradictory_p1_c059211f",
+        "dev_D003_complete_p2_f45cac07",
+        "dev_D010_complete_p2_2ef23dc0",
+        "dev_D010_complete_p3_c409f049",
+        "dev_D012_complete_p3_f539ef6a",
+        "dev_D002_contradictory_p2_e243a3a8"
+      ],
+      "relevant_ids": [
+        "dev_D010_complete_p1_db8b813c"
+      ],
+      "latency_ms": 0.521
+    },
+    {
+      "id": "D011",
+      "retrieved_ids": [
+        "dev_D011_contradictory_p2_f525591c",
+        "dev_D011_partial_p1_d21cc23d",
+        "dev_D011_complete_p2_84736945",
+        "dev_D006_complete_p1_6c4fe9e4",
+        "dev_D002_partial_p1_2940dfb3",
+        "dev_D003_complete_p1_8f6e0121",
+        "dev_D003_contradictory_p1_c059211f",
+        "dev_D002_contradictory_p2_e243a3a8",
+        "dev_D006_complete_p2_5b620e8d",
+        "dev_D006_contradictory_p1_90ac546f"
+      ],
+      "relevant_ids": [
+        "dev_D011_complete_p2_84736945"
+      ],
+      "latency_ms": 0.406
+    },
+    {
+      "id": "D012",
+      "retrieved_ids": [
+        "dev_D012_complete_p2_4bb42e44",
+        "dev_D012_contradictory_p1_a754c7a9",
+        "dev_D010_partial_p1_cad93243",
+        "dev_D003_complete_p1_8f6e0121",
+        "dev_D003_contradictory_p1_c059211f",
+        "dev_D002_partial_p1_2940dfb3",
+        "dev_D001_complete_p3_bcb9cad3",
+        "dev_D001_contradictory_p2_38455eb5",
+        "dev_D002_contradictory_p2_e243a3a8",
+        "dev_D002_complete_p3_1d905051"
+      ],
+      "relevant_ids": [
+        "dev_D012_complete_p2_4bb42e44"
+      ],
+      "latency_ms": 0.473
+    },
+    {
+      "id": "D013",
+      "retrieved_ids": [
+        "dev_D013_complete_p1_8fc786bc",
+        "dev_D013_contradictory_p1_f897e91b",
+        "dev_D013_complete_p2_08f55fc5",
+        "dev_D013_partial_p1_e2ddf77c",
+        "dev_D013_complete_p3_0a9a5150",
+        "dev_D002_contradictory_p2_e243a3a8",
+        "dev_D009_contradictory_p3_23cfff78",
+        "dev_D002_complete_p3_1d905051",
+        "dev_D007_partial_p2_784f0fce",
+        "dev_D009_complete_p1_2b752015"
+      ],
+      "relevant_ids": [
+        "dev_D013_complete_p1_8fc786bc"
+      ],
+      "latency_ms": 0.567
+    },
+    {
+      "id": "D014",
+      "retrieved_ids": [
+        "dev_D014_complete_p3_26842b70",
+        "dev_D014_contradictory_p2_41ff37fc",
+        "dev_D004_partial_p1_6d2779cd",
+        "dev_D010_complete_p3_c409f049",
+        "dev_D005_complete_p3_b3116453",
+        "dev_D014_partial_p3_f2b7b3f3",
+        "dev_D007_partial_p2_784f0fce",
+        "dev_D008_missing_p2_3cb653b8",
+        "dev_D016_complete_p1_082bf978",
+        "dev_D009_contradictory_p3_23cfff78"
+      ],
+      "relevant_ids": [
+        "dev_D014_complete_p3_26842b70"
+      ],
+      "latency_ms": 0.411
+    },
+    {
+      "id": "D015",
+      "retrieved_ids": [
+        "dev_D015_complete_p3_12cc373d",
+        "dev_D015_contradictory_p2_c351cdf2",
+        "dev_D015_partial_p1_8d895c37",
+        "dev_D015_complete_p2_25ca491b",
+        "dev_D014_complete_p3_26842b70",
+        "dev_D014_contradictory_p2_41ff37fc",
+        "dev_D003_complete_p1_8f6e0121",
+        "dev_D003_contradictory_p1_c059211f",
+        "dev_D014_partial_p3_f2b7b3f3",
+        "dev_D004_partial_p1_6d2779cd"
+      ],
+      "relevant_ids": [
+        "dev_D015_complete_p3_12cc373d"
+      ],
+      "latency_ms": 0.307
+    },
+    {
+      "id": "D016",
+      "retrieved_ids": [
+        "dev_D016_complete_p2_5f3b0f8a",
+        "dev_D016_contradictory_p1_57f156fa",
+        "dev_D016_partial_p1_5ff90936",
+        "dev_D007_missing_p1_af1135e0",
+        "dev_D011_missing_p1_bc6832c7",
+        "dev_D015_complete_p3_12cc373d",
+        "dev_D015_contradictory_p2_c351cdf2",
+        "dev_D001_partial_p1_d44323b6",
+        "dev_D014_complete_p3_26842b70",
+        "dev_D014_contradictory_p2_41ff37fc"
+      ],
+      "relevant_ids": [
+        "dev_D016_complete_p2_5f3b0f8a"
+      ],
+      "latency_ms": 0.848
+    }
+  ],
+  "hybrid": [
+    {
+      "id": "D001",
+      "retrieved_ids": [
+        "dev_D001_complete_p3_bcb9cad3",
+        "dev_D001_contradictory_p2_38455eb5",
+        "dev_D001_partial_p1_d44323b6",
+        "dev_D001_missing_p2_82371652",
+        "dev_D001_complete_p2_a268e257",
+        "dev_D001_complete_p1_dace83d3",
+        "dev_D008_complete_p3_8d1e8974",
+        "dev_D015_complete_p3_12cc373d"
+      ],
+      "relevant_ids": [
+        "dev_D001_complete_p3_bcb9cad3"
+      ],
+      "latency_ms": 12.622
+    },
+    {
+      "id": "D002",
+      "retrieved_ids": [
+        "dev_D002_partial_p1_2940dfb3",
+        "dev_D002_complete_p3_1d905051",
+        "dev_D002_contradictory_p2_e243a3a8",
+        "dev_D002_missing_p1_03e23eb9",
+        "dev_D003_complete_p1_8f6e0121",
+        "dev_D002_complete_p1_27ab4bc8",
+        "dev_D003_contradictory_p1_c059211f",
+        "dev_D006_complete_p2_5b620e8d"
+      ],
+      "relevant_ids": [
+        "dev_D002_complete_p3_1d905051"
+      ],
+      "latency_ms": 13.288
+    },
+    {
+      "id": "D003",
+      "retrieved_ids": [
+        "dev_D003_complete_p1_8f6e0121",
+        "dev_D003_contradictory_p1_c059211f",
+        "dev_D003_partial_p3_5fff009d",
+        "dev_D003_missing_p3_10573e6c",
+        "dev_D002_contradictory_p2_e243a3a8",
+        "dev_D002_complete_p3_1d905051",
+        "dev_D003_complete_p2_f45cac07",
+        "dev_D003_complete_p3_1dd29b13"
+      ],
+      "relevant_ids": [
+        "dev_D003_complete_p1_8f6e0121"
+      ],
+      "latency_ms": 12.509
+    },
+    {
+      "id": "D004",
+      "retrieved_ids": [
+        "dev_D004_complete_p1_e7bc7e29",
+        "dev_D004_contradictory_p1_fda6cbd2",
+        "dev_D004_partial_p1_6d2779cd",
+        "dev_D004_missing_p2_043f9da2",
+        "dev_D004_complete_p2_8846b424",
+        "dev_D004_complete_p3_a84ebb88",
+        "dev_D015_complete_p1_3e5a383f",
+        "dev_D002_contradictory_p2_e243a3a8"
+      ],
+      "relevant_ids": [
+        "dev_D004_complete_p1_e7bc7e29"
+      ],
+      "latency_ms": 14.537
+    },
+    {
+      "id": "D005",
+      "retrieved_ids": [
+        "dev_D005_complete_p1_c9b50513",
+        "dev_D005_contradictory_p3_938dc874",
+        "dev_D005_complete_p3_b3116453",
+        "dev_D005_partial_p1_7503ef3e",
+        "dev_D003_complete_p2_f45cac07",
+        "dev_D005_complete_p2_9c9578ee",
+        "dev_D004_partial_p1_6d2779cd",
+        "dev_D014_contradictory_p2_41ff37fc"
+      ],
+      "relevant_ids": [
+        "dev_D005_complete_p1_c9b50513"
+      ],
+      "latency_ms": 12.597
+    },
+    {
+      "id": "D006",
+      "retrieved_ids": [
+        "dev_D006_complete_p2_5b620e8d",
+        "dev_D006_contradictory_p1_90ac546f",
+        "dev_D006_partial_p3_a6a754f3",
+        "dev_D006_complete_p3_dbadc842",
+        "dev_D006_missing_p3_e6cb4750",
+        "dev_D001_complete_p1_dace83d3",
+        "dev_D006_complete_p1_6c4fe9e4",
+        "dev_D001_complete_p2_a268e257"
+      ],
+      "relevant_ids": [
+        "dev_D006_complete_p2_5b620e8d"
+      ],
+      "latency_ms": 12.545
+    },
+    {
+      "id": "D007",
+      "retrieved_ids": [
+        "dev_D007_contradictory_p3_00fb22ed",
+        "dev_D007_complete_p3_26d57293",
+        "dev_D007_partial_p2_784f0fce",
+        "dev_D007_complete_p1_56fdb3b6",
+        "dev_D007_missing_p1_af1135e0",
+        "dev_D007_complete_p2_33b56a92",
+        "dev_D010_complete_p1_db8b813c",
+        "dev_D013_complete_p1_8fc786bc"
+      ],
+      "relevant_ids": [
+        "dev_D007_complete_p3_26d57293"
+      ],
+      "latency_ms": 12.996
+    },
+    {
+      "id": "D008",
+      "retrieved_ids": [
+        "dev_D008_contradictory_p1_e70339bb",
+        "dev_D008_complete_p2_0a8d87f7",
+        "dev_D008_partial_p3_9a5ec718",
+        "dev_D002_contradictory_p2_e243a3a8",
+        "dev_D007_partial_p2_784f0fce",
+        "dev_D008_complete_p1_5982896b",
+        "dev_D003_complete_p1_8f6e0121",
+        "dev_D008_complete_p3_8d1e8974"
+      ],
+      "relevant_ids": [
+        "dev_D008_complete_p2_0a8d87f7"
+      ],
+      "latency_ms": 12.536
+    },
+    {
+      "id": "D009",
+      "retrieved_ids": [
+        "dev_D009_complete_p1_2b752015",
+        "dev_D009_partial_p3_387ba2c9",
+        "dev_D009_contradictory_p3_23cfff78",
+        "dev_D014_complete_p3_26842b70",
+        "dev_D009_complete_p2_97e4aa28",
+        "dev_D013_partial_p1_e2ddf77c",
+        "dev_D005_missing_p3_e945f211",
+        "dev_D004_partial_p1_6d2779cd"
+      ],
+      "relevant_ids": [
+        "dev_D009_complete_p1_2b752015"
+      ],
+      "latency_ms": 12.645
+    },
+    {
+      "id": "D010",
+      "retrieved_ids": [
+        "dev_D010_complete_p1_db8b813c",
+        "dev_D010_contradictory_p3_67290598",
+        "dev_D010_partial_p1_cad93243",
+        "dev_D010_complete_p2_2ef23dc0",
+        "dev_D010_complete_p3_c409f049",
+        "dev_D003_complete_p1_8f6e0121",
+        "dev_D003_contradictory_p1_c059211f",
+        "dev_D002_missing_p1_03e23eb9"
+      ],
+      "relevant_ids": [
+        "dev_D010_complete_p1_db8b813c"
+      ],
+      "latency_ms": 16.019
+    },
+    {
+      "id": "D011",
+      "retrieved_ids": [
+        "dev_D011_contradictory_p2_f525591c",
+        "dev_D011_complete_p2_84736945",
+        "dev_D011_partial_p1_d21cc23d",
+        "dev_D003_complete_p1_8f6e0121",
+        "dev_D006_complete_p1_6c4fe9e4",
+        "dev_D011_complete_p1_22aa7cc8",
+        "dev_D002_partial_p1_2940dfb3",
+        "dev_D011_missing_p1_bc6832c7"
+      ],
+      "relevant_ids": [
+        "dev_D011_complete_p2_84736945"
+      ],
+      "latency_ms": 11.771
+    },
+    {
+      "id": "D012",
+      "retrieved_ids": [
+        "dev_D012_complete_p2_4bb42e44",
+        "dev_D012_contradictory_p1_a754c7a9",
+        "dev_D010_partial_p1_cad93243",
+        "dev_D012_partial_p2_67e2db40",
+        "dev_D003_complete_p1_8f6e0121",
+        "dev_D012_missing_p2_b2c2e0f9",
+        "dev_D003_contradictory_p1_c059211f",
+        "dev_D012_complete_p1_25fe77c9"
+      ],
+      "relevant_ids": [
+        "dev_D012_complete_p2_4bb42e44"
+      ],
+      "latency_ms": 12.473
+    },
+    {
+      "id": "D013",
+      "retrieved_ids": [
+        "dev_D013_complete_p1_8fc786bc",
+        "dev_D013_contradictory_p1_f897e91b",
+        "dev_D013_complete_p2_08f55fc5",
+        "dev_D013_partial_p1_e2ddf77c",
+        "dev_D013_complete_p3_0a9a5150",
+        "dev_D003_complete_p1_8f6e0121",
+        "dev_D002_contradictory_p2_e243a3a8",
+        "dev_D016_contradictory_p1_57f156fa"
+      ],
+      "relevant_ids": [
+        "dev_D013_complete_p1_8fc786bc"
+      ],
+      "latency_ms": 12.982
+    },
+    {
+      "id": "D014",
+      "retrieved_ids": [
+        "dev_D014_complete_p3_26842b70",
+        "dev_D014_contradictory_p2_41ff37fc",
+        "dev_D014_partial_p3_f2b7b3f3",
+        "dev_D005_complete_p3_b3116453",
+        "dev_D004_partial_p1_6d2779cd",
+        "dev_D010_complete_p3_c409f049",
+        "dev_D014_missing_p2_a288b2d2",
+        "dev_D012_complete_p3_f539ef6a"
+      ],
+      "relevant_ids": [
+        "dev_D014_complete_p3_26842b70"
+      ],
+      "latency_ms": 13.271
+    },
+    {
+      "id": "D015",
+      "retrieved_ids": [
+        "dev_D015_complete_p3_12cc373d",
+        "dev_D015_contradictory_p2_c351cdf2",
+        "dev_D015_partial_p1_8d895c37",
+        "dev_D015_complete_p2_25ca491b",
+        "dev_D004_partial_p1_6d2779cd",
+        "dev_D014_complete_p3_26842b70",
+        "dev_D014_contradictory_p2_41ff37fc",
+        "dev_D015_missing_p2_de259220"
+      ],
+      "relevant_ids": [
+        "dev_D015_complete_p3_12cc373d"
+      ],
+      "latency_ms": 11.992
+    },
+    {
+      "id": "D016",
+      "retrieved_ids": [
+        "dev_D016_complete_p2_5f3b0f8a",
+        "dev_D016_contradictory_p1_57f156fa",
+        "dev_D016_partial_p1_5ff90936",
+        "dev_D007_missing_p1_af1135e0",
+        "dev_D016_missing_p3_63e4172f",
+        "dev_D008_complete_p1_5982896b",
+        "dev_D011_missing_p1_bc6832c7",
+        "dev_D008_complete_p3_8d1e8974"
+      ],
+      "relevant_ids": [
+        "dev_D016_complete_p2_5f3b0f8a"
+      ],
+      "latency_ms": 20.044
+    }
+  ],
+  "rerank": [
+    {
+      "id": "D001",
+      "retrieved_ids": [
+        "dev_D001_contradictory_p2_38455eb5",
+        "dev_D001_complete_p3_bcb9cad3",
+        "dev_D001_partial_p1_d44323b6",
+        "dev_D001_complete_p2_a268e257",
+        "dev_D001_complete_p1_dace83d3"
+      ],
+      "relevant_ids": [
+        "dev_D001_complete_p3_bcb9cad3"
+      ],
+      "rerank_only_latency_ms": 14.502,
+      "latency_ms": 27.124
+    },
+    {
+      "id": "D002",
+      "retrieved_ids": [
+        "dev_D002_complete_p3_1d905051",
+        "dev_D002_partial_p1_2940dfb3",
+        "dev_D002_contradictory_p2_e243a3a8",
+        "dev_D002_complete_p1_27ab4bc8",
+        "dev_D002_missing_p1_03e23eb9"
+      ],
+      "relevant_ids": [
+        "dev_D002_complete_p3_1d905051"
+      ],
+      "rerank_only_latency_ms": 21.164,
+      "latency_ms": 34.452
+    },
+    {
+      "id": "D003",
+      "retrieved_ids": [
+        "dev_D003_contradictory_p1_c059211f",
+        "dev_D003_complete_p1_8f6e0121",
+        "dev_D003_partial_p3_5fff009d",
+        "dev_D003_missing_p3_10573e6c",
+        "dev_D003_complete_p2_f45cac07"
+      ],
+      "relevant_ids": [
+        "dev_D003_complete_p1_8f6e0121"
+      ],
+      "rerank_only_latency_ms": 18.156,
+      "latency_ms": 30.665
+    },
+    {
+      "id": "D004",
+      "retrieved_ids": [
+        "dev_D004_contradictory_p1_fda6cbd2",
+        "dev_D004_complete_p1_e7bc7e29",
+        "dev_D004_missing_p2_043f9da2",
+        "dev_D004_partial_p1_6d2779cd",
+        "dev_D004_complete_p2_8846b424"
+      ],
+      "relevant_ids": [
+        "dev_D004_complete_p1_e7bc7e29"
+      ],
+      "rerank_only_latency_ms": 18.918,
+      "latency_ms": 33.455
+    },
+    {
+      "id": "D005",
+      "retrieved_ids": [
+        "dev_D005_complete_p1_c9b50513",
+        "dev_D005_contradictory_p3_938dc874",
+        "dev_D005_partial_p1_7503ef3e",
+        "dev_D005_complete_p3_b3116453",
+        "dev_D005_complete_p2_9c9578ee"
+      ],
+      "relevant_ids": [
+        "dev_D005_complete_p1_c9b50513"
+      ],
+      "rerank_only_latency_ms": 14.41,
+      "latency_ms": 27.006
+    },
+    {
+      "id": "D006",
+      "retrieved_ids": [
+        "dev_D006_complete_p2_5b620e8d",
+        "dev_D006_contradictory_p1_90ac546f",
+        "dev_D006_partial_p3_a6a754f3",
+        "dev_D006_complete_p3_dbadc842",
+        "dev_D006_complete_p1_6c4fe9e4"
+      ],
+      "relevant_ids": [
+        "dev_D006_complete_p2_5b620e8d"
+      ],
+      "rerank_only_latency_ms": 14.58,
+      "latency_ms": 27.125
+    },
+    {
+      "id": "D007",
+      "retrieved_ids": [
+        "dev_D007_contradictory_p3_00fb22ed",
+        "dev_D007_complete_p3_26d57293",
+        "dev_D007_partial_p2_784f0fce",
+        "dev_D007_missing_p1_af1135e0",
+        "dev_D007_complete_p1_56fdb3b6"
+      ],
+      "relevant_ids": [
+        "dev_D007_complete_p3_26d57293"
+      ],
+      "rerank_only_latency_ms": 13.819,
+      "latency_ms": 26.815
+    },
+    {
+      "id": "D008",
+      "retrieved_ids": [
+        "dev_D008_complete_p2_0a8d87f7",
+        "dev_D008_contradictory_p1_e70339bb",
+        "dev_D008_partial_p3_9a5ec718",
+        "dev_D008_complete_p3_8d1e8974",
+        "dev_D008_complete_p1_5982896b"
+      ],
+      "relevant_ids": [
+        "dev_D008_complete_p2_0a8d87f7"
+      ],
+      "rerank_only_latency_ms": 14.667,
+      "latency_ms": 27.203
+    },
+    {
+      "id": "D009",
+      "retrieved_ids": [
+        "dev_D009_contradictory_p3_23cfff78",
+        "dev_D009_complete_p1_2b752015",
+        "dev_D009_partial_p3_387ba2c9",
+        "dev_D013_partial_p1_e2ddf77c",
+        "dev_D009_complete_p2_97e4aa28"
+      ],
+      "relevant_ids": [
+        "dev_D009_complete_p1_2b752015"
+      ],
+      "rerank_only_latency_ms": 14.609,
+      "latency_ms": 27.254
+    },
+    {
+      "id": "D010",
+      "retrieved_ids": [
+        "dev_D010_contradictory_p3_67290598",
+        "dev_D010_complete_p1_db8b813c",
+        "dev_D010_partial_p1_cad93243",
+        "dev_D010_complete_p3_c409f049",
+        "dev_D010_complete_p2_2ef23dc0"
+      ],
+      "relevant_ids": [
+        "dev_D010_complete_p1_db8b813c"
+      ],
+      "rerank_only_latency_ms": 14.426,
+      "latency_ms": 30.444
+    },
+    {
+      "id": "D011",
+      "retrieved_ids": [
+        "dev_D011_contradictory_p2_f525591c",
+        "dev_D011_partial_p1_d21cc23d",
+        "dev_D011_complete_p2_84736945",
+        "dev_D011_complete_p1_22aa7cc8",
+        "dev_D011_missing_p1_bc6832c7"
+      ],
+      "relevant_ids": [
+        "dev_D011_complete_p2_84736945"
+      ],
+      "rerank_only_latency_ms": 14.583,
+      "latency_ms": 26.354
+    },
+    {
+      "id": "D012",
+      "retrieved_ids": [
+        "dev_D012_complete_p2_4bb42e44",
+        "dev_D012_contradictory_p1_a754c7a9",
+        "dev_D012_partial_p2_67e2db40",
+        "dev_D012_complete_p1_25fe77c9",
+        "dev_D010_partial_p1_cad93243"
+      ],
+      "relevant_ids": [
+        "dev_D012_complete_p2_4bb42e44"
+      ],
+      "rerank_only_latency_ms": 14.376,
+      "latency_ms": 26.849
+    },
+    {
+      "id": "D013",
+      "retrieved_ids": [
+        "dev_D013_complete_p1_8fc786bc",
+        "dev_D013_contradictory_p1_f897e91b",
+        "dev_D013_partial_p1_e2ddf77c",
+        "dev_D013_complete_p2_08f55fc5",
+        "dev_D013_complete_p3_0a9a5150"
+      ],
+      "relevant_ids": [
+        "dev_D013_complete_p1_8fc786bc"
+      ],
+      "rerank_only_latency_ms": 14.064,
+      "latency_ms": 27.047
+    },
+    {
+      "id": "D014",
+      "retrieved_ids": [
+        "dev_D014_complete_p3_26842b70",
+        "dev_D014_contradictory_p2_41ff37fc",
+        "dev_D014_partial_p3_f2b7b3f3",
+        "dev_D014_missing_p2_a288b2d2",
+        "dev_D005_complete_p3_b3116453"
+      ],
+      "relevant_ids": [
+        "dev_D014_complete_p3_26842b70"
+      ],
+      "rerank_only_latency_ms": 13.827,
+      "latency_ms": 27.098
+    },
+    {
+      "id": "D015",
+      "retrieved_ids": [
+        "dev_D015_contradictory_p2_c351cdf2",
+        "dev_D015_complete_p3_12cc373d",
+        "dev_D015_partial_p1_8d895c37",
+        "dev_D015_missing_p2_de259220",
+        "dev_D015_complete_p2_25ca491b"
+      ],
+      "relevant_ids": [
+        "dev_D015_complete_p3_12cc373d"
+      ],
+      "rerank_only_latency_ms": 14.086,
+      "latency_ms": 26.078
+    },
+    {
+      "id": "D016",
+      "retrieved_ids": [
+        "dev_D016_contradictory_p1_57f156fa",
+        "dev_D016_complete_p2_5f3b0f8a",
+        "dev_D016_partial_p1_5ff90936",
+        "dev_D016_missing_p3_63e4172f",
+        "dev_D008_complete_p3_8d1e8974"
+      ],
+      "relevant_ids": [
+        "dev_D016_complete_p2_5f3b0f8a"
+      ],
+      "rerank_only_latency_ms": 14.297,
+      "latency_ms": 34.341
+    }
+  ]
+}

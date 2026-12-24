@@ -1,6 +1,6 @@
 # TrustRAG: A Controlled Evaluation of Evidence Verification and Uncertainty-Aware Abstention in Retrieval-Augmented Generation
 
-> **Status:** Phase 1, 2A, 2B, 2C, 3, and **Phase 3D (Retrieval Integrity & Timing Correction — Local Complete)** done. Original Phase 3 dev retrieval artifacts (`759bae5`) are preserved unmodified and labeled as affected by `chunk_id` collisions. Corrected `TrustRAG_Phase3D_Colab.ipynb` is ready for T4 verification; all `264` paired benchmark cases remain **`provisional_pending_manual_review`**.
+> **Status:** Phase 1, 2A, 2B, 2C, 3, and **Phase 3D (Retrieval Integrity, Timing & Real T4 Verification)** Complete. Clean dev retrieval findings are logged in [experiments/artifacts/phase3d_retrieval_report.md](experiments/artifacts/phase3d_retrieval_report.md). All `264` paired benchmark cases remain **`provisional_pending_manual_review`**. Stopped before Phase 4.
 
 TrustRAG is a modular, research-oriented, local-first framework for the **controlled empirical evaluation** of evidence verification, contradiction detection, and uncertainty-aware abstention in Retrieval-Augmented Generation (RAG).
 

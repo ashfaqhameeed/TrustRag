@@ -119,11 +119,15 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 - [x] **Corrected timing API & Colab notebook:** Added explicit `.load()` on `SentenceTransformerEmbedder` and `CrossEncoderReranker`; created [notebooks/TrustRAG_Phase3D_Colab.ipynb](notebooks/TrustRAG_Phase3D_Colab.ipynb) using explicit `.load()`, warm-up passes, `torch.cuda.synchronize()`, full candidate provenance JSONL logging, and **new `phase3d_` output filenames** (Drive fallback + manual download retained, dev-only scope).
 - [x] **Regression tests:** Added `tests/unit/test_retrieval_integrity.py` covering corpus uniqueness, slot disambiguation, fail-fast duplicate rejection, explicit `.load()`, provenance preservation, and Phase 3D notebook safety.
 
-**Pending Approval / Execution:**
-- [ ] Run [notebooks/TrustRAG_Phase3D_Colab.ipynb](notebooks/TrustRAG_Phase3D_Colab.ipynb) in Google Colab (Tesla T4) to collect clean `phase3d_dev_retrieval_*` artifacts.
-- [ ] Complete manual benchmark factual verification & lexical overlap hardening ([data/benchmarks/MANUAL_REVIEW_CHECKLIST.md](data/benchmarks/MANUAL_REVIEW_CHECKLIST.md)) before Phase 7 freeze.
+**Completed Real-Model T4 Verification & Audit (2026-12-25):**
+- [x] Executed [notebooks/TrustRAG_Phase3D_Colab.ipynb](notebooks/TrustRAG_Phase3D_Colab.ipynb) on Google Colab (**Tesla T4**, `torch 2.14.1+cu130`, `is_mock: false`); preserved unmodified `phase3d_dev_retrieval_summary.json`, `phase3d_dev_retrieval_raw.json`, and `phase3d_dev_retrieval_provenance.jsonl` (`64 / 64` dev evals, `96` unique IDs, `16 / 16` verified mappings, exact independent recomputation match).
+- [x] Documented findings in [experiments/artifacts/phase3d_retrieval_report.md](experiments/artifacts/phase3d_retrieval_report.md): `hybrid_rrf` achieved highest `MRR` (`0.8750`) & `R@1` (`0.7500`); `hybrid_rrf_rerank` kept `R@3 = 1.0000` (warm end-to-end `28.707 ms` vs. `13.427 ms` hybrid; cold-start separated) while dropping `R@1` to `0.4375` because `9 / 16` top-1 winners were near-identical `contradictory` passages (relevance ≠ truthfulness!), directly motivating Phase 4 conflict detection. Flagged `D011` phrasing nuance (*zone* vs. *range*) for manual review.
+- [x] Retained all four retrieval methods unmodified with zero test-set tuning; held-out `paired_test_200.jsonl` untouched.
 
-**Exit criteria:** Clean local tests, lint, preserved hashes, rebuilt ZIP, and local commit. **Do not begin Phase 4 until requested.**
+**Still Pending Before Phase 7 Freeze:**
+- [ ] Complete manual benchmark factual verification & lexical overlap hardening ([data/benchmarks/MANUAL_REVIEW_CHECKLIST.md](data/benchmarks/MANUAL_REVIEW_CHECKLIST.md)).
+
+**Exit criteria:** Met — clean collision-free T4 dev retrieval & timing verified, audited, and documented. **Stopped before Phase 4 pending user approval.**
 
 ---
 
