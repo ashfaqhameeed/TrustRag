@@ -14,8 +14,15 @@ from trustrag.verification.nli_backend import (
     assert_no_mock_nli_for_experiment,
     sanitize_chunks_for_model,
 )
+from trustrag.verification.nli_comparison import (
+    CANDIDATE_NLI_MODELS,
+    NLI_SANITY_CHECKS,
+    evaluate_nli_model_on_dev,
+    run_nli_sanity_checks,
+)
 
 __all__ = [
+    "CANDIDATE_NLI_MODELS",
     "CitationVerifier",
     "ConflictDetector",
     "EvidenceSufficiencyChecker",
@@ -25,7 +32,10 @@ __all__ = [
     "MockNLIBackend",
     "NLIBackend",
     "NLIScore",
+    "NLI_SANITY_CHECKS",
     "assert_no_mock_nli_for_experiment",
+    "evaluate_nli_model_on_dev",
     "extract_atomic_claims",
+    "run_nli_sanity_checks",
     "sanitize_chunks_for_model",
 ]

@@ -1,20 +1,20 @@
-"""Pre-generation evidence sufficiency checker (Phase 4).
+"""Pre-generation evidence sufficiency checker (Phase 4B updated).
 
 Adapts the general pre-generation sufficiency *concept* discussed in RINSE
-(arXiv:2609.37469) without claiming novelty: combines question content coverage,
-heuristic answer-span presence, and optional raw NLI premise-question scoring.
+(arXiv:2609.37469) without claiming novelty.
+
+Phase 4B update:
+- **Interrogative NLI scoring is isolated and disabled by default**
+  (``use_nli_sufficiency=False``) after Phase 4 dev audit proved that wrapping
+  interrogative questions into NLI hypotheses inverted scores on ``D009``
+  (``complete=0.079`` vs ``partial=0.947``). Callers may still opt in via
+  ``use_nli_sufficiency=True`` for exploratory ablations.
+- **Tightened answer-span heuristics** avoid false-positive hits from catalog
+  numbers (e.g., ``No. 9``, ``ISO 216``) and capitalized titles starting with
+  ``"The ..."`` (e.g., ``"The Modern Prometheus"``).
 
 Consumes ONLY ``question`` and raw passage text (zero benchmark labels).
 Output scores are **uncalibrated heuristic/raw signals**, not probabilities.
-
-Known Limitation — NLI with Interrogative Questions:
-    ``_question_to_hypothesis`` wraps an interrogative question inside a
-    declarative template (``"This passage directly answers the question: ..."``)
-    because MNLI/FEVER/ANLI-trained NLI encoders expect declarative
-    ``(premise, hypothesis)`` entailment pairs rather than questions. This
-    meta-entailment formulation is out-of-distribution relative to standard NLI
-    training data and can yield noisy or poorly separated scores—especially on
-    ``partial`` evidence—requiring empirical validation on the dev set.
 """
 
 from __future__ import annotations
@@ -38,25 +38,61 @@ _STOPWORDS = {
     "when", "where", "which", "who", "whose", "with", "year",
 }
 _YEAR_RE = re.compile(r"\b(1[0-9]{3}|20[0-9]{2})\b")
+_CATALOG_REF_RE = re.compile(r"\b(?:no\.?|iso|rfc|sts-|mil-std-)\s*\d+\b", re.IGNORECASE)
 _NUM_RE = re.compile(r"\b\d+(?:[.,]\d+)?\b")
-_PROPER_NOUN_RE = re.compile(r"\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)+\b")
+_PERSON_NAME_RE = re.compile(r"\b([A-Z][a-z]+)\s+([A-Z][a-z]+)\b")
+_NON_PERSON_LEADERS = frozenset(
+    {
+        "the", "this", "that", "in", "on", "at", "for", "from", "new", "old",
+        "modern", "early", "late", "standard", "international", "united",
+        "mount", "lake", "ocean", "sea", "river", "east", "west", "north", "south",
+    }
+)
 
 
 def _content_tokens(text: str) -> set[str]:
     return {t for t in _TOKEN_RE.findall(text.lower()) if t not in _STOPWORDS and len(t) > 1}
 
 
+def _has_plausible_person_name(text: str) -> bool:
+    """Return True if text contains a two-word capitalized span unlikely to be a title/place."""
+    for match in _PERSON_NAME_RE.finditer(text):
+        first, second = match.group(1), match.group(2)
+        if first.lower() in _NON_PERSON_LEADERS or second.lower() in _NON_PERSON_LEADERS:
+            continue
+        # Reject spans immediately preceded by "The " (commonly work titles like "The Modern Prometheus")
+        prefix = text[max(0, match.start() - 4) : match.start()].lower()
+        if prefix.endswith("the "):
+            continue
+        return True
+    return False
+
+
+def _has_non_catalog_number(text: str) -> bool:
+    """Return True if text contains a numeric value not part of a catalog/standard identifier."""
+    scrubbed = _CATALOG_REF_RE.sub(" ", text)
+    return bool(_NUM_RE.search(scrubbed))
+
+
 def _answer_span_heuristic(question: str, combined_text: str) -> float:
-    """Lightweight type-aware signal checking whether passages appear to carry an answer span."""
+    """Tightened type-aware heuristic checking whether passages appear to carry an answer span."""
     if not combined_text.strip():
         return 0.0
     q_low = question.lower().strip()
     if "what year" in q_low or q_low.startswith("when "):
         return 1.0 if _YEAR_RE.search(combined_text) else 0.0
-    if q_low.startswith("how many") or "number of" in q_low or "approximate" in q_low or "bit length" in q_low or "degrees" in q_low or "atomic number" in q_low or "port number" in q_low:
-        return 1.0 if _NUM_RE.search(combined_text) else 0.0
+    if (
+        q_low.startswith("how many")
+        or "number of" in q_low
+        or "approximate" in q_low
+        or "bit length" in q_low
+        or "degrees" in q_low
+        or "atomic number" in q_low
+        or "port number" in q_low
+    ):
+        return 1.0 if _has_non_catalog_number(combined_text) else 0.0
     if q_low.startswith("who "):
-        return 1.0 if _PROPER_NOUN_RE.search(combined_text) else 0.25
+        return 1.0 if _has_plausible_person_name(combined_text) else 0.0
     q_toks = _content_tokens(question)
     p_toks = _content_tokens(combined_text)
     if not q_toks:
@@ -79,14 +115,16 @@ class EvidenceSufficiencyChecker:
         sufficiency_threshold: float = 0.50,
         check_question_coverage: bool = True,
         check_answer_span_signal: bool = True,
+        use_nli_sufficiency: bool = False,
         allow_mock: bool = False,
     ) -> None:
-        if nli_backend is not None:
+        if use_nli_sufficiency and nli_backend is not None:
             assert_no_mock_nli_for_experiment(nli_backend, allow_mock=allow_mock)
         self.nli_backend = nli_backend
         self.sufficiency_threshold = sufficiency_threshold
         self.check_question_coverage = check_question_coverage
         self.check_answer_span_signal = check_answer_span_signal
+        self.use_nli_sufficiency = use_nli_sufficiency
 
     def check(
         self,
@@ -96,6 +134,7 @@ class EvidenceSufficiencyChecker:
         """Assess whether supplied/retrieved passages appear sufficient before generation."""
         t0 = time.perf_counter()
         sanitized = sanitize_chunks_for_model(chunks)
+        nli_active = bool(self.use_nli_sufficiency and self.nli_backend is not None)
         if not sanitized:
             elapsed = (time.perf_counter() - t0) * 1000.0
             return EvidenceSufficiencyResult(
@@ -103,7 +142,7 @@ class EvidenceSufficiencyChecker:
                 is_sufficient=False,
                 question_coverage_score=0.0 if self.check_question_coverage else None,
                 answer_span_score=0.0 if self.check_answer_span_signal else None,
-                nli_sufficiency_score=0.0 if self.nli_backend is not None else None,
+                nli_sufficiency_score=0.0 if nli_active else None,
                 scores_are_calibrated=False,
                 explanation="No evidence passages were supplied.",
                 latency_ms=round(elapsed, 3),
@@ -119,22 +158,22 @@ class EvidenceSufficiencyChecker:
             p_toks = _content_tokens(combined_text)
             cov_score = round(len(q_toks & p_toks) / len(q_toks), 4) if q_toks else 0.5
             components["coverage"] = cov_score
-            weights["coverage"] = 0.4
+            weights["coverage"] = 0.40 if nli_active else 0.55
 
         span_score: float | None = None
         if self.check_answer_span_signal:
             span_score = _answer_span_heuristic(question, combined_text)
             components["answer_span"] = span_score
-            weights["answer_span"] = 0.3
+            weights["answer_span"] = 0.30 if nli_active else 0.45
 
         nli_score: float | None = None
-        if self.nli_backend is not None:
+        if nli_active and self.nli_backend is not None:
             hypothesis = _question_to_hypothesis(question)
             pairs = [(text, hypothesis) for _, text in sanitized]
             scored = self.nli_backend.score_pairs(pairs)
             nli_score = round(max((s.entailment for s in scored), default=0.0), 4)
             components["nli_sufficiency"] = nli_score
-            weights["nli_sufficiency"] = 0.3
+            weights["nli_sufficiency"] = 0.30
 
         total_w = sum(weights.values())
         composite = (
@@ -148,8 +187,9 @@ class EvidenceSufficiencyChecker:
 
         parts = [f"{k}={v:.3f}" for k, v in components.items()]
         verdict = "sufficient" if is_sufficient else "insufficient"
+        nli_note = "interrogative_nli=ON" if nli_active else "interrogative_nli=OFF"
         explanation = (
-            f"Raw heuristic sufficiency={composite:.3f} ({verdict}, threshold={self.sufficiency_threshold:.2f}); "
+            f"Raw heuristic sufficiency={composite:.3f} ({verdict}, threshold={self.sufficiency_threshold:.2f}, {nli_note}); "
             f"signals: {', '.join(parts) if parts else 'none'}. Scores are uncalibrated."
         )
         return EvidenceSufficiencyResult(

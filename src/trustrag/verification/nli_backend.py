@@ -141,6 +141,11 @@ class HuggingFaceNLIBackend:
         self._tokenizer = None
         self._model = None
         self._label_idx: dict[str, int] | None = None
+        self._id2label: dict[int, str] | None = None
+
+    def get_id2label(self) -> dict[int, str] | None:
+        """Return resolved Hugging Face ``id2label`` mapping after load."""
+        return dict(self._id2label) if self._id2label is not None else None
 
     def load(self) -> None:
         """Explicitly load tokenizer and NLI sequence classification model."""
@@ -168,9 +173,9 @@ class HuggingFaceNLIBackend:
             self.model_name,
             local_files_only=self.local_files_only,
         )
-        self._label_idx = _resolve_nli_label_indices(
-            getattr(self._model.config, "id2label", None)
-        )
+        raw_id2label = getattr(self._model.config, "id2label", None)
+        self._id2label = {int(k): str(v) for k, v in raw_id2label.items()} if raw_id2label else None
+        self._label_idx = _resolve_nli_label_indices(raw_id2label)
         self._model.to(resolved)
         self._model.eval()
 
@@ -228,6 +233,7 @@ class HuggingFaceNLIBackend:
             del self._tokenizer
             self._tokenizer = None
         self._label_idx = None
+        self._id2label = None
         self._resolved_device = None
         release_model_memory()
 

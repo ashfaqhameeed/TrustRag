@@ -4,7 +4,8 @@
 
 ## Files Tracked in Git
 
-- `dev/paired_dev_64.jsonl` — **16 base dev questions × 4 paired conditions = 64 cases** (for calibration, threshold tuning, and Phase 3/6 pilots only).
+- `dev/paired_dev_64.jsonl` — **16 base dev questions × 4 paired conditions = 64 cases** (original `v1.0`, preserved unmodified).
+- `dev/paired_dev_64_v1_1.jsonl` — **Versioned `v1.1` dev split** (fixes `D004` distractor leak `"Symphony No. 9"` in `partial`/`missing` and adds `D011_zone_vs_range_wording_nuance` review flag; see `dev/dev_v1_1_changelog.json`). All `64` cases remain `provisional_pending_manual_review`.
 - `dev/dev_retrieval_corpus.jsonl` — **96 deduplicated chunks (96 globally unique deterministic IDs)** derived strictly from dev passages for the **separate end-to-end retrieval evaluation track** (rebuilt in Phase 3D to fix earlier `chunk_id` collisions; does not include test passages).
 - `dev/dev_retrieval_queries.jsonl` — **16 dev queries** with **16 verified supporting chunk-ID mappings** (`is_supporting=True`, matching `base_question_id`).
 - `dev/dev_retrieval_corpus_validation.json` — Automated uniqueness & provenance audit (`valid: true`).

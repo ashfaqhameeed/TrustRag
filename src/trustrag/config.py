@@ -115,6 +115,7 @@ class EvidenceSufficiencyConfig(BaseModel):
     sufficiency_threshold: float = 0.50
     check_question_coverage: bool = True
     check_answer_span_signal: bool = True
+    use_nli_sufficiency: bool = False  # Isolated by default (interrogative NLI OOD issue)
 
 
 class ClaimVerificationConfig(BaseModel):

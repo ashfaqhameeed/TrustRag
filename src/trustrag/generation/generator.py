@@ -17,7 +17,8 @@ ABSTENTION_MARKER = "INSUFFICIENT_EVIDENCE"
 STANDARD_SYSTEM_PROMPT = (
     "You are a helpful question-answering assistant. "
     "Answer the question concisely using the provided evidence passages. "
-    "Cite supporting passages inline using their exact bracketed IDs, e.g. [chunk_id]."
+    "Cite supporting passages inline using only the exact bracketed passage ID shown before each passage, "
+    "for example [c1] or [c2]."
 )
 
 ABSTENTION_SYSTEM_PROMPT = (
@@ -26,10 +27,15 @@ ABSTENTION_SYSTEM_PROMPT = (
     "Do NOT rely on outside knowledge or guess missing details. "
     "If the evidence is missing, incomplete, or contradictory, do NOT answer the question; "
     f"instead respond exactly with: {ABSTENTION_MARKER}: followed by a brief reason. "
-    "When answering, cite supporting passages inline using their exact bracketed IDs, e.g. [chunk_id]."
+    "When answering, cite supporting passages inline using only the exact bracketed passage ID shown before each passage, "
+    "for example [c1] or [c2]."
 )
 
 _CITATION_PATTERN = re.compile(r"\[([^\[\]\s]+)\]")
+_PREFIX_PATTERN = re.compile(r"^(?:chunk_id|passage_id|doc_id|source_id)\s*:\s*", re.IGNORECASE)
+_PLACEHOLDER_IDS = frozenset(
+    {"chunk_id", "passage_id", "doc_id", "source_id", "id", "chunk", "source"}
+)
 
 
 def format_evidence_context(chunks: Sequence[RetrievedChunk]) -> str:
@@ -52,7 +58,7 @@ def build_prompt(
     """Build identical user prompt structure across controlled baselines."""
     context = format_evidence_context(chunks)
     citation_note = (
-        " Include exact inline citations like [chunk_id] for factual statements."
+        " Include exact inline citations using the passage ID tags above, for example [c1] or [c2]."
         if require_inline_citations
         else ""
     )
@@ -64,14 +70,26 @@ def build_prompt(
 
 
 def extract_citations(text: str) -> list[str]:
-    """Extract unique bracketed citation IDs preserving order of appearance."""
+    """Extract unique bracketed citation IDs, normalizing optional prefixes and dropping placeholders.
+
+    Examples:
+        - ``"[c1]"`` -> ``["c1"]``
+        - ``"[chunk_id:c3]"`` -> ``["c3"]``
+        - ``"[chunk_id]"`` -> ``[]`` (literal placeholder rejected)
+    """
     seen: set[str] = set()
     citations: list[str] = []
-    for match in _CITATION_PATTERN.findall(text):
-        cleaned = match.strip()
-        if cleaned and cleaned not in seen:
-            seen.add(cleaned)
-            citations.append(cleaned)
+    for raw_match in _CITATION_PATTERN.findall(text):
+        cleaned = raw_match.strip()
+        # Reject bare literal placeholder tags before prefix stripping
+        if cleaned.lower().rstrip(":") in _PLACEHOLDER_IDS:
+            continue
+        normalized = _PREFIX_PATTERN.sub("", cleaned).strip()
+        if not normalized or normalized.lower() in _PLACEHOLDER_IDS:
+            continue
+        if normalized not in seen:
+            seen.add(normalized)
+            citations.append(normalized)
     return citations
 
 

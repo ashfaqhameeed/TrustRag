@@ -231,6 +231,7 @@ class TrustRAGPipeline:
                 sufficiency_threshold=ver.evidence_sufficiency.sufficiency_threshold,
                 check_question_coverage=ver.evidence_sufficiency.check_question_coverage,
                 check_answer_span_signal=ver.evidence_sufficiency.check_answer_span_signal,
+                use_nli_sufficiency=ver.evidence_sufficiency.use_nli_sufficiency,
                 allow_mock=self.allow_mock,
             )
             if ver.evidence_sufficiency.enabled

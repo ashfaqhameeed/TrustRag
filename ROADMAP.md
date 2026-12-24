@@ -148,7 +148,25 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 - [x] Executed [notebooks/TrustRAG_Phase4_Colab.ipynb](notebooks/TrustRAG_Phase4_Colab.ipynb) on Google Colab (**Tesla T4**, `is_mock: false`, `scores_are_calibrated: false`); preserved unmodified `phase4_dev_verification_summary.json`, `phase4_dev_verification_nli_64.jsonl` (`64` rows), and `phase4_dev_verification_c3_c6.jsonl` (`32` runs on `D001`/`D002`).
 - [x] Audited findings in [experiments/artifacts/phase4_verification_report.md](experiments/artifacts/phase4_verification_report.md): verified exact metric recomputation, opaque ID isolation, toggles, and dual-evidence conflict detection (`CONFLICTING_EVIDENCE` confirmed live on `C3`/`C4`/`C6`). **Key issues identified before Phase 5:** `nli-deberta-v3-small` produced `28/48` contradiction FPs (`med 0.997` vs TP `med 0.999` — cannot be fixed by threshold tuning alone!) and `1` FN (`D009`); `[chunk_id:c3]` literal placeholder echoing broke citation parsing (`ex=0.0`); `D009` inverted interrogative NLI sufficiency (`0.079` complete vs `0.947` partial); `D004_partial`/`missing` distractor leaked `"Symphony No. 9"`.
 
-**Exit criteria:** Met — real T4 audit completed, documented, and preserved unmodified. **Stopped before Phase 5 pending recommended fixes.**
+**Exit criteria:** Met — real T4 audit completed, documented, and preserved unmodified.
+
+---
+
+## Phase 4B — Verification Reliability Correction (Local Complete — Colab Pending Execution)
+**Goal:** Resolve the citation formatting bug, interrogative NLI sufficiency issue, `D004` distractor leak, and prepare exploratory dev-only comparison of stronger NLI checkpoints before Phase 5 calibration.
+
+**Completed Local Work (2026-12-25):**
+- [x] **Citation prompts & parser fixed (`src/trustrag/generation/generator.py`):** Replaced literal `[chunk_id]` prompt placeholders with concrete opaque examples (`[c1]`, `[c2]`); `extract_citations()` now normalizes optional `chunk_id:`/`passage_id:`/`doc_id:`/`source_id:` prefixes and rejects bare literal placeholders.
+- [x] **Evidence sufficiency hardened (`evidence_sufficiency.py`, `config.py`, `pipeline.py`):** Isolated/disabled interrogative NLI scoring by default (`use_nli_sufficiency=False`) and tightened `_answer_span_heuristic` (rejects `"The Modern Prometheus"` for `who` and catalog identifiers like `No. 9` / `ISO 216` for `how many`).
+- [x] **Versioned dev benchmark `v1.1` (original `v1.0` preserved untouched):** Created `data/benchmarks/dev/paired_dev_64_v1_1.jsonl` + `dev_v1_1_changelog.json` via `scripts/create_dev_benchmark_v1_1.py` fixing `D004` `"Symphony No. 9"` answer leak and flagging `D011` (`D011_zone_vs_range_wording_nuance`). All cases stay `provisional_pending_manual_review`.
+- [x] **Configurable NLI comparison & sanity checks (`src/trustrag/verification/nli_comparison.py`):** Verified exact HF IDs (`cross-encoder/nli-deberta-v3-small`, `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli`, `MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli`) + `id2label` mappings, 6 declarative label/direction sanity checks, case-level + pair-level P/R/F1/AUROC, latency, and RAM/VRAM logging. Marked exploratory only (question-grouped dev validation reserved for Phase 5).
+- [x] **Notebook & regression tests:** Created [notebooks/TrustRAG_Phase4B_Colab.ipynb](notebooks/TrustRAG_Phase4B_Colab.ipynb) (sequential loading, OOM & sanity-failure guards, `phase4b_` outputs, dev `v1.1` only) and `tests/unit/test_phase4b_corrections.py`.
+
+**Next Verification Steps Before Phase 5:**
+- [ ] Run [notebooks/TrustRAG_Phase4B_Colab.ipynb](notebooks/TrustRAG_Phase4B_Colab.ipynb) on Google Colab (Tesla T4) for exploratory 3-model NLI comparison on `paired_dev_64_v1_1.jsonl`.
+- [ ] Run **separate real-model dev verification** of the citation prompt/parser fix (`[c1]`, `[chunk_id:c3]`) and tightened/isolated evidence-sufficiency heuristic before Phase 5 calibration.
+
+**Exit criteria:** Local tests, lint, protected hashes, and rebuilt ZIP passing. **Stopped before GPU execution & Phase 5.**
 
 ---
 
