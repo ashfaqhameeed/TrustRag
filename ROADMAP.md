@@ -144,10 +144,11 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 - [x] **6-config pipeline integration (`src/trustrag/pipeline.py` & `schemas.py`):** `TrustRAGPipeline` wires `C1`–`C6` identically to `RESEARCH_DESIGN.md`, strips all benchmark labels/metadata (`strip_benchmark_labels`), emits structured `VerificationSummary`, and short-circuits pre-gen insufficiency on `C3`/`C5`/`C6`.
 - [x] **Separate Phase 4 Colab notebook:** [notebooks/TrustRAG_Phase4_Colab.ipynb](notebooks/TrustRAG_Phase4_Colab.ipynb) (dev-only `paired_dev_64.jsonl`, CUDA PyTorch preserved, explicit `.load()` + warm-up + `torch.cuda.synchronize()`, Drive fallback, manual export, new `phase4_` output filenames).
 
-**Pending User Execution / Approval:**
-- [ ] Run [notebooks/TrustRAG_Phase4_Colab.ipynb](notebooks/TrustRAG_Phase4_Colab.ipynb) on Google Colab (Tesla T4) for real `nli-deberta-v3-small` + `Qwen2.5-1.5B-Instruct` dev verification.
+**Completed Real-Model T4 Dev Audit (2026-12-25):**
+- [x] Executed [notebooks/TrustRAG_Phase4_Colab.ipynb](notebooks/TrustRAG_Phase4_Colab.ipynb) on Google Colab (**Tesla T4**, `is_mock: false`, `scores_are_calibrated: false`); preserved unmodified `phase4_dev_verification_summary.json`, `phase4_dev_verification_nli_64.jsonl` (`64` rows), and `phase4_dev_verification_c3_c6.jsonl` (`32` runs on `D001`/`D002`).
+- [x] Audited findings in [experiments/artifacts/phase4_verification_report.md](experiments/artifacts/phase4_verification_report.md): verified exact metric recomputation, opaque ID isolation, toggles, and dual-evidence conflict detection (`CONFLICTING_EVIDENCE` confirmed live on `C3`/`C4`/`C6`). **Key issues identified before Phase 5:** `nli-deberta-v3-small` produced `28/48` contradiction FPs (`med 0.997` vs TP `med 0.999` — cannot be fixed by threshold tuning alone!) and `1` FN (`D009`); `[chunk_id:c3]` literal placeholder echoing broke citation parsing (`ex=0.0`); `D009` inverted interrogative NLI sufficiency (`0.079` complete vs `0.947` partial); `D004_partial`/`missing` distractor leaked `"Symphony No. 9"`.
 
-**Exit criteria:** Local code, leakage isolation, offline tests, lint, and Colab ZIP passing; real-model GPU verification pending approval.
+**Exit criteria:** Met — real T4 audit completed, documented, and preserved unmodified. **Stopped before Phase 5 pending recommended fixes.**
 
 ---
 

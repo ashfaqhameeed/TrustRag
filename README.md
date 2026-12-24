@@ -1,6 +1,6 @@
 # TrustRAG: A Controlled Evaluation of Evidence Verification and Uncertainty-Aware Abstention in Retrieval-Augmented Generation
 
-> **Status:** Phase 1–3D and **Phase 4 (Evidence Verification & Hallucination Detection — Local Complete)** done. Phase 4 dev-only Colab notebook ([notebooks/TrustRAG_Phase4_Colab.ipynb](notebooks/TrustRAG_Phase4_Colab.ipynb)) is ready for real `nli-deberta-v3-small` + `Qwen2.5-1.5B-Instruct` verification. All `264` paired benchmark cases remain **`provisional_pending_manual_review`**.
+> **Status:** Phase 1–3D and **Phase 4 (Evidence Verification, Opaque IDs & Real T4 Dev Audit)** Complete. Findings & required pre-Phase-5 corrections are documented in [experiments/artifacts/phase4_verification_report.md](experiments/artifacts/phase4_verification_report.md). All `264` paired benchmark cases remain **`provisional_pending_manual_review`**. Stopped before Phase 5.
 
 TrustRAG is a modular, research-oriented, local-first framework for the **controlled empirical evaluation** of evidence verification, contradiction detection, and uncertainty-aware abstention in Retrieval-Augmented Generation (RAG).
 
