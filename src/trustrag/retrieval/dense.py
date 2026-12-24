@@ -13,6 +13,7 @@ from typing import Protocol, Sequence, runtime_checkable
 
 import numpy as np
 
+from trustrag.retrieval.validation import assert_unique_chunk_ids
 from trustrag.schemas import Chunk, RetrievedChunk
 from trustrag.utils.env import bootstrap_cache_env
 from trustrag.utils.profiling import release_model_memory
@@ -51,6 +52,10 @@ class SentenceTransformerEmbedder:
         self.batch_size = batch_size
         self.local_files_only = local_files_only
         self._model = None
+
+    def load(self) -> None:
+        """Explicitly load embedding model weights (separating cold-start timing)."""
+        self._ensure_loaded()
 
     def _ensure_loaded(self) -> None:
         if self._model is not None:
@@ -126,6 +131,7 @@ class DenseRetriever:
 
     def build_index(self, chunks: Sequence[Chunk]) -> None:
         """Embed and index ``chunks`` using FAISS (or exact NumPy cosine fallback)."""
+        assert_unique_chunk_ids(chunks, context="DenseRetriever.build_index")
         self._chunks = list(chunks)
         if not self._chunks:
             self._vectors = None
@@ -244,6 +250,7 @@ class DenseRetriever:
             for line in fh:
                 if line.strip():
                     chunks.append(Chunk.model_validate_json(line))
+        assert_unique_chunk_ids(chunks, context="DenseRetriever.load")
 
         retriever = cls(embedder=embedder, prefer_faiss=prefer_faiss)
         retriever._chunks = chunks

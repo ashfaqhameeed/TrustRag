@@ -1,0 +1,9 @@
+{
+  "valid": true,
+  "num_chunks": 96,
+  "num_unique_chunk_ids": 96,
+  "duplicate_chunk_ids": [],
+  "num_queries": 16,
+  "verified_relevant_mappings": 16,
+  "errors": []
+}

@@ -6,6 +6,7 @@ import logging
 import time
 from typing import Protocol, Sequence, runtime_checkable
 
+from trustrag.retrieval.validation import assert_unique_retrieved_chunk_ids
 from trustrag.schemas import RetrievedChunk
 from trustrag.utils.env import bootstrap_cache_env
 from trustrag.utils.profiling import release_model_memory
@@ -42,6 +43,10 @@ class SentenceTransformerCrossEncoderBackend:
         self.batch_size = batch_size
         self.local_files_only = local_files_only
         self._model = None
+
+    def load(self) -> None:
+        """Explicitly load cross-encoder weights (separating cold-start timing)."""
+        self._ensure_loaded()
 
     def _ensure_loaded(self) -> None:
         if self._model is not None:
@@ -96,6 +101,12 @@ class CrossEncoderReranker:
         )
         self.model_name = self.backend.model_name
 
+    def load(self) -> None:
+        """Explicitly load underlying backend weights if it exposes ``load()``."""
+        loader = getattr(self.backend, "load", None)
+        if callable(loader):
+            loader()
+
     def rerank_with_telemetry(
         self,
         query: str,
@@ -106,6 +117,9 @@ class CrossEncoderReranker:
         """Rerank ``candidates`` and return reordered hits plus latency (ms)."""
         if not candidates or top_k <= 0:
             return [], {"rerank_ms": 0.0}
+        assert_unique_retrieved_chunk_ids(
+            candidates, context="CrossEncoderReranker.rerank"
+        )
 
         if not self.enabled:
             trimmed = [c.model_copy(deep=True) for c in candidates[:top_k]]

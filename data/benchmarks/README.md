@@ -5,8 +5,9 @@
 ## Files Tracked in Git
 
 - `dev/paired_dev_64.jsonl` — **16 base dev questions × 4 paired conditions = 64 cases** (for calibration, threshold tuning, and Phase 3/6 pilots only).
-- `dev/dev_retrieval_corpus.jsonl` — **96 deduplicated chunks** derived strictly from dev passages for the **separate end-to-end retrieval evaluation track** (does not include test passages).
-- `dev/dev_retrieval_queries.jsonl` — **16 dev queries** with supporting chunk IDs for Phase 3 retrieval verification.
+- `dev/dev_retrieval_corpus.jsonl` — **96 deduplicated chunks (96 globally unique deterministic IDs)** derived strictly from dev passages for the **separate end-to-end retrieval evaluation track** (rebuilt in Phase 3D to fix earlier `chunk_id` collisions; does not include test passages).
+- `dev/dev_retrieval_queries.jsonl` — **16 dev queries** with **16 verified supporting chunk-ID mappings** (`is_supporting=True`, matching `base_question_id`).
+- `dev/dev_retrieval_corpus_validation.json` — Automated uniqueness & provenance audit (`valid: true`).
 - `test/paired_test_200.jsonl` — **50 base test questions × 4 paired conditions = 200 cases** (held out strictly for Phase 7 evaluation; **do not tune thresholds on this file**).
 - `validation_report.json` — Automated audit produced by `scripts/build_paired_benchmark.py`.
 - `MANUAL_REVIEW_CHECKLIST.md` — Blank per-question hardening & manual factual verification checklist covering all `16` dev (`D001`–`D016`) and `50` test (`T001`–`T050`) base questions.

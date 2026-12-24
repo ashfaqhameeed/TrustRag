@@ -7,6 +7,10 @@ from typing import Literal, Sequence
 
 from trustrag.retrieval.dense import DenseRetriever
 from trustrag.retrieval.sparse import BM25Retriever
+from trustrag.retrieval.validation import (
+    assert_unique_chunk_ids,
+    assert_unique_retrieved_chunk_ids,
+)
 from trustrag.schemas import Chunk, RetrievedChunk
 
 
@@ -50,6 +54,7 @@ class HybridRetriever:
 
     def build_index(self, chunks: Sequence[Chunk]) -> None:
         """Build both dense and sparse indices over the identical chunk sequence."""
+        assert_unique_chunk_ids(chunks, context="HybridRetriever.build_index")
         self.dense.build_index(chunks)
         self.sparse.build_index(chunks)
 
@@ -71,6 +76,12 @@ class HybridRetriever:
         sparse_ms = (time.perf_counter() - t1) * 1000.0
 
         t2 = time.perf_counter()
+        assert_unique_retrieved_chunk_ids(
+            dense_hits, context="HybridRetriever.search(dense_hits)"
+        )
+        assert_unique_retrieved_chunk_ids(
+            sparse_hits, context="HybridRetriever.search(sparse_hits)"
+        )
         dense_map: dict[str, RetrievedChunk] = {h.chunk.chunk_id: h for h in dense_hits}
         sparse_map: dict[str, RetrievedChunk] = {h.chunk.chunk_id: h for h in sparse_hits}
         all_ids = sorted(set(dense_map) | set(sparse_map))

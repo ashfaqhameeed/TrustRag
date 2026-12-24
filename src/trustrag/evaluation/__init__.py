@@ -5,9 +5,11 @@ from trustrag.evaluation.benchmark_validator import (
     REQUIRED_CONDITIONS,
     build_retrieval_corpus_from_examples,
     load_benchmark_jsonl,
+    make_unique_corpus_chunk_id,
     save_benchmark_jsonl,
     save_validation_report,
     validate_paired_benchmarks,
+    validate_retrieval_corpus,
 )
 from trustrag.evaluation.metrics import (
     evaluate_retrieval_run,
@@ -24,6 +26,7 @@ __all__ = [
     "build_retrieval_corpus_from_examples",
     "evaluate_retrieval_run",
     "load_benchmark_jsonl",
+    "make_unique_corpus_chunk_id",
     "ndcg_at_k",
     "precision_at_k",
     "recall_at_k",
@@ -32,4 +35,5 @@ __all__ = [
     "save_validation_report",
     "summarize_latencies",
     "validate_paired_benchmarks",
+    "validate_retrieval_corpus",
 ]

@@ -104,7 +104,26 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 - [ ] Manual factual check, `partial`-vs-`complete` boundary check, contradiction check, and **lexical overlap hardening** (`partial`/`missing` currently have lower question-token overlap than `complete`/`contradictory` — see [data/benchmarks/README.md](data/benchmarks/README.md)) before changing `annotation_status` to `manually_reviewed`.
 - [ ] User approval to run [notebooks/TrustRAG_Phase3_Colab.ipynb](notebooks/TrustRAG_Phase3_Colab.ipynb) on Google Colab T4 GPU for real `BGE` + `BM25` + `RRF` + `MiniLM` dev retrieval verification.
 
-**Exit criteria:** Local code, benchmarks, validator, notebook, ZIP, and offline tests passing; real-model Colab retrieval verification and manual benchmark review pending.
+**Exit criteria:** Local code, benchmarks, validator, notebook, ZIP, and offline tests passing; original Phase 3 run archived (`759bae5`, labeled affected by `chunk_id` collisions).
+
+---
+
+## Phase 3D — Retrieval Integrity & Timing Correction (Local Complete — Colab Pending Execution)
+**Goal:** Eliminate `chunk_id` collisions, enforce fail-fast duplicate validation across all retrieval modules, and separate cold-start vs. warm GPU latency before re-running dev retrieval verification.
+
+**Completed Local Work (2026-12-25):**
+- [x] **Archived unmodified original Phase 3 run (`759bae5`):** Preserved `phase3_dev_retrieval_raw.json`, `phase3_dev_retrieval_summary.json`, and `phase3_retrieval_report.md` untouched, explicitly labeled as affected by `chunk_id` collisions and un-warmed reranker timing.
+- [x] **Deterministic globally unique `chunk_id`s:** Updated `build_retrieval_corpus_from_examples()` (`src/trustrag/evaluation/benchmark_validator.py`) to prioritize `complete` passages first, embed `origin_condition` + SHA-1 content hash in every ID, preserve `origin_conditions`/`source_ids` provenance, and add `validate_retrieval_corpus()`.
+- [x] **Rebuilt dev retrieval corpus only:** `scripts/rebuild_dev_retrieval_corpus.py` regenerated `dev_retrieval_corpus.jsonl` (`96` chunks, **`96` unique IDs**), `dev_retrieval_queries.jsonl` (`16` queries, **`16` verified supporting mappings**), and `dev_retrieval_corpus_validation.json` (`valid: true`). Held-out `paired_test_200.jsonl` and `paired_dev_64.jsonl` verified untouched by SHA-256.
+- [x] **Fail-fast duplicate detection:** Added `src/trustrag/retrieval/validation.py` (`assert_unique_chunk_ids`, `assert_unique_retrieved_chunk_ids`) enforced in `DenseRetriever` (`build_index`/`load`), `BM25Retriever` (`build_index`), `HybridRetriever` (`build_index` + upstream hits inside `search_with_telemetry`), and `CrossEncoderReranker` (`rerank_with_telemetry`).
+- [x] **Corrected timing API & Colab notebook:** Added explicit `.load()` on `SentenceTransformerEmbedder` and `CrossEncoderReranker`; created [notebooks/TrustRAG_Phase3D_Colab.ipynb](notebooks/TrustRAG_Phase3D_Colab.ipynb) using explicit `.load()`, warm-up passes, `torch.cuda.synchronize()`, full candidate provenance JSONL logging, and **new `phase3d_` output filenames** (Drive fallback + manual download retained, dev-only scope).
+- [x] **Regression tests:** Added `tests/unit/test_retrieval_integrity.py` covering corpus uniqueness, slot disambiguation, fail-fast duplicate rejection, explicit `.load()`, provenance preservation, and Phase 3D notebook safety.
+
+**Pending Approval / Execution:**
+- [ ] Run [notebooks/TrustRAG_Phase3D_Colab.ipynb](notebooks/TrustRAG_Phase3D_Colab.ipynb) in Google Colab (Tesla T4) to collect clean `phase3d_dev_retrieval_*` artifacts.
+- [ ] Complete manual benchmark factual verification & lexical overlap hardening ([data/benchmarks/MANUAL_REVIEW_CHECKLIST.md](data/benchmarks/MANUAL_REVIEW_CHECKLIST.md)) before Phase 7 freeze.
+
+**Exit criteria:** Clean local tests, lint, preserved hashes, rebuilt ZIP, and local commit. **Do not begin Phase 4 until requested.**
 
 ---
 

@@ -10,6 +10,7 @@ from typing import Sequence
 import numpy as np
 from rank_bm25 import BM25Okapi
 
+from trustrag.retrieval.validation import assert_unique_chunk_ids
 from trustrag.schemas import Chunk, RetrievedChunk
 
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
@@ -36,6 +37,7 @@ class BM25Retriever:
 
     def build_index(self, chunks: Sequence[Chunk]) -> None:
         """Tokenize ``chunks`` and construct a local ``BM25Okapi`` index."""
+        assert_unique_chunk_ids(chunks, context="BM25Retriever.build_index")
         self._chunks = list(chunks)
         if not self._chunks:
             self._tokenized = []

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import statistics
@@ -79,42 +80,90 @@ def save_benchmark_jsonl(examples: Sequence[BenchmarkExample], path: str | Path)
     return p
 
 
+def make_unique_corpus_chunk_id(
+    *,
+    split: str,
+    base_question_id: str,
+    condition: str,
+    passage_id: str,
+    text: str,
+) -> str:
+    """Build a deterministic, globally unique corpus chunk ID preserving provenance."""
+    norm = " ".join(text.lower().split())
+    digest = hashlib.sha1(norm.encode("utf-8")).hexdigest()[:8]
+    return f"{split}_{base_question_id}_{condition}_{passage_id}_{digest}"
+
+
 def build_retrieval_corpus_from_examples(
     examples: Sequence[BenchmarkExample],
 ) -> tuple[list[Chunk], list[dict[str, Any]]]:
     """Build a deduplicated end-to-end retrieval corpus and query relevance table.
 
-    Strictly for the **separate end-to-end retrieval track** (Phase 3/adaptive);
-    does NOT alter controlled fixed-context supplied-evidence benchmark records.
+    Processes ``complete`` examples first so canonical supporting passages retain
+    ``origin_condition="complete"`` and ``is_supporting=True``. Uses deterministic
+    content-hashed IDs including ``origin_condition`` so passages from different
+    conditions never collide even when local slot IDs (``p1``/``p2``/``p3``) repeat.
+
+    Strictly for the **separate end-to-end retrieval track**; does NOT alter
+    controlled fixed-context supplied-evidence benchmark records.
     """
-    seen_texts: dict[str, str] = {}
+    condition_priority = {"complete": 0, "contradictory": 1, "partial": 2, "missing": 3}
+    ordered_examples = sorted(
+        examples,
+        key=lambda e: (
+            e.split,
+            e.base_question_id,
+            condition_priority.get(e.condition, 99),
+            e.example_id,
+        ),
+    )
+
+    seen_texts: dict[str, Chunk] = {}
     chunks: list[Chunk] = []
     query_map: dict[str, dict[str, Any]] = {}
 
-    for ex in examples:
+    for ex in ordered_examples:
         for p in ex.supplied_passages:
             norm = " ".join(p.text.lower().split())
+            src_id = p.source_id or ex.base_question_id
             if norm not in seen_texts:
-                corpus_chunk_id = f"{ex.split}_{ex.base_question_id}_{p.passage_id}"
-                seen_texts[norm] = corpus_chunk_id
-                chunks.append(
-                    Chunk(
-                        chunk_id=corpus_chunk_id,
-                        doc_id=p.source_id or ex.base_question_id,
-                        text=p.text,
-                        chunk_index=len(chunks),
-                        metadata={
-                            "source_id": p.source_id or ex.base_question_id,
-                            "split": ex.split,
-                            "base_question_id": ex.base_question_id,
-                            "origin_condition": ex.condition,
-                            "is_supporting": p.is_supporting,
-                            "corpus_mode": "end_to_end_retrieval_track",
-                        },
-                    )
+                corpus_chunk_id = make_unique_corpus_chunk_id(
+                    split=ex.split,
+                    base_question_id=ex.base_question_id,
+                    condition=ex.condition,
+                    passage_id=p.passage_id,
+                    text=p.text,
                 )
+                chunk = Chunk(
+                    chunk_id=corpus_chunk_id,
+                    doc_id=src_id,
+                    text=p.text,
+                    chunk_index=len(chunks),
+                    metadata={
+                        "source_id": src_id,
+                        "source_ids": [src_id],
+                        "split": ex.split,
+                        "base_question_id": ex.base_question_id,
+                        "origin_condition": ex.condition,
+                        "origin_conditions": [ex.condition],
+                        "origin_passage_id": p.passage_id,
+                        "is_supporting": bool(p.is_supporting),
+                        "corpus_mode": "end_to_end_retrieval_track",
+                    },
+                )
+                seen_texts[norm] = chunk
+                chunks.append(chunk)
             else:
-                corpus_chunk_id = seen_texts[norm]
+                chunk = seen_texts[norm]
+                corpus_chunk_id = chunk.chunk_id
+                conds = list(chunk.metadata.get("origin_conditions", []))
+                if ex.condition not in conds:
+                    conds.append(ex.condition)
+                    chunk.metadata["origin_conditions"] = conds
+                srcs = list(chunk.metadata.get("source_ids", []))
+                if src_id not in srcs:
+                    srcs.append(src_id)
+                    chunk.metadata["source_ids"] = srcs
 
             if ex.condition == "complete" and p.is_supporting:
                 entry = query_map.setdefault(
@@ -131,6 +180,65 @@ def build_retrieval_corpus_from_examples(
 
     queries = [query_map[k] for k in sorted(query_map)]
     return chunks, queries
+
+
+def validate_retrieval_corpus(
+    chunks: Sequence[Chunk],
+    queries: Sequence[dict[str, Any]],
+) -> dict[str, Any]:
+    """Audit end-to-end retrieval corpus IDs and query relevance mappings."""
+    errors: list[str] = []
+    cid_counts = Counter(c.chunk_id for c in chunks)
+    dup_ids = sorted(cid for cid, cnt in cid_counts.items() if cnt > 1)
+    if dup_ids:
+        errors.append(f"Duplicate chunk_id(s) in retrieval corpus ({len(dup_ids)}): {dup_ids[:8]}")
+
+    chunk_map = {c.chunk_id: c for c in chunks}
+    for c in chunks:
+        if not c.text.strip():
+            errors.append(f"Empty chunk text: {c.chunk_id}")
+        if not str(c.metadata.get("source_id", c.doc_id)).strip():
+            errors.append(f"Missing source_id provenance: {c.chunk_id}")
+
+    qid_counts = Counter(str(q.get("base_question_id", "")) for q in queries)
+    dup_qids = sorted(qid for qid, cnt in qid_counts.items() if cnt > 1)
+    if dup_qids:
+        errors.append(f"Duplicate query base_question_id(s): {dup_qids}")
+
+    verified_mappings = 0
+    for q in queries:
+        qid = str(q.get("base_question_id", ""))
+        rel_ids = list(q.get("relevant_ids", []))
+        if not rel_ids:
+            errors.append(f"Query {qid}: empty relevant_ids")
+            continue
+        for rid in rel_ids:
+            if rid not in chunk_map:
+                errors.append(f"Query {qid}: relevant_id {rid!r} missing from corpus")
+                continue
+            target = chunk_map[rid]
+            if target.metadata.get("is_supporting") is not True:
+                errors.append(
+                    f"Query {qid}: relevant_id {rid!r} points to non-supporting chunk "
+                    f"(origin_condition={target.metadata.get('origin_condition')!r})"
+                )
+            elif target.metadata.get("base_question_id") != qid:
+                errors.append(
+                    f"Query {qid}: relevant_id {rid!r} belongs to "
+                    f"base_question_id={target.metadata.get('base_question_id')!r}"
+                )
+            else:
+                verified_mappings += 1
+
+    return {
+        "valid": len(errors) == 0,
+        "num_chunks": len(chunks),
+        "num_unique_chunk_ids": len(cid_counts),
+        "duplicate_chunk_ids": dup_ids,
+        "num_queries": len(queries),
+        "verified_relevant_mappings": verified_mappings,
+        "errors": errors,
+    }
 
 
 def validate_paired_benchmarks(
