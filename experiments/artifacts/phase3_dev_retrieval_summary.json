@@ -1,0 +1,244 @@
+{
+  "phase": "3_dev_retrieval_verification",
+  "split": "dev_only",
+  "is_mock": false,
+  "seed": 42,
+  "config_hash": "65fea692a348b54d4077c8d17101fe5d180c5b13b7d646525319df0c4d9c4b74",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "dense_backend": "faiss",
+  "hardware": {
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "cpu_count_logical": 2,
+    "total_ram_gb": 12.67,
+    "available_ram_gb": 10.35,
+    "python_version": "3.13.18",
+    "cuda_available": true,
+    "gpu_name": "Tesla T4",
+    "gpu_vram_total_gb": 14.56,
+    "torch_version": "2.14.1+cu130"
+  },
+  "methods": {
+    "dense_bge_faiss": {
+      "num_queries": 16,
+      "mrr": 0.875,
+      "metrics_at_k": {
+        "1": {
+          "recall@1": 0.75,
+          "precision@1": 0.75,
+          "mrr@1": 0.75,
+          "ndcg@1": 0.75
+        },
+        "3": {
+          "recall@3": 1.0,
+          "precision@3": 0.3333,
+          "mrr@3": 0.875,
+          "ndcg@3": 0.9077
+        },
+        "5": {
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr@5": 0.875,
+          "ndcg@5": 0.9077
+        }
+      },
+      "latency": {
+        "mean_ms": 19.717,
+        "median_ms": 12.078,
+        "p95_ms": 110.96,
+        "min_ms": 11.428,
+        "max_ms": 110.96
+      }
+    },
+    "sparse_bm25": {
+      "num_queries": 16,
+      "mrr": 0.8958,
+      "metrics_at_k": {
+        "1": {
+          "recall@1": 0.8125,
+          "precision@1": 0.8125,
+          "mrr@1": 0.8125,
+          "ndcg@1": 0.8125
+        },
+        "3": {
+          "recall@3": 1.0,
+          "precision@3": 0.3333,
+          "mrr@3": 0.8958,
+          "ndcg@3": 0.9226
+        },
+        "5": {
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr@5": 0.8958,
+          "ndcg@5": 0.9226
+        }
+      },
+      "latency": {
+        "mean_ms": 0.527,
+        "median_ms": 0.545,
+        "p95_ms": 0.644,
+        "min_ms": 0.328,
+        "max_ms": 0.644
+      }
+    },
+    "hybrid_rrf": {
+      "num_queries": 16,
+      "mrr": 0.9271,
+      "metrics_at_k": {
+        "1": {
+          "recall@1": 0.875,
+          "precision@1": 0.875,
+          "mrr@1": 0.875,
+          "ndcg@1": 0.875
+        },
+        "3": {
+          "recall@3": 1.0,
+          "precision@3": 0.3333,
+          "mrr@3": 0.9271,
+          "ndcg@3": 0.9457
+        },
+        "5": {
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr@5": 0.9271,
+          "ndcg@5": 0.9457
+        }
+      },
+      "latency": {
+        "mean_ms": 13.373,
+        "median_ms": 12.582,
+        "p95_ms": 22.63,
+        "min_ms": 12.046,
+        "max_ms": 22.63
+      }
+    },
+    "hybrid_rrf_rerank": {
+      "num_queries": 16,
+      "mrr": 0.8615,
+      "metrics_at_k": {
+        "1": {
+          "recall@1": 0.8125,
+          "precision@1": 0.8125,
+          "mrr@1": 0.8125,
+          "ndcg@1": 0.8125
+        },
+        "3": {
+          "recall@3": 0.875,
+          "precision@3": 0.2917,
+          "mrr@3": 0.8333,
+          "ndcg@3": 0.8438
+        },
+        "5": {
+          "recall@5": 1.0,
+          "precision@5": 0.2,
+          "mrr@5": 0.8615,
+          "ndcg@5": 0.8948
+        }
+      },
+      "latency": {
+        "mean_ms": 259.969,
+        "median_ms": 23.137,
+        "p95_ms": 3801.401,
+        "min_ms": 21.746,
+        "max_ms": 3801.401
+      }
+    }
+  },
+  "sample_provenance": [
+    {
+      "query": "D001",
+      "top1": {
+        "chunk": {
+          "chunk_id": "dev_D001_p3",
+          "doc_id": "dev_computing_history_D001_main",
+          "text": "ENIAC was formally dedicated at the University of Pennsylvania in 1946 as an electronic general-purpose digital computer.",
+          "chunk_index": 2,
+          "start_char": 0,
+          "end_char": 0,
+          "metadata": {
+            "source_id": "dev_computing_history_D001_main",
+            "split": "dev",
+            "base_question_id": "D001",
+            "origin_condition": "complete",
+            "is_supporting": true,
+            "corpus_mode": "end_to_end_retrieval_track"
+          }
+        },
+        "retriever": "hybrid",
+        "raw_score": 0.03278688524590164,
+        "rank": 1,
+        "dense_score": 0.8573105335235596,
+        "dense_rank": 1,
+        "sparse_score": 24.53047127008746,
+        "sparse_rank": 1,
+        "fused_score": 0.03278688524590164,
+        "reranker_score": 8.684103012084961,
+        "provenance": {
+          "mode": "end_to_end_retrieval",
+          "source_id": "dev_computing_history_D001_main",
+          "source": "dev_computing_history_D001_main",
+          "retrievers": [
+            "dense",
+            "sparse"
+          ],
+          "fusion_method": "rrf",
+          "rrf_k": 60,
+          "embedding_model": "BAAI/bge-small-en-v1.5",
+          "dense_backend": "faiss",
+          "sparse_model": "BM25Okapi(k1=1.5,b=0.75)",
+          "pre_rerank_rank": 1,
+          "pre_rerank_retriever": "hybrid",
+          "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+        }
+      }
+    },
+    {
+      "query": "D002",
+      "top1": {
+        "chunk": {
+          "chunk_id": "dev_D002_p3",
+          "doc_id": "dev_si_units_D002_main",
+          "text": "The pascal is the SI derived unit of pressure, defined as one newton acting perpendicularly over one square meter.",
+          "chunk_index": 8,
+          "start_char": 0,
+          "end_char": 0,
+          "metadata": {
+            "source_id": "dev_si_units_D002_main",
+            "split": "dev",
+            "base_question_id": "D002",
+            "origin_condition": "complete",
+            "is_supporting": true,
+            "corpus_mode": "end_to_end_retrieval_track"
+          }
+        },
+        "retriever": "hybrid",
+        "raw_score": 0.032266458495966696,
+        "rank": 1,
+        "dense_score": 0.8289092779159546,
+        "dense_rank": 1,
+        "sparse_score": 17.1323475326081,
+        "sparse_rank": 3,
+        "fused_score": 0.032266458495966696,
+        "reranker_score": 5.857255458831787,
+        "provenance": {
+          "mode": "end_to_end_retrieval",
+          "source_id": "dev_si_units_D002_main",
+          "source": "dev_si_units_D002_main",
+          "retrievers": [
+            "dense",
+            "sparse"
+          ],
+          "fusion_method": "rrf",
+          "rrf_k": 60,
+          "embedding_model": "BAAI/bge-small-en-v1.5",
+          "dense_backend": "faiss",
+          "sparse_model": "BM25Okapi(k1=1.5,b=0.75)",
+          "pre_rerank_rank": 1,
+          "pre_rerank_retriever": "hybrid",
+          "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+        }
+      }
+    }
+  ]
+}

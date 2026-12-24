@@ -1,0 +1,1114 @@
+{
+  "dense": [
+    {
+      "id": "D001",
+      "retrieved_ids": [
+        "dev_D001_p3",
+        "dev_D001_p2",
+        "dev_D001_p1",
+        "dev_D001_p2",
+        "dev_D001_p1",
+        "dev_D002_p1",
+        "dev_D003_p1",
+        "dev_D008_p3",
+        "dev_D001_p2",
+        "dev_D002_p2"
+      ],
+      "relevant_ids": [
+        "dev_D001_p3"
+      ],
+      "latency_ms": 26.685166999982357
+    },
+    {
+      "id": "D002",
+      "retrieved_ids": [
+        "dev_D002_p3",
+        "dev_D002_p1",
+        "dev_D002_p2",
+        "dev_D002_p1",
+        "dev_D002_p1",
+        "dev_D010_p1",
+        "dev_D010_p3",
+        "dev_D008_p1",
+        "dev_D002_p2",
+        "dev_D007_p3"
+      ],
+      "relevant_ids": [
+        "dev_D002_p3"
+      ],
+      "latency_ms": 110.95952099992701
+    },
+    {
+      "id": "D003",
+      "retrieved_ids": [
+        "dev_D003_p1",
+        "dev_D003_p1",
+        "dev_D003_p3",
+        "dev_D003_p3",
+        "dev_D003_p2",
+        "dev_D003_p3",
+        "dev_D006_p3",
+        "dev_D009_p2",
+        "dev_D005_p3",
+        "dev_D014_p2"
+      ],
+      "relevant_ids": [
+        "dev_D003_p1"
+      ],
+      "latency_ms": 12.070779999930892
+    },
+    {
+      "id": "D004",
+      "retrieved_ids": [
+        "dev_D004_p1",
+        "dev_D004_p1",
+        "dev_D004_p1",
+        "dev_D004_p2",
+        "dev_D004_p2",
+        "dev_D002_p2",
+        "dev_D002_p1",
+        "dev_D002_p1",
+        "dev_D004_p3",
+        "dev_D002_p1"
+      ],
+      "relevant_ids": [
+        "dev_D004_p1"
+      ],
+      "latency_ms": 14.84579800001029
+    },
+    {
+      "id": "D005",
+      "retrieved_ids": [
+        "dev_D005_p1",
+        "dev_D005_p3",
+        "dev_D005_p3",
+        "dev_D005_p1",
+        "dev_D014_p2",
+        "dev_D014_p3",
+        "dev_D005_p2",
+        "dev_D003_p2",
+        "dev_D005_p3",
+        "dev_D003_p1"
+      ],
+      "relevant_ids": [
+        "dev_D005_p1"
+      ],
+      "latency_ms": 11.49730199995247
+    },
+    {
+      "id": "D006",
+      "retrieved_ids": [
+        "dev_D006_p2",
+        "dev_D006_p1",
+        "dev_D006_p3",
+        "dev_D006_p3",
+        "dev_D006_p3",
+        "dev_D006_p1",
+        "dev_D010_p1",
+        "dev_D010_p1",
+        "dev_D010_p3",
+        "dev_D005_p3"
+      ],
+      "relevant_ids": [
+        "dev_D006_p2"
+      ],
+      "latency_ms": 12.418919999959144
+    },
+    {
+      "id": "D007",
+      "retrieved_ids": [
+        "dev_D007_p3",
+        "dev_D007_p3",
+        "dev_D007_p2",
+        "dev_D007_p1",
+        "dev_D010_p1",
+        "dev_D007_p2",
+        "dev_D010_p3",
+        "dev_D007_p1",
+        "dev_D008_p1",
+        "dev_D016_p1"
+      ],
+      "relevant_ids": [
+        "dev_D007_p3"
+      ],
+      "latency_ms": 11.81212799997411
+    },
+    {
+      "id": "D008",
+      "retrieved_ids": [
+        "dev_D008_p1",
+        "dev_D008_p2",
+        "dev_D008_p3",
+        "dev_D008_p1",
+        "dev_D008_p3",
+        "dev_D016_p3",
+        "dev_D008_p2",
+        "dev_D016_p1",
+        "dev_D013_p3",
+        "dev_D002_p2"
+      ],
+      "relevant_ids": [
+        "dev_D008_p2"
+      ],
+      "latency_ms": 12.629853000021285
+    },
+    {
+      "id": "D009",
+      "retrieved_ids": [
+        "dev_D009_p1",
+        "dev_D009_p3",
+        "dev_D009_p3",
+        "dev_D009_p2",
+        "dev_D005_p3",
+        "dev_D009_p3",
+        "dev_D006_p3",
+        "dev_D002_p1",
+        "dev_D014_p3",
+        "dev_D014_p2"
+      ],
+      "relevant_ids": [
+        "dev_D009_p1"
+      ],
+      "latency_ms": 12.086112000019966
+    },
+    {
+      "id": "D010",
+      "retrieved_ids": [
+        "dev_D010_p3",
+        "dev_D010_p1",
+        "dev_D010_p1",
+        "dev_D010_p2",
+        "dev_D010_p3",
+        "dev_D002_p1",
+        "dev_D006_p3",
+        "dev_D010_p1",
+        "dev_D006_p2",
+        "dev_D006_p1"
+      ],
+      "relevant_ids": [
+        "dev_D010_p1"
+      ],
+      "latency_ms": 11.470227000017985
+    },
+    {
+      "id": "D011",
+      "retrieved_ids": [
+        "dev_D011_p2",
+        "dev_D011_p2",
+        "dev_D011_p1",
+        "dev_D011_p1",
+        "dev_D011_p1",
+        "dev_D011_p3",
+        "dev_D014_p2",
+        "dev_D005_p3",
+        "dev_D014_p3",
+        "dev_D003_p1"
+      ],
+      "relevant_ids": [
+        "dev_D011_p2"
+      ],
+      "latency_ms": 19.850184000006266
+    },
+    {
+      "id": "D012",
+      "retrieved_ids": [
+        "dev_D012_p1",
+        "dev_D012_p2",
+        "dev_D012_p2",
+        "dev_D012_p2",
+        "dev_D012_p1",
+        "dev_D012_p3",
+        "dev_D010_p3",
+        "dev_D009_p2",
+        "dev_D010_p1",
+        "dev_D010_p1"
+      ],
+      "relevant_ids": [
+        "dev_D012_p2"
+      ],
+      "latency_ms": 11.82906200006073
+    },
+    {
+      "id": "D013",
+      "retrieved_ids": [
+        "dev_D013_p1",
+        "dev_D013_p1",
+        "dev_D013_p1",
+        "dev_D013_p2",
+        "dev_D003_p1",
+        "dev_D016_p1",
+        "dev_D013_p3",
+        "dev_D013_p3",
+        "dev_D002_p2",
+        "dev_D010_p1"
+      ],
+      "relevant_ids": [
+        "dev_D013_p1"
+      ],
+      "latency_ms": 12.223461999951724
+    },
+    {
+      "id": "D014",
+      "retrieved_ids": [
+        "dev_D014_p3",
+        "dev_D014_p2",
+        "dev_D014_p3",
+        "dev_D014_p2",
+        "dev_D012_p3",
+        "dev_D009_p2",
+        "dev_D010_p1",
+        "dev_D005_p3",
+        "dev_D011_p1",
+        "dev_D009_p1"
+      ],
+      "relevant_ids": [
+        "dev_D014_p3"
+      ],
+      "latency_ms": 11.609082000063609
+    },
+    {
+      "id": "D015",
+      "retrieved_ids": [
+        "dev_D015_p3",
+        "dev_D015_p2",
+        "dev_D015_p1",
+        "dev_D015_p2",
+        "dev_D004_p1",
+        "dev_D015_p2",
+        "dev_D002_p1",
+        "dev_D004_p3",
+        "dev_D004_p2",
+        "dev_D002_p1"
+      ],
+      "relevant_ids": [
+        "dev_D015_p3"
+      ],
+      "latency_ms": 11.428242999954819
+    },
+    {
+      "id": "D016",
+      "retrieved_ids": [
+        "dev_D016_p1",
+        "dev_D016_p2",
+        "dev_D016_p1",
+        "dev_D016_p3",
+        "dev_D008_p1",
+        "dev_D008_p3",
+        "dev_D002_p1",
+        "dev_D016_p3",
+        "dev_D002_p2",
+        "dev_D008_p3"
+      ],
+      "relevant_ids": [
+        "dev_D016_p2"
+      ],
+      "latency_ms": 12.054082999952698
+    }
+  ],
+  "bm25": [
+    {
+      "id": "D001",
+      "retrieved_ids": [
+        "dev_D001_p3",
+        "dev_D001_p2",
+        "dev_D001_p2",
+        "dev_D001_p1",
+        "dev_D015_p3",
+        "dev_D015_p2",
+        "dev_D008_p3",
+        "dev_D001_p2",
+        "dev_D001_p1",
+        "dev_D016_p2"
+      ],
+      "relevant_ids": [
+        "dev_D001_p3"
+      ],
+      "latency_ms": 0.5479070000546926
+    },
+    {
+      "id": "D002",
+      "retrieved_ids": [
+        "dev_D002_p1",
+        "dev_D002_p2",
+        "dev_D002_p3",
+        "dev_D003_p1",
+        "dev_D003_p1",
+        "dev_D006_p2",
+        "dev_D006_p1",
+        "dev_D006_p3",
+        "dev_D002_p1",
+        "dev_D015_p3"
+      ],
+      "relevant_ids": [
+        "dev_D002_p3"
+      ],
+      "latency_ms": 0.5416559999957826
+    },
+    {
+      "id": "D003",
+      "retrieved_ids": [
+        "dev_D003_p1",
+        "dev_D003_p1",
+        "dev_D003_p3",
+        "dev_D002_p2",
+        "dev_D002_p3",
+        "dev_D003_p3",
+        "dev_D002_p1",
+        "dev_D006_p2",
+        "dev_D006_p1",
+        "dev_D014_p3"
+      ],
+      "relevant_ids": [
+        "dev_D003_p1"
+      ],
+      "latency_ms": 0.4909200000611236
+    },
+    {
+      "id": "D004",
+      "retrieved_ids": [
+        "dev_D004_p1",
+        "dev_D004_p1",
+        "dev_D004_p1",
+        "dev_D004_p2",
+        "dev_D015_p1",
+        "dev_D004_p2",
+        "dev_D006_p3",
+        "dev_D014_p2",
+        "dev_D001_p1",
+        "dev_D004_p3"
+      ],
+      "relevant_ids": [
+        "dev_D004_p1"
+      ],
+      "latency_ms": 0.5709710000019186
+    },
+    {
+      "id": "D005",
+      "retrieved_ids": [
+        "dev_D005_p1",
+        "dev_D005_p3",
+        "dev_D005_p3",
+        "dev_D004_p1",
+        "dev_D005_p1",
+        "dev_D003_p2",
+        "dev_D005_p2",
+        "dev_D010_p1",
+        "dev_D009_p3",
+        "dev_D010_p1"
+      ],
+      "relevant_ids": [
+        "dev_D005_p1"
+      ],
+      "latency_ms": 0.45704800004386925
+    },
+    {
+      "id": "D006",
+      "retrieved_ids": [
+        "dev_D006_p2",
+        "dev_D006_p1",
+        "dev_D006_p3",
+        "dev_D006_p3",
+        "dev_D006_p3",
+        "dev_D001_p1",
+        "dev_D001_p2",
+        "dev_D001_p3",
+        "dev_D001_p1",
+        "dev_D001_p2"
+      ],
+      "relevant_ids": [
+        "dev_D006_p2"
+      ],
+      "latency_ms": 0.47291399994264793
+    },
+    {
+      "id": "D007",
+      "retrieved_ids": [
+        "dev_D007_p3",
+        "dev_D007_p3",
+        "dev_D007_p2",
+        "dev_D007_p1",
+        "dev_D007_p1",
+        "dev_D013_p1",
+        "dev_D013_p1",
+        "dev_D007_p2",
+        "dev_D008_p1",
+        "dev_D008_p2"
+      ],
+      "relevant_ids": [
+        "dev_D007_p3"
+      ],
+      "latency_ms": 0.6333080000331393
+    },
+    {
+      "id": "D008",
+      "retrieved_ids": [
+        "dev_D008_p1",
+        "dev_D008_p2",
+        "dev_D008_p3",
+        "dev_D007_p2",
+        "dev_D003_p1",
+        "dev_D003_p1",
+        "dev_D002_p1",
+        "dev_D002_p2",
+        "dev_D002_p3",
+        "dev_D013_p1"
+      ],
+      "relevant_ids": [
+        "dev_D008_p2"
+      ],
+      "latency_ms": 0.6435880000026373
+    },
+    {
+      "id": "D009",
+      "retrieved_ids": [
+        "dev_D009_p3",
+        "dev_D009_p3",
+        "dev_D009_p1",
+        "dev_D013_p1",
+        "dev_D014_p3",
+        "dev_D004_p1",
+        "dev_D013_p1",
+        "dev_D013_p1",
+        "dev_D005_p1",
+        "dev_D005_p3"
+      ],
+      "relevant_ids": [
+        "dev_D009_p1"
+      ],
+      "latency_ms": 0.5539869999893199
+    },
+    {
+      "id": "D010",
+      "retrieved_ids": [
+        "dev_D010_p1",
+        "dev_D010_p3",
+        "dev_D010_p1",
+        "dev_D003_p1",
+        "dev_D003_p1",
+        "dev_D003_p2",
+        "dev_D010_p2",
+        "dev_D010_p3",
+        "dev_D012_p3",
+        "dev_D002_p2"
+      ],
+      "relevant_ids": [
+        "dev_D010_p1"
+      ],
+      "latency_ms": 0.5687450000095851
+    },
+    {
+      "id": "D011",
+      "retrieved_ids": [
+        "dev_D011_p2",
+        "dev_D011_p1",
+        "dev_D011_p2",
+        "dev_D006_p1",
+        "dev_D002_p1",
+        "dev_D003_p1",
+        "dev_D003_p1",
+        "dev_D002_p2",
+        "dev_D006_p2",
+        "dev_D006_p1"
+      ],
+      "relevant_ids": [
+        "dev_D011_p2"
+      ],
+      "latency_ms": 0.4000259999656919
+    },
+    {
+      "id": "D012",
+      "retrieved_ids": [
+        "dev_D012_p2",
+        "dev_D012_p1",
+        "dev_D010_p1",
+        "dev_D003_p1",
+        "dev_D003_p1",
+        "dev_D002_p1",
+        "dev_D001_p3",
+        "dev_D001_p2",
+        "dev_D002_p2",
+        "dev_D002_p3"
+      ],
+      "relevant_ids": [
+        "dev_D012_p2"
+      ],
+      "latency_ms": 0.5954279999969003
+    },
+    {
+      "id": "D013",
+      "retrieved_ids": [
+        "dev_D013_p1",
+        "dev_D013_p1",
+        "dev_D013_p2",
+        "dev_D013_p1",
+        "dev_D013_p3",
+        "dev_D002_p2",
+        "dev_D009_p3",
+        "dev_D002_p3",
+        "dev_D007_p2",
+        "dev_D009_p1"
+      ],
+      "relevant_ids": [
+        "dev_D013_p1"
+      ],
+      "latency_ms": 0.5057270000179415
+    },
+    {
+      "id": "D014",
+      "retrieved_ids": [
+        "dev_D014_p3",
+        "dev_D014_p2",
+        "dev_D004_p1",
+        "dev_D010_p3",
+        "dev_D005_p3",
+        "dev_D014_p3",
+        "dev_D007_p2",
+        "dev_D008_p2",
+        "dev_D016_p1",
+        "dev_D009_p3"
+      ],
+      "relevant_ids": [
+        "dev_D014_p3"
+      ],
+      "latency_ms": 0.4872690000183866
+    },
+    {
+      "id": "D015",
+      "retrieved_ids": [
+        "dev_D015_p3",
+        "dev_D015_p2",
+        "dev_D015_p1",
+        "dev_D015_p2",
+        "dev_D014_p3",
+        "dev_D014_p2",
+        "dev_D003_p1",
+        "dev_D003_p1",
+        "dev_D014_p3",
+        "dev_D004_p1"
+      ],
+      "relevant_ids": [
+        "dev_D015_p3"
+      ],
+      "latency_ms": 0.3280390000099942
+    },
+    {
+      "id": "D016",
+      "retrieved_ids": [
+        "dev_D016_p2",
+        "dev_D016_p1",
+        "dev_D016_p1",
+        "dev_D007_p1",
+        "dev_D011_p1",
+        "dev_D015_p3",
+        "dev_D015_p2",
+        "dev_D001_p1",
+        "dev_D014_p3",
+        "dev_D014_p2"
+      ],
+      "relevant_ids": [
+        "dev_D016_p2"
+      ],
+      "latency_ms": 0.635471000009602
+    }
+  ],
+  "hybrid": [
+    {
+      "id": "D001",
+      "retrieved_ids": [
+        "dev_D001_p3",
+        "dev_D001_p1",
+        "dev_D008_p3",
+        "dev_D001_p2",
+        "dev_D015_p3",
+        "dev_D002_p1",
+        "dev_D015_p2",
+        "dev_D003_p1"
+      ],
+      "relevant_ids": [
+        "dev_D001_p3"
+      ],
+      "latency_ms": 13.771
+    },
+    {
+      "id": "D002",
+      "retrieved_ids": [
+        "dev_D002_p3",
+        "dev_D002_p2",
+        "dev_D002_p1",
+        "dev_D003_p1",
+        "dev_D006_p2",
+        "dev_D010_p1",
+        "dev_D006_p1",
+        "dev_D010_p3"
+      ],
+      "relevant_ids": [
+        "dev_D002_p3"
+      ],
+      "latency_ms": 13.37
+    },
+    {
+      "id": "D003",
+      "retrieved_ids": [
+        "dev_D003_p1",
+        "dev_D003_p3",
+        "dev_D002_p2",
+        "dev_D002_p3",
+        "dev_D003_p2",
+        "dev_D002_p1",
+        "dev_D006_p3",
+        "dev_D006_p2"
+      ],
+      "relevant_ids": [
+        "dev_D003_p1"
+      ],
+      "latency_ms": 12.583
+    },
+    {
+      "id": "D004",
+      "retrieved_ids": [
+        "dev_D004_p1",
+        "dev_D004_p2",
+        "dev_D004_p3",
+        "dev_D015_p1",
+        "dev_D002_p2",
+        "dev_D006_p3",
+        "dev_D014_p2",
+        "dev_D001_p1"
+      ],
+      "relevant_ids": [
+        "dev_D004_p1"
+      ],
+      "latency_ms": 12.528
+    },
+    {
+      "id": "D005",
+      "retrieved_ids": [
+        "dev_D005_p1",
+        "dev_D005_p3",
+        "dev_D003_p2",
+        "dev_D005_p2",
+        "dev_D004_p1",
+        "dev_D014_p2",
+        "dev_D014_p3",
+        "dev_D009_p3"
+      ],
+      "relevant_ids": [
+        "dev_D005_p1"
+      ],
+      "latency_ms": 12.046
+    },
+    {
+      "id": "D006",
+      "retrieved_ids": [
+        "dev_D006_p2",
+        "dev_D006_p1",
+        "dev_D006_p3",
+        "dev_D001_p3",
+        "dev_D010_p1",
+        "dev_D001_p1",
+        "dev_D010_p3",
+        "dev_D001_p2"
+      ],
+      "relevant_ids": [
+        "dev_D006_p2"
+      ],
+      "latency_ms": 12.5
+    },
+    {
+      "id": "D007",
+      "retrieved_ids": [
+        "dev_D007_p3",
+        "dev_D007_p1",
+        "dev_D007_p2",
+        "dev_D008_p1",
+        "dev_D010_p1",
+        "dev_D010_p3",
+        "dev_D013_p1",
+        "dev_D008_p2"
+      ],
+      "relevant_ids": [
+        "dev_D007_p3"
+      ],
+      "latency_ms": 13.915
+    },
+    {
+      "id": "D008",
+      "retrieved_ids": [
+        "dev_D008_p1",
+        "dev_D008_p3",
+        "dev_D008_p2",
+        "dev_D002_p2",
+        "dev_D007_p2",
+        "dev_D003_p1",
+        "dev_D016_p3",
+        "dev_D002_p1"
+      ],
+      "relevant_ids": [
+        "dev_D008_p2"
+      ],
+      "latency_ms": 12.647
+    },
+    {
+      "id": "D009",
+      "retrieved_ids": [
+        "dev_D009_p1",
+        "dev_D009_p3",
+        "dev_D014_p3",
+        "dev_D005_p3",
+        "dev_D009_p2",
+        "dev_D004_p1",
+        "dev_D006_p3",
+        "dev_D002_p1"
+      ],
+      "relevant_ids": [
+        "dev_D009_p1"
+      ],
+      "latency_ms": 12.422
+    },
+    {
+      "id": "D010",
+      "retrieved_ids": [
+        "dev_D010_p1",
+        "dev_D010_p2",
+        "dev_D010_p3",
+        "dev_D003_p1",
+        "dev_D002_p1",
+        "dev_D003_p2",
+        "dev_D006_p3",
+        "dev_D006_p2"
+      ],
+      "relevant_ids": [
+        "dev_D010_p1"
+      ],
+      "latency_ms": 22.63
+    },
+    {
+      "id": "D011",
+      "retrieved_ids": [
+        "dev_D011_p2",
+        "dev_D011_p1",
+        "dev_D003_p1",
+        "dev_D002_p1",
+        "dev_D011_p3",
+        "dev_D014_p2",
+        "dev_D002_p2",
+        "dev_D005_p3"
+      ],
+      "relevant_ids": [
+        "dev_D011_p2"
+      ],
+      "latency_ms": 12.942
+    },
+    {
+      "id": "D012",
+      "retrieved_ids": [
+        "dev_D012_p2",
+        "dev_D012_p1",
+        "dev_D010_p1",
+        "dev_D003_p1",
+        "dev_D002_p1",
+        "dev_D012_p3",
+        "dev_D001_p3",
+        "dev_D010_p3"
+      ],
+      "relevant_ids": [
+        "dev_D012_p2"
+      ],
+      "latency_ms": 13.248
+    },
+    {
+      "id": "D013",
+      "retrieved_ids": [
+        "dev_D013_p1",
+        "dev_D013_p2",
+        "dev_D013_p3",
+        "dev_D002_p2",
+        "dev_D003_p1",
+        "dev_D016_p1",
+        "dev_D009_p3",
+        "dev_D002_p3"
+      ],
+      "relevant_ids": [
+        "dev_D013_p1"
+      ],
+      "latency_ms": 12.365
+    },
+    {
+      "id": "D014",
+      "retrieved_ids": [
+        "dev_D014_p2",
+        "dev_D014_p3",
+        "dev_D005_p3",
+        "dev_D004_p1",
+        "dev_D010_p3",
+        "dev_D012_p3",
+        "dev_D009_p2",
+        "dev_D007_p2"
+      ],
+      "relevant_ids": [
+        "dev_D014_p3"
+      ],
+      "latency_ms": 12.58
+    },
+    {
+      "id": "D015",
+      "retrieved_ids": [
+        "dev_D015_p3",
+        "dev_D015_p1",
+        "dev_D015_p2",
+        "dev_D004_p1",
+        "dev_D014_p2",
+        "dev_D003_p1",
+        "dev_D004_p3",
+        "dev_D004_p2"
+      ],
+      "relevant_ids": [
+        "dev_D015_p3"
+      ],
+      "latency_ms": 12.086
+    },
+    {
+      "id": "D016",
+      "retrieved_ids": [
+        "dev_D016_p2",
+        "dev_D016_p1",
+        "dev_D007_p1",
+        "dev_D008_p1",
+        "dev_D011_p1",
+        "dev_D015_p3",
+        "dev_D002_p1",
+        "dev_D015_p2"
+      ],
+      "relevant_ids": [
+        "dev_D016_p2"
+      ],
+      "latency_ms": 12.329
+    }
+  ],
+  "rerank": [
+    {
+      "id": "D001",
+      "retrieved_ids": [
+        "dev_D001_p3",
+        "dev_D001_p1",
+        "dev_D001_p2",
+        "dev_D015_p2",
+        "dev_D015_p3"
+      ],
+      "relevant_ids": [
+        "dev_D001_p3"
+      ],
+      "latency_ms": 3801.4010000000003
+    },
+    {
+      "id": "D002",
+      "retrieved_ids": [
+        "dev_D002_p3",
+        "dev_D002_p1",
+        "dev_D002_p2",
+        "dev_D010_p3",
+        "dev_D010_p1"
+      ],
+      "relevant_ids": [
+        "dev_D002_p3"
+      ],
+      "latency_ms": 24.712
+    },
+    {
+      "id": "D003",
+      "retrieved_ids": [
+        "dev_D003_p1",
+        "dev_D003_p2",
+        "dev_D003_p3",
+        "dev_D006_p2",
+        "dev_D006_p3"
+      ],
+      "relevant_ids": [
+        "dev_D003_p1"
+      ],
+      "latency_ms": 23.259
+    },
+    {
+      "id": "D004",
+      "retrieved_ids": [
+        "dev_D004_p1",
+        "dev_D004_p2",
+        "dev_D004_p3",
+        "dev_D006_p3",
+        "dev_D014_p2"
+      ],
+      "relevant_ids": [
+        "dev_D004_p1"
+      ],
+      "latency_ms": 22.846
+    },
+    {
+      "id": "D005",
+      "retrieved_ids": [
+        "dev_D005_p1",
+        "dev_D005_p2",
+        "dev_D014_p2",
+        "dev_D014_p3",
+        "dev_D004_p1"
+      ],
+      "relevant_ids": [
+        "dev_D005_p1"
+      ],
+      "latency_ms": 22.063
+    },
+    {
+      "id": "D006",
+      "retrieved_ids": [
+        "dev_D006_p2",
+        "dev_D006_p1",
+        "dev_D006_p3",
+        "dev_D001_p1",
+        "dev_D010_p3"
+      ],
+      "relevant_ids": [
+        "dev_D006_p2"
+      ],
+      "latency_ms": 22.630000000000003
+    },
+    {
+      "id": "D007",
+      "retrieved_ids": [
+        "dev_D007_p3",
+        "dev_D007_p1",
+        "dev_D007_p2",
+        "dev_D010_p3",
+        "dev_D010_p1"
+      ],
+      "relevant_ids": [
+        "dev_D007_p3"
+      ],
+      "latency_ms": 24.095
+    },
+    {
+      "id": "D008",
+      "retrieved_ids": [
+        "dev_D008_p3",
+        "dev_D008_p1",
+        "dev_D002_p1",
+        "dev_D008_p2",
+        "dev_D016_p3"
+      ],
+      "relevant_ids": [
+        "dev_D008_p2"
+      ],
+      "latency_ms": 23.101
+    },
+    {
+      "id": "D009",
+      "retrieved_ids": [
+        "dev_D009_p1",
+        "dev_D002_p1",
+        "dev_D009_p3",
+        "dev_D009_p2",
+        "dev_D006_p3"
+      ],
+      "relevant_ids": [
+        "dev_D009_p1"
+      ],
+      "latency_ms": 23.174
+    },
+    {
+      "id": "D010",
+      "retrieved_ids": [
+        "dev_D010_p3",
+        "dev_D010_p2",
+        "dev_D010_p1",
+        "dev_D002_p1",
+        "dev_D006_p3"
+      ],
+      "relevant_ids": [
+        "dev_D010_p1"
+      ],
+      "latency_ms": 34.242999999999995
+    },
+    {
+      "id": "D011",
+      "retrieved_ids": [
+        "dev_D011_p2",
+        "dev_D011_p3",
+        "dev_D011_p1",
+        "dev_D005_p3",
+        "dev_D002_p2"
+      ],
+      "relevant_ids": [
+        "dev_D011_p2"
+      ],
+      "latency_ms": 22.989
+    },
+    {
+      "id": "D012",
+      "retrieved_ids": [
+        "dev_D012_p3",
+        "dev_D010_p3",
+        "dev_D012_p1",
+        "dev_D010_p1",
+        "dev_D012_p2"
+      ],
+      "relevant_ids": [
+        "dev_D012_p2"
+      ],
+      "latency_ms": 23.606
+    },
+    {
+      "id": "D013",
+      "retrieved_ids": [
+        "dev_D013_p1",
+        "dev_D013_p2",
+        "dev_D013_p3",
+        "dev_D002_p2",
+        "dev_D009_p3"
+      ],
+      "relevant_ids": [
+        "dev_D013_p1"
+      ],
+      "latency_ms": 22.852
+    },
+    {
+      "id": "D014",
+      "retrieved_ids": [
+        "dev_D014_p3",
+        "dev_D014_p2",
+        "dev_D005_p3",
+        "dev_D004_p1",
+        "dev_D012_p3"
+      ],
+      "relevant_ids": [
+        "dev_D014_p3"
+      ],
+      "latency_ms": 24.089
+    },
+    {
+      "id": "D015",
+      "retrieved_ids": [
+        "dev_D015_p3",
+        "dev_D015_p1",
+        "dev_D015_p2",
+        "dev_D004_p1",
+        "dev_D004_p3"
+      ],
+      "relevant_ids": [
+        "dev_D015_p3"
+      ],
+      "latency_ms": 21.746000000000002
+    },
+    {
+      "id": "D016",
+      "retrieved_ids": [
+        "dev_D016_p2",
+        "dev_D016_p1",
+        "dev_D007_p1",
+        "dev_D002_p1",
+        "dev_D008_p1"
+      ],
+      "relevant_ids": [
+        "dev_D016_p2"
+      ],
+      "latency_ms": 22.696
+    }
+  ]
+}
