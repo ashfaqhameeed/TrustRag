@@ -210,6 +210,8 @@ class TrustRAGResponse(BaseModel):
     query: str
     status: ResponseStatus
     answer: str
+    served_answer: str | None = None
+    generated_candidate_text: str | None = None
     abstained: bool = False
     refusal_reason: str | None = None
     cited_chunk_ids: list[str] = Field(default_factory=list)

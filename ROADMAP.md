@@ -210,6 +210,23 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 
 ---
 
+## Phase 5B — Dev Benchmark `v1.2` Reconciliation & Parser/Metric Fixes (Local Complete — Colab Pending Execution)
+**Goal:** Resolve the approved Phase 5B reconciliation proposals (`D008`, `D009`, `D011`), clarify `D007`'s exact-ISO-vs-derivable rubric, fix `"Insufficient Evidence"` header parsing, standardize abstention agreement metrics, and separate `served_answer` from raw candidate text.
+
+**Completed Local Work (2026-12-25):**
+- [x] **Versioned dev benchmark `v1.2` (`scripts/create_dev_benchmark_v1_2.py`):** Created `data/benchmarks/dev/paired_dev_64_v1_2.jsonl`, `dev_v1_2_changelog.json`, and blank `dev_v1_2_manual_review_worksheet.csv` (preserving `v1.0` & `v1.1` untouched; all `64` rows remain `provisional_pending_manual_review`). Applied `D008` tight-bound & `partial` edits, `D009` hurricane scope, `D011` geological rift rewrite, `D007` derivation rubric metadata (no arbitrary refusal label), and preserved `D013`/`D015` text.
+- [x] **Header abstention parser fix (`src/trustrag/generation/generator.py`):** Anchored regex recognizes `"Insufficient Evidence:"` / `"Insufficient Evidence\n..."` / `"INSUFFICIENT_EVIDENCE:"` without misclassifying ordinary mid-sentence mentions.
+- [x] **Standardized metrics & served/candidate separation (`review_metrics.py`, `schemas.py`, `conventional_rag.py`, `pipeline.py`):** Added `compute_appropriate_abstention()` (decision agreement), `compute_justified_refusal_hit()` (TP refusal only), and `format_served_answer()` keeping suppressed LLM candidate text strictly out of `served_answer` on `REFUSE_*`.
+- [x] **Phase 5B Colab notebook & tests:** Created [notebooks/TrustRAG_Phase5B_Colab.ipynb](notebooks/TrustRAG_Phase5B_Colab.ipynb) (regenerates all `192` dev `v1.2` runs into fresh `phase5b_` files; stops before calibration) and `tests/unit/test_phase5b_reconciliation.py`; added Phase 5B notebook to `test_notebook_contracts.py`.
+
+**Pending Execution & Human Review:**
+- [ ] Run [notebooks/TrustRAG_Phase5B_Colab.ipynb](notebooks/TrustRAG_Phase5B_Colab.ipynb) on Google Colab (Tesla T4) to collect `phase5b_dev_v1_2_*` artifacts.
+- [ ] Complete actual human verification in `data/benchmarks/dev/dev_v1_2_manual_review_worksheet.csv` before fitting the final calibrator.
+
+**Exit criteria:** Local implementation, tests, lint, protected hashes, and rebuilt ZIP passing. **Stopped before GPU execution & calibration fitting.**
+
+---
+
 ## Phase 6 — Pilot Benchmark & Full TrustRAG Orchestration
 **Goal:** Validate actual hardware feasibility, latency, RAM, and output quality on a dev-set pilot **before** running the 1,200-evaluation test suite.
 

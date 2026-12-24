@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Literal, Sequence
 
 from trustrag.config import TrustRAGConfig, apply_config_preset
+from trustrag.evaluation.review_metrics import format_served_answer
 from trustrag.generation.generator import (
     GroundedGenerator,
     detect_prompt_abstention,
@@ -145,6 +146,12 @@ class BaselineRAGPipeline:
             query=question,
             status=status,
             answer=gen_result.text,
+            served_answer=format_served_answer(
+                status,
+                gen_result.text,
+                refusal_reason=refusal_reason,
+            ),
+            generated_candidate_text=gen_result.text,
             abstained=abstained,
             refusal_reason=refusal_reason,
             cited_chunk_ids=cited_ids,

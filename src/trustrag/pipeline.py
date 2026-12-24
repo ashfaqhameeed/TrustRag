@@ -16,6 +16,7 @@ from typing import Sequence
 
 from trustrag.baselines.conventional_rag import BaselineRAGPipeline
 from trustrag.config import TrustRAGConfig, apply_config_preset
+from trustrag.evaluation.review_metrics import format_served_answer
 from trustrag.generation.generator import (
     GroundedGenerator,
     detect_prompt_abstention,
@@ -374,6 +375,12 @@ class TrustRAGPipeline:
                     query=question,
                     status=ResponseStatus.REFUSE_INSUFFICIENT_EVIDENCE,
                     answer="Refused before generation: supplied evidence appears insufficient.",
+                    served_answer=format_served_answer(
+                        ResponseStatus.REFUSE_INSUFFICIENT_EVIDENCE,
+                        "",
+                        refusal_reason="; ".join(reasons),
+                    ),
+                    generated_candidate_text=None,
                     abstained=True,
                     refusal_reason="; ".join(reasons),
                     retrieved_chunks=list(clean_chunks),
@@ -583,6 +590,12 @@ class TrustRAGPipeline:
             query=question,
             status=status,
             answer=gen_result.text,
+            served_answer=format_served_answer(
+                status,
+                gen_result.text,
+                refusal_reason=refusal_reason,
+            ),
+            generated_candidate_text=gen_result.text,
             abstained=abstained,
             refusal_reason=refusal_reason,
             cited_chunk_ids=answer_cites,

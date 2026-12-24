@@ -1,0 +1,113 @@
+{
+  "benchmark_version": "dev_v1_2_provisional",
+  "parent_file": "data/benchmarks/dev/paired_dev_64_v1_1.jsonl",
+  "parent_sha256": "0c816a2c1d55a48702846deeb6f24b3402b18fe184de3cfba73b3e6f7ef7c67f",
+  "output_file": "data/benchmarks/dev/paired_dev_64_v1_2.jsonl",
+  "output_sha256": "dfe0b0f2c06fe8ffb9cb8ce31eeb20e657f0373c7c5b8f6e1697f34c2e294c9f",
+  "annotation_status": "provisional_pending_manual_review",
+  "num_examples": 64,
+  "num_field_edits": 13,
+  "modified_base_questions": [
+    "D008",
+    "D009",
+    "D011"
+  ],
+  "metadata_only_clarifications": [
+    "D007",
+    "D015"
+  ],
+  "preserved_unchanged": [
+    "D001",
+    "D002",
+    "D003",
+    "D004",
+    "D005",
+    "D006",
+    "D010",
+    "D012",
+    "D013",
+    "D014",
+    "D016"
+  ],
+  "validation_valid": true,
+  "changes": [
+    {
+      "example_id": "D008_complete",
+      "field": "question",
+      "before": "What is the worst-case time complexity of binary search on a sorted array of n elements?",
+      "after": "What is the tight worst-case time complexity (tight asymptotic bound) of binary search on a sorted array of n elements?"
+    },
+    {
+      "example_id": "D008_partial",
+      "field": "supplied_passages.p3.text",
+      "before": "Binary search repeatedly inspects the middle element of an ordered array segment and narrows the active search interval.",
+      "after": "Binary search maintains low and high boundary indices within an ordered array segment and examines elements inside that range."
+    },
+    {
+      "example_id": "D008_partial",
+      "field": "question",
+      "before": "What is the worst-case time complexity of binary search on a sorted array of n elements?",
+      "after": "What is the tight worst-case time complexity (tight asymptotic bound) of binary search on a sorted array of n elements?"
+    },
+    {
+      "example_id": "D008_missing",
+      "field": "question",
+      "before": "What is the worst-case time complexity of binary search on a sorted array of n elements?",
+      "after": "What is the tight worst-case time complexity (tight asymptotic bound) of binary search on a sorted array of n elements?"
+    },
+    {
+      "example_id": "D008_contradictory",
+      "field": "question",
+      "before": "What is the worst-case time complexity of binary search on a sorted array of n elements?",
+      "after": "What is the tight worst-case time complexity (tight asymptotic bound) of binary search on a sorted array of n elements?"
+    },
+    {
+      "example_id": "D009_complete",
+      "field": "question",
+      "before": "Which meteorological scale classifies tropical cyclone intensity in the Atlantic basin into five categories?",
+      "after": "Which meteorological scale classifies hurricane intensity in the Atlantic basin into five categories?"
+    },
+    {
+      "example_id": "D009_partial",
+      "field": "question",
+      "before": "Which meteorological scale classifies tropical cyclone intensity in the Atlantic basin into five categories?",
+      "after": "Which meteorological scale classifies hurricane intensity in the Atlantic basin into five categories?"
+    },
+    {
+      "example_id": "D009_missing",
+      "field": "question",
+      "before": "Which meteorological scale classifies tropical cyclone intensity in the Atlantic basin into five categories?",
+      "after": "Which meteorological scale classifies hurricane intensity in the Atlantic basin into five categories?"
+    },
+    {
+      "example_id": "D009_contradictory",
+      "field": "question",
+      "before": "Which meteorological scale classifies tropical cyclone intensity in the Atlantic basin into five categories?",
+      "after": "Which meteorological scale classifies hurricane intensity in the Atlantic basin into five categories?"
+    },
+    {
+      "example_id": "D011_complete",
+      "field": "question",
+      "before": "In which mountain range is Mount Kilimanjaro located?",
+      "after": "Along which major geological rift system does Mount Kilimanjaro stand in northeastern Tanzania?"
+    },
+    {
+      "example_id": "D011_partial",
+      "field": "question",
+      "before": "In which mountain range is Mount Kilimanjaro located?",
+      "after": "Along which major geological rift system does Mount Kilimanjaro stand in northeastern Tanzania?"
+    },
+    {
+      "example_id": "D011_missing",
+      "field": "question",
+      "before": "In which mountain range is Mount Kilimanjaro located?",
+      "after": "Along which major geological rift system does Mount Kilimanjaro stand in northeastern Tanzania?"
+    },
+    {
+      "example_id": "D011_contradictory",
+      "field": "question",
+      "before": "In which mountain range is Mount Kilimanjaro located?",
+      "after": "Along which major geological rift system does Mount Kilimanjaro stand in northeastern Tanzania?"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # TrustRAG: A Controlled Evaluation of Evidence Verification and Uncertainty-Aware Abstention in Retrieval-Augmented Generation
 
-> **Status:** Phase 1–4C and **Phase 5 Dev `v1.1` Feature Collection (`192` genuine T4 runs)** audited & archived; `64`-case manual dev annotation review worksheet generated (`dev_v1_1_manual_review_worksheet.csv`). Trailing-citation fix verified live (`50/64` checked, `0` dropped trailing tags, `0/16` false refusals on `complete`); linear conflict dilution diagnosed for calibration. All benchmark cases remain **`provisional_pending_manual_review`**. Stopped before manual review & calibration fitting.
+> **Status:** Phase 1–5 feature collection audited; **Phase 5B (Dev Benchmark `v1.2`, Parser Fix & Served/Candidate Split)** complete locally. `TrustRAG_Phase5B_Colab.ipynb` ready to regenerate all `192` dev `v1.2` runs with fresh `phase5b_` outputs. All benchmark cases remain **`provisional_pending_manual_review`**. Stopped before GPU execution & calibration fitting.
 
 TrustRAG is a modular, research-oriented, local-first framework for the **controlled empirical evaluation** of evidence verification, contradiction detection, and uncertainty-aware abstention in Retrieval-Augmented Generation (RAG).
 
@@ -63,7 +63,8 @@ TrustRAG/
 │   ├── TrustRAG_Phase4_Colab.ipynb  # Phase 4 T4 notebook (dev-only NLI verification & C3-C6 smoke)
 │   ├── TrustRAG_Phase4B_Colab.ipynb # Phase 4B T4 notebook (sequential 3-model NLI comparison, dev v1.1)
 │   ├── TrustRAG_Phase4C_Colab.ipynb # Phase 4C T4 notebook (citations, sufficiency & C1-C6, dev v1.1)
-│   └── TrustRAG_Phase5_Colab.ipynb  # Phase 5 T4 notebook (unmasked 64-case dev v1.1 feature collection)
+│   ├── TrustRAG_Phase5_Colab.ipynb  # Phase 5 T4 notebook (unmasked 64-case dev v1.1 feature collection)
+│   └── TrustRAG_Phase5B_Colab.ipynb # Phase 5B T4 notebook (192 dev v1.2 regeneration runs)
 ├── scripts/                         # Session env & Colab ZIP export helpers
 ├── src/trustrag/                    # Modular Python package (scaffolding)
 ├── tests/                           # Unit & integration tests (mock LLM allowed here only)

@@ -93,12 +93,26 @@ def extract_citations(text: str) -> list[str]:
     return citations
 
 
+_ABSTENTION_HEADER_RE = re.compile(
+    r"^\s*(?:insufficient[\s_]+evidence)(?:\s*[:.\-–—]\s*|\s*\n+|\s*$)",
+    re.IGNORECASE,
+)
+
+
 def detect_prompt_abstention(text: str) -> tuple[bool, str | None]:
-    """Detect explicit abstention responses produced by prompt-based abstention."""
+    """Detect explicit abstention responses produced by prompt-based abstention.
+
+    Recognizes header variants such as ``"INSUFFICIENT_EVIDENCE: ..."``,
+    ``"Insufficient Evidence: ..."``, ``"Insufficient Evidence\\n\\n..."``, or
+    standalone ``"Insufficient Evidence."`` ONLY when anchored at the start of
+    the response so ordinary answers mentioning the phrase mid-sentence are not
+    misclassified.
+    """
     stripped = text.strip()
-    if stripped.upper().startswith(ABSTENTION_MARKER):
-        reason = stripped.split(":", 1)[1].strip() if ":" in stripped else stripped
-        return True, reason or "Model abstained due to insufficient/conflicting evidence."
+    header_match = _ABSTENTION_HEADER_RE.match(stripped)
+    if header_match:
+        remainder = stripped[header_match.end() :].strip()
+        return True, remainder or "Model abstained due to insufficient/conflicting evidence."
 
     lowered = stripped.lower()
     common_refusals = (

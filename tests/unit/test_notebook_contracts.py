@@ -20,6 +20,7 @@ NOTEBOOKS_TO_CHECK = (
     Path("notebooks/TrustRAG_Phase4B_Colab.ipynb"),
     Path("notebooks/TrustRAG_Phase4C_Colab.ipynb"),
     Path("notebooks/TrustRAG_Phase5_Colab.ipynb"),
+    Path("notebooks/TrustRAG_Phase5B_Colab.ipynb"),
 )
 
 

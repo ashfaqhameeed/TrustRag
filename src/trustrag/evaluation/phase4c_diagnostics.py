@@ -23,7 +23,6 @@ from trustrag.generation.generator import (
     _PREFIX_PATTERN,
     extract_citations,
 )
-from trustrag.pipeline import make_opaque_chunks, strip_benchmark_labels
 from trustrag.schemas import BenchmarkExample
 from trustrag.verification.evidence_sufficiency import EvidenceSufficiencyChecker
 
@@ -102,6 +101,8 @@ def evaluate_sufficiency_on_dev(
     Enforces ``split == "dev"``, strips benchmark labels, assigns opaque IDs,
     and returns ``(summary_dict, per_case_records)``.
     """
+    from trustrag.pipeline import make_opaque_chunks, strip_benchmark_labels
+
     records: list[dict[str, Any]] = []
     by_cond: dict[str, list[dict[str, Any]]] = defaultdict(list)
 
