@@ -1,6 +1,6 @@
 # TrustRAG: A Controlled Evaluation of Evidence Verification and Uncertainty-Aware Abstention in Retrieval-Augmented Generation
 
-> **Status:** Phase 1 & Phase 2A Complete (Architecture, Scaffolding, Research Methodology, and Hardware Configuration). Dependencies are **not** installed, models are **not** downloaded, and no experimental results exist yet. Awaiting approval before Phase 2B.
+> **Status:** Phase 1, 2A, 2B, and 2C (Google Colab Integration) Complete. Local model weights & Ollama are **not** installed locally; Colab T4 smoke-test notebook and source ZIP exporter are ready to execute. Awaiting approval before Phase 3.
 
 TrustRAG is a modular, research-oriented, local-first framework for the **controlled empirical evaluation** of evidence verification, contradiction detection, and uncertainty-aware abstention in Retrieval-Augmented Generation (RAG).
 
@@ -39,7 +39,8 @@ Full protocol: [RESEARCH_DESIGN.md](RESEARCH_DESIGN.md).
 ```text
 TrustRAG/
 ├── configs/
-│   └── default.yaml                 # Hardware-aware defaults & ablation toggles (untuned)
+│   ├── default.yaml                 # Local Windows CPU-only defaults (untuned)
+│   └── colab.yaml                   # Google Colab T4 FP16 defaults (identical study matrix)
 ├── data/
 │   ├── raw/                         # Large source corpora (gitignored)
 │   ├── processed/                   # Processed corpora/chunks (gitignored)
@@ -55,7 +56,9 @@ TrustRAG/
 │   ├── templates/                   # Manual failure-analysis template (~30 cases, tracked)
 │   ├── artifacts/                   # Lightweight reproducible run metadata/summaries (tracked)
 │   └── results/                     # Checkpoints, bulky logs, scratch plots (gitignored)
-├── scripts/                         # CLI & session-env helpers (Phase 2B+)
+├── notebooks/
+│   └── TrustRAG_Colab.ipynb         # Executable Colab T4 notebook (real C1/C2 smoke tests)
+├── scripts/                         # Session env & Colab ZIP export helpers
 ├── src/trustrag/                    # Modular Python package (scaffolding)
 ├── tests/                           # Unit & integration tests (mock LLM allowed here only)
 ├── ui/                              # Streamlit research demo (Phase 8)
@@ -95,20 +98,34 @@ Cache variables must be **applied at runtime** (process-scoped during installati
 
 Models are loaded **sequentially** (unloaded between stages) to stay within 8 GB RAM. Experiment runners will support **checkpointing and resumption**. Optional **Google Colab** execution is documented for heavier runs (e.g., sensitivity studies or larger generators).
 
+## Cloud Execution Workflow (Google Colab Tesla T4 GPU)
+
+For GPU-accelerated runs (verified: Tesla T4 15 GB VRAM, CUDA available, PyTorch `2.14.1+cu130`, 12.67 GB RAM), TrustRAG provides a portable HF Transformers backend (`Qwen/Qwen2.5-1.5B-Instruct` FP16) alongside the local Ollama backend:
+
+1. **Export portable source ZIP (excludes `.git`, `.env`, credentials, `venv`, caches, weights):**
+   ```powershell
+   & D:\TrustRAG\venv\Scripts\python.exe scripts\build_colab_zip.py
+   ```
+   Produces `D:\TrustRAG_exports\TrustRAG_colab_src.zip`.
+2. **Open [notebooks/TrustRAG_Colab.ipynb](notebooks/TrustRAG_Colab.ipynb) in Google Colab** (`Runtime → Change runtime type → T4 GPU`).
+3. **Run Cells 1–9 sequentially:** verifies CUDA PyTorch, mounts Google Drive for persistent checkpoints/results, uploads & extracts the ZIP, installs only missing cloud deps while pinning Colab's existing CUDA PyTorch, runs offline `pytest`, loads `Qwen/Qwen2.5-1.5B-Instruct` (FP16) + `BAAI/bge-small-en-v1.5`, runs real `C1`/`C2` baseline smoke tests (answerable, unanswerable, contradictory), and saves raw JSONL predictions + latency/RAM/VRAM telemetry to Google Drive.
+4. **Methodology parity:** [configs/colab.yaml](configs/colab.yaml) preserves the exact 6 configurations, 50 base test questions, 200 paired test cases, 1,200 planned evaluations, and `adaptive_retrieval.enabled: false`. Never mix Colab GPU latency with local CPU latency inside the same comparison table.
+
 ## Planning & Design Documents
 
 - [RESEARCH_DESIGN.md](RESEARCH_DESIGN.md) — Research questions, verified related work, hypotheses, benchmark design, metrics, statistics, limitations
 - [docs/architecture.md](docs/architecture.md) — System flows for all 6 configurations, adaptive track, sequential loading, cache enforcement
-- [docs/installation_plan.md](docs/installation_plan.md) — Staged CPU-only PyTorch & dependency installation plan (not yet executed)
+- [docs/installation_plan.md](docs/installation_plan.md) — Staged CPU-only PyTorch & dependency installation plan
 - [docs/pilot_plan.md](docs/pilot_plan.md) — Pilot benchmark plan for speed, memory, cache size, and quality before full 1,200-run study
-- [ROADMAP.md](ROADMAP.md) — Phased implementation plan including Phase 2B approval gate
+- [ROADMAP.md](ROADMAP.md) — Phased implementation plan (Phase 1–2C complete; Phase 3 pending approval)
 - [experiments/templates/failure_analysis_template.csv](experiments/templates/failure_analysis_template.csv) — Blank template for manual analysis of ~30 failed cases
 
 ## Environment Notes
 
+- Local environment (`D:\TrustRAG\venv`) has CPU-only PyTorch (`2.16.0+cpu`, `CUDA: False`) and `faiss-cpu` (`1.16.1`) installed; see [experiments/artifacts/pip_freeze_phase2b.txt](experiments/artifacts/pip_freeze_phase2b.txt).
+- Local commands must dot-source [scripts/set_session_env.ps1](scripts/set_session_env.ps1) so caches stay on `D:\TrustRAG_cache\*`.
 - Copy `.env.example` to `.env` for local overrides (`.env` is gitignored).
-- **Do not run `pip install -r requirements.txt` directly** before reading [docs/installation_plan.md](docs/installation_plan.md), because plain `torch` may install CUDA packages on some configurations.
-- **No dependencies, models, or Ollama have been installed yet**, and no permanent system settings have been modified.
+- Local model weights and Ollama are **not** installed locally; no permanent system settings have been modified.
 
 ## Reproducibility & Research Integrity
 

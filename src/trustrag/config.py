@@ -12,7 +12,12 @@ import yaml
 from pydantic import BaseModel, Field
 
 from trustrag.schemas import ConfigId
-from trustrag.utils.env import bootstrap_cache_env
+from trustrag.utils.env import (
+    bootstrap_cache_env,
+    get_default_cache_root,
+    is_windows_drive_path,
+    resolve_portable_path,
+)
 
 
 class ProjectConfig(BaseModel):
@@ -94,6 +99,8 @@ class AdaptiveRetrievalConfig(BaseModel):
 class GenerationConfig(BaseModel):
     backend: Literal["ollama", "transformers", "mock"] = "ollama"
     model: str = "qwen2.5:1.5b"
+    dtype: Literal["auto", "float16", "bfloat16", "float32"] = "auto"
+    local_files_only: bool = False
     ollama_base_url: str = "http://localhost:11434"
     ollama_keep_alive: str = "0"
     temperature: float = 0.0
@@ -270,9 +277,34 @@ def _apply_env_overrides(raw: dict[str, Any]) -> dict[str, Any]:
         retrieval["embedding_model"] = os.environ["TRUSTRAG_EMBEDDING_MODEL"].strip()
     if os.environ.get("TRUSTRAG_RERANKER_MODEL"):
         retrieval["reranker_model"] = os.environ["TRUSTRAG_RERANKER_MODEL"].strip()
+    if os.environ.get("TRUSTRAG_LLM_DTYPE"):
+        generation["dtype"] = os.environ["TRUSTRAG_LLM_DTYPE"].strip()
+    if os.environ.get("TRUSTRAG_EXECUTION_BACKEND"):
+        runtime["execution_backend"] = os.environ["TRUSTRAG_EXECUTION_BACKEND"].strip()
     if os.environ.get("TRUSTRAG_NLI_MODEL"):
         verification["nli_model"] = os.environ["TRUSTRAG_NLI_MODEL"].strip()
     return data
+
+
+def _normalize_portable_cache_config(cfg: TrustRAGConfig) -> TrustRAGConfig:
+    """Remap Windows drive cache paths cleanly when running on Linux / Colab."""
+    if os.name == "nt":
+        return cfg
+    if is_windows_drive_path(cfg.cache.root):
+        cfg.cache.root = str(get_default_cache_root())
+    cfg.cache.hf_home = resolve_portable_path(
+        cfg.cache.hf_home, fallback_under_cache="huggingface"
+    )
+    cfg.cache.ollama_models = resolve_portable_path(
+        cfg.cache.ollama_models, fallback_under_cache="ollama_models"
+    )
+    cfg.cache.pip_cache_dir = resolve_portable_path(
+        cfg.cache.pip_cache_dir, fallback_under_cache="pip"
+    )
+    cfg.cache.tmp_dir = resolve_portable_path(
+        cfg.cache.tmp_dir, fallback_under_cache="tmp"
+    )
+    return cfg
 
 
 def apply_config_preset(config: TrustRAGConfig, config_id: ConfigId) -> TrustRAGConfig:
@@ -352,6 +384,7 @@ def load_config(
 
     merged = _apply_env_overrides(raw)
     cfg = TrustRAGConfig.model_validate(merged)
+    cfg = _normalize_portable_cache_config(cfg)
 
     if enforce_cache_env and cfg.cache.enforce_before_imports:
         cfg.apply_cache_env(override_existing=False)

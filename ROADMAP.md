@@ -61,19 +61,22 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 
 ---
 
-## Phase 2C — Post-Restart Resume & Pre-Phase-3 Verification (Next)
-**Goal:** Confirm clean hardware headroom and session environment after reboot before building Phase 3 or enabling local models.
+## Phase 2C — Google Colab Integration (Completed)
+**Goal:** Enable reproducible GPU execution on Google Colab (Tesla T4, 15 GB VRAM, `torch==2.14.1+cu130`, 12.67 GB RAM) while preserving local CPU/Ollama support, Git history, tests, and the exact Phase 2A research methodology.
 
-**Resume Checklist:**
-1. Open terminal in `D:\TrustRAG` (do not modify `C:\Users\mdabd\TrustRAG`).
-2. Dot-source session-scoped cache env: `. .\scripts\set_session_env.ps1`.
-3. Recheck free RAM (`Get-CimInstance Win32_OperatingSystem`) and free disk on `C:` and `D:`.
-4. Confirm repo health: `git status`, `git log -n 5 --oneline`, and quick smoke run `.\venv\Scripts\python.exe -m pytest`.
-5. **Decision gate (user approval required before downloading/installing):**
-   - Option A: Proceed straight to **Phase 3** (paired benchmark construction, BM25/hybrid retrieval & reranking code — zero model downloads needed yet).
-   - Option B: Separately approve Ollama setup + pulling `qwen2.5:1.5b` into `D:\TrustRAG_cache\ollama_models` for a live `C1`/`C2` baseline smoke check.
+**Completed Work (Verified 2026-12-24):**
+- [x] **Portability across Windows & Colab Linux:** Updated `src/trustrag/utils/env.py` and `src/trustrag/config.py` to detect OS/Colab automatically and remap Windows `D:/` cache paths safely beneath Linux/Google Drive roots without creating literal `D:` folders.
+- [x] **HF Transformers CUDA FP16 backend:** Added lazy `TransformersClient` (`Qwen/Qwen2.5-1.5B-Instruct`, FP16 on CUDA, chat template formatting, prompt-token slicing, deterministic `do_sample=False` decoding at `temperature=0.0`, `unload()`) and `create_llm_client()` factory while keeping `OllamaClient` and test-only `MockLLMClient`.
+- [x] **GPU VRAM telemetry:** Extended `src/trustrag/utils/profiling.py`, `src/trustrag/schemas.py` (`StageTelemetry`), and `BaselineRAGPipeline` with safe optional CUDA memory reporting (`gpu_name`, `cuda_mem_allocated_mb`, `cuda_max_mem_allocated_mb`).
+- [x] **Colab configuration:** Added [configs/colab.yaml](configs/colab.yaml) preserving all 6 experimental configurations, 50 base test questions, 200 paired cases, 1,200 planned evaluations, and `adaptive_retrieval.enabled: false`.
+- [x] **Executable Colab notebook:** Created [notebooks/TrustRAG_Colab.ipynb](notebooks/TrustRAG_Colab.ipynb) preserving Colab's existing CUDA PyTorch via pip constraint pinning, mounting Google Drive for persistent checkpoints/results, running offline `pytest`, and executing real `C1`/`C2` baseline smoke tests (answerable, unanswerable, contradictory) with `Qwen/Qwen2.5-1.5B-Instruct` FP16 + `BAAI/bge-small-en-v1.5`.
+- [x] **Portable source ZIP exporter:** Added [scripts/build_colab_zip.py](scripts/build_colab_zip.py) exporting `D:\TrustRAG_exports\TrustRAG_colab_src.zip` (excluding `.git`, `.env`, credentials, `venv`, caches, raw data, results, and model weights).
+- [x] **Offline local tests & docs:** Expanded offline unit tests covering portability, `configs/colab.yaml`, `TransformersClient` (mocked HF classes, zero downloads), ZIP exclusions, and notebook cell validity; updated `README.md` and `.gitignore`.
 
-**Exit criteria:** Healthy post-restart RAM headroom verified and approved path chosen (Phase 3 and/or live Ollama smoke test).
+**Pending User Execution (in Google Colab):**
+- [ ] Upload `D:\TrustRAG_exports\TrustRAG_colab_src.zip` and run [notebooks/TrustRAG_Colab.ipynb](notebooks/TrustRAG_Colab.ipynb) on T4 GPU to collect actual initial `C1`/`C2` smoke-test outputs in Google Drive.
+
+**Exit criteria:** Met locally — portable codebase, passing offline tests, valid Colab notebook, and clean exported source ZIP ready for T4 smoke tests. **Approval required before starting Phase 3.**
 
 ---
 

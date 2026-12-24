@@ -128,6 +128,9 @@ class StageTelemetry(BaseModel):
     total_latency_ms: float = 0.0
     peak_process_rss_mb: float | None = None
     system_ram_used_pct: float | None = None
+    gpu_name: str | None = None
+    cuda_mem_allocated_mb: float | None = None
+    cuda_max_mem_allocated_mb: float | None = None
     prompt_tokens: int | None = None
     completion_tokens: int | None = None
 

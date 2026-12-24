@@ -1,4 +1,4 @@
-"""Local LLM client adapters and evidence-grounded answer generation."""
+"""Local & cloud LLM client adapters and evidence-grounded answer generation."""
 
 from trustrag.generation.generator import (
     ABSTENTION_MARKER,
@@ -15,7 +15,9 @@ from trustrag.generation.llm_client import (
     LLMGenerationResult,
     MockLLMClient,
     OllamaClient,
+    TransformersClient,
     assert_not_mock_for_experiment,
+    create_llm_client,
 )
 
 __all__ = [
@@ -27,8 +29,10 @@ __all__ = [
     "MockLLMClient",
     "OllamaClient",
     "STANDARD_SYSTEM_PROMPT",
+    "TransformersClient",
     "assert_not_mock_for_experiment",
     "build_prompt",
+    "create_llm_client",
     "detect_prompt_abstention",
     "extract_citations",
     "format_evidence_context",

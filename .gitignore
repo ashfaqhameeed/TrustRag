@@ -83,7 +83,8 @@ experiments/artifacts/**/*.parquet
 mlruns/
 *.log
 
-# IDE & OS metadata
+# IDE, exports & OS metadata
+*.zip
 .vscode/
 .idea/
 .DS_Store
