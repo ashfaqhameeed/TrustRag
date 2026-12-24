@@ -170,18 +170,23 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 
 ---
 
-## Phase 4C — Real-Model Citation, Sufficiency & C1–C6 Dev v1.1 Verification (Local Complete — Colab Pending Execution)
+## Phase 4C — Real-Model Citation, Sufficiency & C1–C6 Dev v1.1 Verification (Completed)
 **Goal:** Verify the Phase 4B citation prompt/parser fixes, tightened/isolated evidence sufficiency checker (`use_nli_sufficiency=False`), and full `C1`–`C6` pipeline behavior with real GPU models on `paired_dev_64_v1_1.jsonl` before Phase 5.
 
 **Completed Local Work (2026-12-25):**
 - [x] **Offline diagnostic helpers (`src/trustrag/evaluation/phase4c_diagnostics.py`):** `inspect_citation_format()` (literal placeholders, optional prefix normalization, exact opaque `[c1]` compliance), `check_opaque_id_leakage()`, and `evaluate_sufficiency_on_dev()` (full 64-case dev v1.1 audit with `D004`/`D009`/`D011` spotlight).
 - [x] **Separate Phase 4C Colab notebook (`notebooks/TrustRAG_Phase4C_Colab.ipynb`):** Dev-only (`paired_dev_64_v1_1.jsonl`), Stage A sufficiency (`64` cases), Stage B real-model `C1`–`C6` on diagnostic subset `D001`/`D004`/`D009`/`D011`/`D014` (`20 × 6 = 120` runs) using `Qwen/Qwen2.5-1.5B-Instruct` FP16 + provisional `MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli` (`nli_selection_status: "provisional_leading_candidate_not_finalized"`), OOM guards, sequential unload, Drive fallback, manual export, and new `phase4c_` output filenames.
-- [x] **Offline tests:** Added `tests/unit/test_phase4c_prep.py` verifying citation diagnostics, leakage check, 64-case dev v1.1 sufficiency (`D004` cleanly separated; `complete` mean `0.7122` > `partial` `0.4135` > `missing` `0.2111`; `D009_complete`=`0.3636` & `D011_complete`=`0.4000` flagged as lexical-fallback false-refusal diagnostics for `C3` vs `C4`), and notebook validity.
+- [x] **Notebook bug fixes & contract tests:** Fixed `from trustrag.generation.llm_client import TransformersClient` and `torch_dtype=cfg.generation.dtype` in `TrustRAG_Phase4C_Colab.ipynb`; added `tests/unit/test_notebook_contracts.py` validating actual imports and `inspect.signature()` binding across Phase 4B & 4C notebooks (not just syntax).
+- [x] **Offline tests:** Added `tests/unit/test_phase4c_prep.py` verifying citation diagnostics, leakage check, 64-case dev v1.1 sufficiency, and notebook validity.
 
-**Pending Execution:**
-- [ ] Run [notebooks/TrustRAG_Phase4C_Colab.ipynb](notebooks/TrustRAG_Phase4C_Colab.ipynb) on Google Colab (Tesla T4) and audit `phase4c_dev_v1_1_summary.json`, `phase4c_dev_v1_1_sufficiency_64.jsonl`, and `phase4c_dev_v1_1_c1_c6.jsonl` before Phase 5.
+**Completed Real-Model T4 Audit (2026-12-25):**
+- [x] Validated unmodified `phase4c_dev_v1_1_summary.json`, `phase4c_dev_v1_1_sufficiency_64.jsonl` (`64` rows), and `phase4c_dev_v1_1_c1_c6.jsonl` (`120` genuine non-mock runs, `0` opaque leaks, `0` interrogative NLI calls, peak CUDA `3,813.33 MB`).
+- [x] Documented findings in [experiments/artifacts/phase4c_verification_report.md](experiments/artifacts/phase4c_verification_report.md):
+  - **Citations fixed:** **`0`** `[chunk_id]` literal placeholders and **`0`** `[chunk_id:cN]` prefixed tags across all `120` runs (`C1`: `19/20` exact `[cN]`).
+  - **Excessive abstention diagnosed:** `C3`/`C5`/`C6` hit `85%` abstention (`17/20`) because the untuned hard pre-gen sufficiency gate (`threshold=0.50`) short-circuited `14/20` cases — causing `60%` false refusals on `complete` (`D009`, `D011`, `D014`) due to exact unlemmatized token overlap. `C4` (`35%` abstained) ran all 20 cases and caught `7/8` unsupported parametric guesses as `ANSWER_WITH_CAUTION` (`17/28` claims unsupported).
+  - **Pre-Phase 5 implementation bug found:** `claim_extractor._split_sentences()` (`\[` in lookahead) stranded trailing `. [c1]` tags, leaving **`16/19`** cited `C3`–`C6` answers with `num_citations_checked == 0`. Fix prior to Phase 5 calibration.
 
-**Exit criteria:** Local code, notebook, tests, lint, protected hashes, and rebuilt ZIP passing. **Stopped before Phase 4C GPU execution & Phase 5.**
+**Exit criteria:** Met — artifacts verified, report written, notebook contract bugs permanently fixed, and ZIP rebuilt. **Stopped before Phase 5 pending approval.**
 
 ---
 

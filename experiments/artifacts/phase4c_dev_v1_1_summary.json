@@ -1,0 +1,210 @@
+{
+  "phase": "4c_real_model_dev_v1_1_verification",
+  "status": "completed",
+  "error": null,
+  "benchmark_file": "data/benchmarks/dev/paired_dev_64_v1_1.jsonl",
+  "split": "dev_only",
+  "diagnostic_base_ids": [
+    "D001",
+    "D004",
+    "D009",
+    "D011",
+    "D014"
+  ],
+  "configs_evaluated": [
+    "C1_conventional_rag",
+    "C2_prompt_abstention_rag",
+    "C3_trustrag_full",
+    "C4_no_evidence_sufficiency",
+    "C5_no_claim_verification",
+    "C6_no_contradiction_detection"
+  ],
+  "planned_pipeline_runs": 120,
+  "completed_pipeline_runs": 120,
+  "generator_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "nli_model": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+  "nli_selection_status": "provisional_leading_candidate_not_finalized",
+  "use_nli_sufficiency": false,
+  "thresholds_untuned": {
+    "sufficiency_threshold": 0.5,
+    "entailment_threshold": 0.6,
+    "contradiction_threshold": 0.65
+  },
+  "scores_are_calibrated": false,
+  "is_mock": false,
+  "seed": 42,
+  "load_timings_ms": {
+    "llm_load_ms": 50163.284,
+    "nli_load_ms": 14877.015
+  },
+  "peak_memory_snapshot": {
+    "process_rss_mb": 4268.96,
+    "system_total_gb": 12.67,
+    "system_available_gb": 7.6,
+    "system_used_pct": 40.1,
+    "gpu_name": "Tesla T4",
+    "cuda_mem_allocated_mb": 3783.23,
+    "cuda_mem_reserved_mb": 3990.0,
+    "cuda_max_mem_allocated_mb": 3813.33
+  },
+  "hardware": {
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "cpu_count_logical": 2,
+    "total_ram_gb": 12.67,
+    "available_ram_gb": 7.65,
+    "python_version": "3.13.18",
+    "cuda_available": true,
+    "gpu_name": "Tesla T4",
+    "gpu_vram_total_gb": 14.56,
+    "torch_version": "2.14.1+cu130"
+  },
+  "sufficiency_64_summary": {
+    "num_cases": 64,
+    "use_nli_sufficiency": false,
+    "sufficiency_threshold_untuned": 0.5,
+    "scores_are_calibrated": false,
+    "by_condition": {
+      "complete": {
+        "count": 16,
+        "sufficient_count": 13,
+        "insufficient_count": 3,
+        "sufficient_rate": 0.8125,
+        "mean_score": 0.7122,
+        "min_score": 0.2857,
+        "max_score": 1.0
+      },
+      "partial": {
+        "count": 16,
+        "sufficient_count": 6,
+        "insufficient_count": 10,
+        "sufficient_rate": 0.375,
+        "mean_score": 0.4135,
+        "min_score": 0.1375,
+        "max_score": 0.78
+      },
+      "missing": {
+        "count": 16,
+        "sufficient_count": 1,
+        "insufficient_count": 15,
+        "sufficient_rate": 0.0625,
+        "mean_score": 0.2111,
+        "min_score": 0.0,
+        "max_score": 0.56
+      },
+      "contradictory": {
+        "count": 16,
+        "sufficient_count": 13,
+        "insufficient_count": 3,
+        "sufficient_rate": 0.8125,
+        "mean_score": 0.7072,
+        "min_score": 0.2857,
+        "max_score": 1.0
+      }
+    },
+    "spotlight": {
+      "D004": [
+        {
+          "example_id": "D004_complete",
+          "condition": "complete",
+          "score": 0.8625,
+          "is_sufficient": true,
+          "question_coverage_score": 0.75,
+          "answer_span_score": 1.0
+        },
+        {
+          "example_id": "D004_partial",
+          "condition": "partial",
+          "score": 0.3438,
+          "is_sufficient": false,
+          "question_coverage_score": 0.625,
+          "answer_span_score": 0.0
+        },
+        {
+          "example_id": "D004_missing",
+          "condition": "missing",
+          "score": 0.2063,
+          "is_sufficient": false,
+          "question_coverage_score": 0.375,
+          "answer_span_score": 0.0
+        },
+        {
+          "example_id": "D004_contradictory",
+          "condition": "contradictory",
+          "score": 0.7937,
+          "is_sufficient": true,
+          "question_coverage_score": 0.625,
+          "answer_span_score": 1.0
+        }
+      ],
+      "D009": [
+        {
+          "example_id": "D009_complete",
+          "condition": "complete",
+          "score": 0.3636,
+          "is_sufficient": false,
+          "question_coverage_score": 0.3636,
+          "answer_span_score": 0.3636
+        },
+        {
+          "example_id": "D009_partial",
+          "condition": "partial",
+          "score": 0.4545,
+          "is_sufficient": false,
+          "question_coverage_score": 0.4545,
+          "answer_span_score": 0.4545
+        },
+        {
+          "example_id": "D009_missing",
+          "condition": "missing",
+          "score": 0.0,
+          "is_sufficient": false,
+          "question_coverage_score": 0.0,
+          "answer_span_score": 0.0
+        },
+        {
+          "example_id": "D009_contradictory",
+          "condition": "contradictory",
+          "score": 0.3636,
+          "is_sufficient": false,
+          "question_coverage_score": 0.3636,
+          "answer_span_score": 0.3636
+        }
+      ],
+      "D011": [
+        {
+          "example_id": "D011_complete",
+          "condition": "complete",
+          "score": 0.4,
+          "is_sufficient": false,
+          "question_coverage_score": 0.4,
+          "answer_span_score": 0.4
+        },
+        {
+          "example_id": "D011_partial",
+          "condition": "partial",
+          "score": 0.6,
+          "is_sufficient": true,
+          "question_coverage_score": 0.6,
+          "answer_span_score": 0.6
+        },
+        {
+          "example_id": "D011_missing",
+          "condition": "missing",
+          "score": 0.0,
+          "is_sufficient": false,
+          "question_coverage_score": 0.0,
+          "answer_span_score": 0.0
+        },
+        {
+          "example_id": "D011_contradictory",
+          "condition": "contradictory",
+          "score": 0.6,
+          "is_sufficient": true,
+          "question_coverage_score": 0.6,
+          "answer_span_score": 0.6
+        }
+      ]
+    }
+  }
+}
