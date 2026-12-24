@@ -210,20 +210,20 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 
 ---
 
-## Phase 5B — Dev Benchmark `v1.2` Reconciliation & Parser/Metric Fixes (Local Complete — Colab Pending Execution)
-**Goal:** Resolve the approved Phase 5B reconciliation proposals (`D008`, `D009`, `D011`), clarify `D007`'s exact-ISO-vs-derivable rubric, fix `"Insufficient Evidence"` header parsing, standardize abstention agreement metrics, and separate `served_answer` from raw candidate text.
+## Phase 5B — Dev Benchmark `v1.2` Reconciliation & Audit (Completed — Human Review Pending)
+**Goal:** Resolve the approved Phase 5B reconciliation proposals (`D008`, `D009`, `D011`), clarify `D007`'s exact-ISO-vs-derivable rubric, fix `"Insufficient Evidence"` header parsing, standardize abstention agreement metrics, separate `served_answer` from raw candidate text, and regenerate all `192` dev `v1.2` runs.
 
-**Completed Local Work (2026-12-25):**
-- [x] **Versioned dev benchmark `v1.2` (`scripts/create_dev_benchmark_v1_2.py`):** Created `data/benchmarks/dev/paired_dev_64_v1_2.jsonl`, `dev_v1_2_changelog.json`, and blank `dev_v1_2_manual_review_worksheet.csv` (preserving `v1.0` & `v1.1` untouched; all `64` rows remain `provisional_pending_manual_review`). Applied `D008` tight-bound & `partial` edits, `D009` hurricane scope, `D011` geological rift rewrite, `D007` derivation rubric metadata (no arbitrary refusal label), and preserved `D013`/`D015` text.
+**Completed Local & T4 Audit Work (2026-12-25):**
+- [x] **Versioned dev benchmark `v1.2` (`scripts/create_dev_benchmark_v1_2.py`):** Created `data/benchmarks/dev/paired_dev_64_v1_2.jsonl`, `dev_v1_2_changelog.json`, and `dev_v1_2_manual_review_worksheet.csv` (preserving `v1.0` & `v1.1` untouched; all `64` rows remain `provisional_pending_manual_review`). Applied `D008` tight-bound & `partial` edits, `D009` hurricane scope, `D011` geological rift rewrite, `D007` derivation rubric metadata (no arbitrary refusal label), and preserved `D013`/`D015` text.
 - [x] **Header abstention parser fix (`src/trustrag/generation/generator.py`):** Anchored regex recognizes `"Insufficient Evidence:"` / `"Insufficient Evidence\n..."` / `"INSUFFICIENT_EVIDENCE:"` without misclassifying ordinary mid-sentence mentions.
 - [x] **Standardized metrics & served/candidate separation (`review_metrics.py`, `schemas.py`, `conventional_rag.py`, `pipeline.py`):** Added `compute_appropriate_abstention()` (decision agreement), `compute_justified_refusal_hit()` (TP refusal only), and `format_served_answer()` keeping suppressed LLM candidate text strictly out of `served_answer` on `REFUSE_*`.
-- [x] **Phase 5B Colab notebook & tests:** Created [notebooks/TrustRAG_Phase5B_Colab.ipynb](notebooks/TrustRAG_Phase5B_Colab.ipynb) (regenerates all `192` dev `v1.2` runs into fresh `phase5b_` files; stops before calibration) and `tests/unit/test_phase5b_reconciliation.py`; added Phase 5B notebook to `test_notebook_contracts.py`.
+- [x] **Real-model T4 `v1.2` audit (`192` genuine runs):** Validated unmodified `phase5b_dev_v1_2_summary.json`, `phase5b_dev_v1_2_c1_c2.jsonl` (`128` rows), and `phase5b_dev_v1_2_features.jsonl` (`64` rows, `0` opaque/feature/served leaks, `calibration_fitted: false`). Audited in [experiments/artifacts/phase5b_verification_report.md](experiments/artifacts/phase5b_verification_report.md): `C3` `appropriate_abstention` `41 → 44/64` (`68.75%`), Refusal F1 `0.6849 → 0.7368`, **`0/16` false refusals on `complete`**, **`0/16` outright `ANSWER` on both `partial` and `missing`**; `D006_missing`/`D013_partial` header parser fix verified live. Linear dilution on `contradictory` (`6` `ANSWER`, `9` `CAUTION`, `1` `REFUSE_CONFLICT`) and `mean`/`min` conflict F1 (`0.8824` vs `max` `0.7895`) remain top Phase 5 calibration targets.
+- [x] **Populated `v1.2` human review worksheet:** `data/benchmarks/dev/dev_v1_2_manual_review_worksheet.csv` populated with actual `C1`/`C2`/`C3` `served_answer`, `generated_candidate_text`, scores, separate `suggested_*` columns, and **strictly blank** `reviewer_*` columns.
 
-**Pending Execution & Human Review:**
-- [ ] Run [notebooks/TrustRAG_Phase5B_Colab.ipynb](notebooks/TrustRAG_Phase5B_Colab.ipynb) on Google Colab (Tesla T4) to collect `phase5b_dev_v1_2_*` artifacts.
-- [ ] Complete actual human verification in `data/benchmarks/dev/dev_v1_2_manual_review_worksheet.csv` before fitting the final calibrator.
+**Pending Before Calibration Fitting:**
+- [ ] Complete actual human verification in `data/benchmarks/dev/dev_v1_2_manual_review_worksheet.csv` (marking rows `manually_reviewed` only after genuine review) before fitting the final calibrator and freezing thresholds.
 
-**Exit criteria:** Local implementation, tests, lint, protected hashes, and rebuilt ZIP passing. **Stopped before GPU execution & calibration fitting.**
+**Exit criteria:** Phase 5B T4 audit, report, populated worksheet, tests/lint/hashes all green. **Stopped before calibration fitting.**
 
 ---
 

@@ -1,0 +1,44 @@
+{
+  "phase": "5b_dev_v1_2_regeneration",
+  "status": "completed",
+  "error": null,
+  "benchmark_file": "data/benchmarks/dev/paired_dev_64_v1_2.jsonl",
+  "split": "dev_only",
+  "calibration_fitted": false,
+  "reason_not_fitted": "Awaiting mandatory human review of dev v1.2 annotations.",
+  "ablation_reuse_policy": "C1 and C2 executed separately; C3-C6 offline ablation recomputation valid ONLY because gate_mode=soft_signal shares identical abstention prompt, opaque passages, temperature=0.0, and seed=42 (never reused under hard_refusal or across C1/C2).",
+  "nli_model": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+  "nli_selection_status": "provisional_leading_candidate_not_finalized",
+  "generator_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "c1_c2_completed": 128,
+  "c3_features_completed": 64,
+  "scores_are_calibrated": false,
+  "is_mock": false,
+  "seed": 42,
+  "load_timings_ms": {
+    "llm_load_ms": 54034.4,
+    "nli_load_ms": 14443.507
+  },
+  "peak_memory_snapshot": {
+    "process_rss_mb": 4317.08,
+    "system_total_gb": 12.67,
+    "system_available_gb": 7.89,
+    "system_used_pct": 37.7,
+    "gpu_name": "Tesla T4",
+    "cuda_mem_allocated_mb": 3783.23,
+    "cuda_mem_reserved_mb": 3992.0,
+    "cuda_max_mem_allocated_mb": 3818.3
+  },
+  "hardware": {
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "cpu_count_logical": 2,
+    "total_ram_gb": 12.67,
+    "available_ram_gb": 7.95,
+    "python_version": "3.13.18",
+    "cuda_available": true,
+    "gpu_name": "Tesla T4",
+    "gpu_vram_total_gb": 14.56,
+    "torch_version": "2.14.1+cu130"
+  }
+}
