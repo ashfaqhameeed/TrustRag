@@ -1,6 +1,6 @@
 # TrustRAG: A Controlled Evaluation of Evidence Verification and Uncertainty-Aware Abstention in Retrieval-Augmented Generation
 
-> **Status:** Phase 1, 2A, 2B, 2C, 3, and **Phase 3D (Retrieval Integrity, Timing & Real T4 Verification)** Complete. Clean dev retrieval findings are logged in [experiments/artifacts/phase3d_retrieval_report.md](experiments/artifacts/phase3d_retrieval_report.md). All `264` paired benchmark cases remain **`provisional_pending_manual_review`**. Stopped before Phase 4.
+> **Status:** Phase 1–3D and **Phase 4 (Evidence Verification & Hallucination Detection — Local Complete)** done. Phase 4 dev-only Colab notebook ([notebooks/TrustRAG_Phase4_Colab.ipynb](notebooks/TrustRAG_Phase4_Colab.ipynb)) is ready for real `nli-deberta-v3-small` + `Qwen2.5-1.5B-Instruct` verification. All `264` paired benchmark cases remain **`provisional_pending_manual_review`**.
 
 TrustRAG is a modular, research-oriented, local-first framework for the **controlled empirical evaluation** of evidence verification, contradiction detection, and uncertainty-aware abstention in Retrieval-Augmented Generation (RAG).
 
@@ -59,7 +59,8 @@ TrustRAG/
 ├── notebooks/
 │   ├── TrustRAG_Colab.ipynb         # Phase 2C T4 notebook (real C1/C2 smoke tests)
 │   ├── TrustRAG_Phase3_Colab.ipynb  # Original Phase 3 T4 notebook (archived run: chunk_id collision issue)
-│   └── TrustRAG_Phase3D_Colab.ipynb # Corrected Phase 3D T4 notebook (unique IDs, warmup, CUDA sync, provenance)
+│   ├── TrustRAG_Phase3D_Colab.ipynb # Corrected Phase 3D T4 notebook (unique IDs, warmup, CUDA sync, provenance)
+│   └── TrustRAG_Phase4_Colab.ipynb  # Phase 4 T4 notebook (dev-only NLI verification & C3-C6 smoke)
 ├── scripts/                         # Session env & Colab ZIP export helpers
 ├── src/trustrag/                    # Modular Python package (scaffolding)
 ├── tests/                           # Unit & integration tests (mock LLM allowed here only)

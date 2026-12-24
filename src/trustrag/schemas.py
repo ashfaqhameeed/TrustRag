@@ -93,6 +93,8 @@ class EvidenceSufficiencyResult(BaseModel):
     question_coverage_score: float | None = None
     answer_span_score: float | None = None
     nli_sufficiency_score: float | None = None
+    scores_are_calibrated: bool = False
+    explanation: str = ""
     latency_ms: float = 0.0
 
 
@@ -111,6 +113,18 @@ class ClaimVerification(BaseModel):
     contradiction_prob: float = 0.0
     status: ClaimStatus = ClaimStatus.UNSUPPORTED
     citation_valid: bool | None = None
+    unsupported_flag: bool = True
+    hallucination_risk_label: Literal[
+        "LOW_EVIDENCE_RISK",
+        "UNSUPPORTED_CLAIM",
+        "CONTRADICTED_BY_EVIDENCE",
+        "CONFLICTING_EVIDENCE",
+    ] = "UNSUPPORTED_CLAIM"
+    supporting_chunk_ids: list[str] = Field(default_factory=list)
+    contradicting_chunk_ids: list[str] = Field(default_factory=list)
+    is_conflicted: bool = False
+    scores_are_calibrated: bool = False
+    explanation: str = ""
 
 
 class ConflictPair(BaseModel):
@@ -119,6 +133,45 @@ class ConflictPair(BaseModel):
     contradiction_score: float
     snippet_a: str = ""
     snippet_b: str = ""
+    scores_are_calibrated: bool = False
+    explanation: str = ""
+
+
+class CitationVerification(BaseModel):
+    claim_id: str
+    cited_chunk_id: str
+    exists: bool
+    lexical_relevance: float = 0.0
+    nli_entailment_score: float | None = None
+    is_supported_by_cited: bool | None = None
+    citation_correct: bool = False
+    scores_are_calibrated: bool = False
+    explanation: str = ""
+
+
+class VerificationSummary(BaseModel):
+    config_id: str
+    evidence_sufficiency_enabled: bool = False
+    claim_verification_enabled: bool = False
+    contradiction_detection_enabled: bool = False
+    citation_verification_enabled: bool = False
+    num_claims: int = 0
+    num_supported_claims: int = 0
+    num_unsupported_claims: int = 0
+    num_contradicted_claims: int = 0
+    unsupported_claim_rate: float | None = None
+    has_conflict: bool = False
+    max_conflict_score: float | None = None
+    num_citations_checked: int = 0
+    citation_existence_rate: float | None = None
+    citation_correctness_rate: float | None = None
+    preliminary_decision: str = "ANSWER"
+    decision_reasons: list[str] = Field(default_factory=list)
+    evidence_support_note: str = (
+        "Evidence support reflects entailment by supplied passages, NOT guaranteed real-world truth. "
+        "Raw NLI scores are NOT calibrated probabilities."
+    )
+    scores_are_calibrated: bool = False
 
 
 class UncertaintyEstimate(BaseModel):
@@ -157,6 +210,8 @@ class TrustRAGResponse(BaseModel):
     evidence_sufficiency: EvidenceSufficiencyResult | None = None
     claim_verifications: list[ClaimVerification] = Field(default_factory=list)
     conflict_pairs: list[ConflictPair] = Field(default_factory=list)
+    citation_verifications: list[CitationVerification] = Field(default_factory=list)
+    verification_summary: VerificationSummary | None = None
     uncertainty: UncertaintyEstimate | None = None
     adaptive_rounds: int = 0
     telemetry: StageTelemetry = Field(default_factory=StageTelemetry)

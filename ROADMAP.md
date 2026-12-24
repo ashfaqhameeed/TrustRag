@@ -131,18 +131,23 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 
 ---
 
-## Phase 4 — Evidence Sufficiency, Claim Verification, Conflict & Citation Checks
+## Phase 4 — Evidence Sufficiency, Claim Verification, Conflict & Citation Checks (Local Complete — Colab Pending Approval)
 **Goal:** Implement the modular verification components toggled across Configs 3–6.
 
-**Tasks:**
-1. Implement **pre-generation evidence sufficiency checker** (coverage of question aspects, explicit answer-span/support signal, NLI/cross-encoder sufficiency score—explicitly referencing RINSE concepts without claiming novelty).
-2. Implement `claim_extractor.py` (deterministic sentence/clause splitting baseline + optional local decomposition).
-3. Implement `evidence_verifier.py` (`cross-encoder/nli-deberta-v3-small`, batched CPU scoring for claim–chunk entailment/neutral/contradiction).
-4. Implement `conflict_detector.py` (pairwise NLI contradiction scoring across supplied/retrieved passages with severity aggregation).
-5. Implement `citation_verifier.py` (inline chunk ID existence check + claim-to-cited-chunk entailment check).
-6. Add labeled unit-test fixtures covering supported, unsupported, mis-cited, partial, missing, and contradictory cases.
+**Completed Local Implementation (2026-12-25):**
+- [x] **Shared configurable NLI backend & leakage guard (`src/trustrag/verification/nli_backend.py`):** Lazy `HuggingFaceNLIBackend` (`cross-encoder/nli-deberta-v3-small`, dynamic `id2label` resolution, explicit `.load()`/`.unload()`, raw scores tagged `scores_are_calibrated=False`), test-only `MockNLIBackend` with runtime guard, and `sanitize_chunks_for_model()`.
+- [x] **Pre-generation evidence sufficiency (`evidence_sufficiency.py`):** Question-content coverage, heuristic answer-span signal, and optional raw NLI premise-question score (adapting RINSE concepts without claiming novelty; active in `C3`, `C5`, `C6`).
+- [x] **Atomic claim extraction (`claim_extractor.py`):** Deterministic splitter protecting abbreviations, decimals, and initials; splits simple compound factual clauses; preserves inline `[chunk_id]` tags; skips abstention markers.
+- [x] **NLI claim verification & hallucination indicators (`evidence_verifier.py`):** `SUPPORTED` / `UNSUPPORTED` / `CONTRADICTED` verdicts, `unsupported_flag`, `hallucination_risk_label`, explicitly distinguishing **evidence support** from **real-world factual truth** (active in `C3`, `C4`, `C6`).
+- [x] **Pairwise inter-source contradiction detection (`conflict_detector.py`):** Symmetric NLI scoring across all passage pairs with snippets and explanations (active in `C3`, `C4`, `C5`).
+- [x] **Citation verification (`citation_verifier.py`):** Existence, lexical relevance, and (when claim NLI enabled) claim-to-cited-chunk entailment check catching invalid IDs and mis-citations.
+- [x] **6-config pipeline integration (`src/trustrag/pipeline.py` & `schemas.py`):** `TrustRAGPipeline` wires `C1`–`C6` identically to `RESEARCH_DESIGN.md`, strips all benchmark labels/metadata (`strip_benchmark_labels`), emits structured `VerificationSummary`, and short-circuits pre-gen insufficiency on `C3`/`C5`/`C6`.
+- [x] **Separate Phase 4 Colab notebook:** [notebooks/TrustRAG_Phase4_Colab.ipynb](notebooks/TrustRAG_Phase4_Colab.ipynb) (dev-only `paired_dev_64.jsonl`, CUDA PyTorch preserved, explicit `.load()` + warm-up + `torch.cuda.synchronize()`, Drive fallback, manual export, new `phase4_` output filenames).
 
-**Exit criteria:** Independently toggleable verification modules (`evidence_sufficiency`, `claim_verification`, `contradiction_detection`) with passing unit tests.
+**Pending User Execution / Approval:**
+- [ ] Run [notebooks/TrustRAG_Phase4_Colab.ipynb](notebooks/TrustRAG_Phase4_Colab.ipynb) on Google Colab (Tesla T4) for real `nli-deberta-v3-small` + `Qwen2.5-1.5B-Instruct` dev verification.
+
+**Exit criteria:** Local code, leakage isolation, offline tests, lint, and Colab ZIP passing; real-model GPU verification pending approval.
 
 ---
 
