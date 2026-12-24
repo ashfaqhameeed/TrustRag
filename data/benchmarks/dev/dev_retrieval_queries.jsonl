@@ -1,0 +1,16 @@
+{"base_question_id": "D001", "split": "dev", "question": "In what year was the first electronic general-purpose computer ENIAC publicly dedicated?", "relevant_ids": ["dev_D001_p3"]}
+{"base_question_id": "D002", "split": "dev", "question": "What physical quantity is measured in the SI derived unit called the pascal?", "relevant_ids": ["dev_D002_p3"]}
+{"base_question_id": "D003", "split": "dev", "question": "Which moon is the largest natural satellite orbiting the planet Saturn?", "relevant_ids": ["dev_D003_p1"]}
+{"base_question_id": "D004", "split": "dev", "question": "How many symphonies did Ludwig van Beethoven complete during his lifetime?", "relevant_ids": ["dev_D004_p1"]}
+{"base_question_id": "D005", "split": "dev", "question": "Into which major body of water does the Danube River empty?", "relevant_ids": ["dev_D005_p1"]}
+{"base_question_id": "D006", "split": "dev", "question": "Which pigment gives most green plant leaves their characteristic green color?", "relevant_ids": ["dev_D006_p2"]}
+{"base_question_id": "D007", "split": "dev", "question": "What are the millimeter dimensions of a standard ISO 216 A4 sheet of paper?", "relevant_ids": ["dev_D007_p3"]}
+{"base_question_id": "D008", "split": "dev", "question": "What is the worst-case time complexity of binary search on a sorted array of n elements?", "relevant_ids": ["dev_D008_p2"]}
+{"base_question_id": "D009", "split": "dev", "question": "Which meteorological scale classifies tropical cyclone intensity in the Atlantic basin into five categories?", "relevant_ids": ["dev_D009_p1"]}
+{"base_question_id": "D010", "split": "dev", "question": "What is the approximate refractive index of pure liquid water for visible light near room temperature?", "relevant_ids": ["dev_D010_p1"]}
+{"base_question_id": "D011", "split": "dev", "question": "In which mountain range is Mount Kilimanjaro located?", "relevant_ids": ["dev_D011_p2"]}
+{"base_question_id": "D012", "split": "dev", "question": "In dry air at 20 degrees Celsius, what is the approximate speed of sound?", "relevant_ids": ["dev_D012_p2"]}
+{"base_question_id": "D013", "split": "dev", "question": "Which mineral occupies rank 10 as the hardest reference material on the Mohs scale?", "relevant_ids": ["dev_D013_p1"]}
+{"base_question_id": "D014", "split": "dev", "question": "Which two major oceans are connected directly by the Panama Canal?", "relevant_ids": ["dev_D014_p3"]}
+{"base_question_id": "D015", "split": "dev", "question": "Who authored the 1818 gothic novel Frankenstein?", "relevant_ids": ["dev_D015_p3"]}
+{"base_question_id": "D016", "split": "dev", "question": "What does the letter I stand for in the database transaction acronym ACID?", "relevant_ids": ["dev_D016_p2"]}

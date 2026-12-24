@@ -1,6 +1,6 @@
 # TrustRAG: A Controlled Evaluation of Evidence Verification and Uncertainty-Aware Abstention in Retrieval-Augmented Generation
 
-> **Status:** Phase 1, 2A, 2B, and 2C (Google Colab Integration & Real T4 Smoke Tests) Complete. Real `C1`/`C2` smoke-test results (`n=6`, `is_mock=false`) are logged in [experiments/artifacts/phase2c_smoke_report.md](experiments/artifacts/phase2c_smoke_report.md). Awaiting approval before Phase 3.
+> **Status:** Phase 1, 2A, 2B, 2C, and **Phase 3 (Paired Benchmarks, Hybrid Retrieval & Reranking — Local Implementation)** Complete. All `264` benchmark records (`64` dev + `200` test) are **`provisional_pending_manual_review`**. Awaiting approval before Phase 3 real-model retrieval verification in Google Colab.
 
 TrustRAG is a modular, research-oriented, local-first framework for the **controlled empirical evaluation** of evidence verification, contradiction detection, and uncertainty-aware abstention in Retrieval-Augmented Generation (RAG).
 
@@ -57,7 +57,8 @@ TrustRAG/
 │   ├── artifacts/                   # Lightweight reproducible run metadata/summaries (tracked)
 │   └── results/                     # Checkpoints, bulky logs, scratch plots (gitignored)
 ├── notebooks/
-│   └── TrustRAG_Colab.ipynb         # Executable Colab T4 notebook (real C1/C2 smoke tests)
+│   ├── TrustRAG_Colab.ipynb         # Phase 2C T4 notebook (real C1/C2 smoke tests)
+│   └── TrustRAG_Phase3_Colab.ipynb  # Phase 3 T4 notebook (dev retrieval & reranking verification)
 ├── scripts/                         # Session env & Colab ZIP export helpers
 ├── src/trustrag/                    # Modular Python package (scaffolding)
 ├── tests/                           # Unit & integration tests (mock LLM allowed here only)
@@ -114,11 +115,12 @@ For GPU-accelerated runs (verified: Tesla T4 15 GB VRAM, CUDA available, PyTorch
 
 ## Planning & Design Documents
 
+- [data/benchmarks/README.md](data/benchmarks/README.md) — Provisional paired dev (`64`) & test (`200`) benchmarks, validation metrics, and mandatory manual-review checklist
 - [RESEARCH_DESIGN.md](RESEARCH_DESIGN.md) — Research questions, verified related work, hypotheses, benchmark design, metrics, statistics, limitations
-- [docs/architecture.md](docs/architecture.md) — System flows for all 6 configurations, adaptive track, sequential loading, cache enforcement
+- [docs/architecture.md](docs/architecture.md) — System flows for all 6 configurations, adaptive track, retrieval provenance, sequential loading, cache enforcement
 - [docs/installation_plan.md](docs/installation_plan.md) — Staged CPU-only PyTorch & dependency installation plan
 - [docs/pilot_plan.md](docs/pilot_plan.md) — Pilot benchmark plan for speed, memory, cache size, and quality before full 1,200-run study
-- [ROADMAP.md](ROADMAP.md) — Phased implementation plan (Phase 1–2C complete; Phase 3 pending approval)
+- [ROADMAP.md](ROADMAP.md) — Phased implementation plan (Phase 1–3 local complete; Phase 3 Colab run pending approval)
 - [experiments/templates/failure_analysis_template.csv](experiments/templates/failure_analysis_template.csv) — Blank template for manual analysis of ~30 failed cases
 
 ## Environment Notes

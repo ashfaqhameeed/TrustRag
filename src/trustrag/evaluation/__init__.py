@@ -1,1 +1,35 @@
-"""Evaluation metrics and benchmarking runners for TrustRAG vs. baselines."""
+"""Retrieval, QA, and benchmark validation evaluation utilities."""
+
+from trustrag.evaluation.benchmark_validator import (
+    DEFAULT_ARTIFICIAL_CUE_PHRASES,
+    REQUIRED_CONDITIONS,
+    build_retrieval_corpus_from_examples,
+    load_benchmark_jsonl,
+    save_benchmark_jsonl,
+    save_validation_report,
+    validate_paired_benchmarks,
+)
+from trustrag.evaluation.metrics import (
+    evaluate_retrieval_run,
+    ndcg_at_k,
+    precision_at_k,
+    recall_at_k,
+    reciprocal_rank,
+    summarize_latencies,
+)
+
+__all__ = [
+    "DEFAULT_ARTIFICIAL_CUE_PHRASES",
+    "REQUIRED_CONDITIONS",
+    "build_retrieval_corpus_from_examples",
+    "evaluate_retrieval_run",
+    "load_benchmark_jsonl",
+    "ndcg_at_k",
+    "precision_at_k",
+    "recall_at_k",
+    "reciprocal_rank",
+    "save_benchmark_jsonl",
+    "save_validation_report",
+    "summarize_latencies",
+    "validate_paired_benchmarks",
+]

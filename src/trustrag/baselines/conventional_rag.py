@@ -27,18 +27,41 @@ BaselineConfigId = Literal["C1_conventional_rag", "C2_prompt_abstention_rag"]
 
 
 def passages_to_retrieved_chunks(example: BenchmarkExample) -> list[RetrievedChunk]:
-    """Convert supplied paired-benchmark passages into :class:`RetrievedChunk` items."""
+    """Convert supplied paired-benchmark passages into :class:`RetrievedChunk` items.
+
+    Keeps ``retriever="supplied"`` distinct from end-to-end retrieval while
+    preserving original source and retrieval metadata inside ``provenance``.
+    """
     chunks: list[RetrievedChunk] = []
     for idx, p in enumerate(example.supplied_passages):
+        meta = dict(p.metadata)
+        provenance: dict[str, object] = {
+            "mode": "controlled_supplied_evidence",
+            "example_id": example.example_id,
+            "base_question_id": example.base_question_id,
+            "source_id": p.source_id or example.base_question_id,
+            "slot_index": idx,
+            "is_supporting": p.is_supporting,
+        }
+        if "retrieval_score" in meta:
+            provenance["original_retrieval_score"] = meta["retrieval_score"]
+        if "retriever" in meta:
+            provenance["original_retriever"] = meta["retriever"]
         chunk = Chunk(
             chunk_id=p.passage_id,
             doc_id=p.source_id or example.base_question_id,
             text=p.text,
             chunk_index=idx,
-            metadata=dict(p.metadata),
+            metadata=meta,
         )
         chunks.append(
-            RetrievedChunk(chunk=chunk, retriever="supplied", raw_score=1.0)
+            RetrievedChunk(
+                chunk=chunk,
+                retriever="supplied",
+                raw_score=1.0,
+                rank=idx + 1,
+                provenance=provenance,
+            )
         )
     return chunks
 

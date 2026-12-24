@@ -84,17 +84,27 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 
 ---
 
-## Phase 3 — Paired Benchmark Construction, Hybrid Retrieval & Reranking
-**Goal:** Construct the leak-free dev and paired test benchmarks, and build sparse/hybrid/reranking retrieval for the separate adaptive/retrieval track.
+## Phase 3 — Paired Benchmark Construction, Hybrid Retrieval & Reranking (Local Complete — Colab Pending Approval)
+**Goal:** Construct the leak-free dev and paired test benchmarks, and build sparse/hybrid/reranking retrieval for the separate end-to-end retrieval track.
 
-**Tasks:**
-1. Create **separate development set** (e.g., 15–20 base questions × 4 conditions = 60–80 cases) for threshold tuning and calibration, plus **50 base test questions × 4 conditions = 200 paired test cases** (`complete`, `partial`, `missing`, `contradictory`).
-2. Enforce identical question wording across all 4 conditions, control superficial cues (passage count, length, lexical overlap, position, entity salience), and verify zero base-question overlap between dev and test sets.
-3. Track lightweight benchmark annotations and manifests in Git under `data/benchmarks/`; exclude bulky source corpora.
-4. Implement `src/trustrag/retrieval/sparse.py` (BM25), `hybrid.py` (RRF / weighted fusion), and `reranker.py` (`cross-encoder/ms-marco-MiniLM-L-6-v2`), with sequential load/unload support.
-5. Add retrieval metrics (`Recall@k`, `MRR`, `nDCG@k`).
+**Completed Local Implementation (Verified 2026-12-25):**
+- [x] **Paired benchmark datasets (provisional):** Built via `scripts/build_paired_benchmark.py` (`seed=42`) from disjoint topic definitions (`scripts/benchmark_data_dev.py`, `scripts/benchmark_data_test.py`):
+  - **Dev split:** `data/benchmarks/dev/paired_dev_64.jsonl` (`16` base × `4` = `64` cases) + separate `dev_retrieval_corpus.jsonl` (`96` chunks, `16` queries).
+  - **Test split:** `data/benchmarks/test/paired_test_200.jsonl` (`50` base × `4` = `200` cases; held out strictly for Phase 7).
+  - All `264` records marked **`annotation_status: "provisional_pending_manual_review"`**.
+- [x] **Benchmark validator:** Implemented `src/trustrag/evaluation/benchmark_validator.py` auditing completeness, identical wording, near-duplicate detection, cross-split leakage, provenance, uniform passage counts (`3`), word balance (`1.044` dev / `1.108` test), balanced slot positions, and whole-word artificial cue phrase scanning (`0` hits). Saved [data/benchmarks/validation_report.json](data/benchmarks/validation_report.json) and [data/benchmarks/README.md](data/benchmarks/README.md).
+- [x] **BM25 sparse retrieval:** Implemented `src/trustrag/retrieval/sparse.py` (`BM25Okapi`, safe JSONL/JSON save/load, no pickle).
+- [x] **Hybrid retrieval (RRF / weighted):** Implemented `src/trustrag/retrieval/hybrid.py` combining `DenseRetriever` (`BAAI/bge-small-en-v1.5` + FAISS/NumPy) and `BM25Retriever`, preserving `dense_score`, `dense_rank`, `sparse_score`, `sparse_rank`, `fused_score`, final `rank`, and merged `provenance`.
+- [x] **Cross-encoder reranker:** Implemented `src/trustrag/retrieval/reranker.py` (lazy `cross-encoder/ms-marco-MiniLM-L-6-v2`, injectable test backend, toggleable `enabled`, sequential `unload()`, preserving upstream scores & pre-rerank rank).
+- [x] **Retrieval metrics:** Implemented `Recall@K`, `Precision@K`, `MRR`, `NDCG@K` (binary & graded), latency summaries, and `evaluate_retrieval_run()` in `src/trustrag/evaluation/metrics.py`.
+- [x] **Provenance & mode separation:** Extended `RetrievedChunk` in `schemas.py` and `passages_to_retrieved_chunks()` so controlled `supplied` experiments remain strictly distinct from `end_to_end_retrieval` experiments.
+- [x] **Phase 3 Colab notebook:** Created [notebooks/TrustRAG_Phase3_Colab.ipynb](notebooks/TrustRAG_Phase3_Colab.ipynb) (dev-only retrieval verification, CUDA PyTorch preserved, Drive fallback + manual download helper).
 
-**Exit criteria:** Audited, leak-free dev/test benchmark manifests with cue-control audit; tested hybrid + reranker modules.
+**Pending Manual Review & Approval:**
+- [ ] Manual factual check, `partial`-vs-`complete` boundary check, contradiction check, and **lexical overlap hardening** (`partial`/`missing` currently have lower question-token overlap than `complete`/`contradictory` — see [data/benchmarks/README.md](data/benchmarks/README.md)) before changing `annotation_status` to `manually_reviewed`.
+- [ ] User approval to run [notebooks/TrustRAG_Phase3_Colab.ipynb](notebooks/TrustRAG_Phase3_Colab.ipynb) on Google Colab T4 GPU for real `BGE` + `BM25` + `RRF` + `MiniLM` dev retrieval verification.
+
+**Exit criteria:** Local code, benchmarks, validator, notebook, ZIP, and offline tests passing; real-model Colab retrieval verification and manual benchmark review pending.
 
 ---
 

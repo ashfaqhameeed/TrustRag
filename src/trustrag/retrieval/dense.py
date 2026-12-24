@@ -171,14 +171,27 @@ class DenseRetriever:
             ranked = [(int(i), float(sims[i])) for i in order]
 
         results: list[RetrievedChunk] = []
+        rank_pos = 0
         for idx, score in ranked:
             if idx < 0 or idx >= len(self._chunks):
                 continue
+            rank_pos += 1
+            chunk = self._chunks[idx]
             results.append(
                 RetrievedChunk(
-                    chunk=self._chunks[idx],
+                    chunk=chunk,
                     retriever="dense",
                     raw_score=float(score),
+                    rank=rank_pos,
+                    dense_score=float(score),
+                    dense_rank=rank_pos,
+                    provenance={
+                        "mode": "end_to_end_retrieval",
+                        "source_id": chunk.metadata.get("source_id", chunk.doc_id),
+                        "source": chunk.metadata.get("source", chunk.doc_id),
+                        "embedding_model": self.embedder.model_name,
+                        "dense_backend": self.backend_used,
+                    },
                 )
             )
         return results

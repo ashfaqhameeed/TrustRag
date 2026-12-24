@@ -122,24 +122,24 @@ All cache directories live on `D:` to preserve `C:` disk space:
 | --- | --- | --- |
 | `utils/` | Runtime env/cache bootstrap, logging, seeding, RAM/latency profiler, atomic JSONL checkpointing | `env.py` (Phase 2B), `__init__.py` |
 | `document_processing/` | Load TXT/MD/PDF/DOCX/HTML; deterministic chunking with metadata | `loaders.py`, `chunker.py` |
-| `retrieval/` | Dense FAISS (with NumPy fallback), BM25, hybrid RRF/weighted fusion, reranker, adaptive loop | `dense.py`, `sparse.py`, `hybrid.py`, `reranker.py`, `adaptive.py` |
+| `retrieval/` | Dense FAISS (with NumPy fallback), BM25 (`rank-bm25`, JSONL persistence), hybrid RRF/weighted fusion, lazy cross-encoder reranker (`ms-marco-MiniLM-L-6-v2`), adaptive loop | `dense.py`, `sparse.py`, `hybrid.py`, `reranker.py`, `adaptive.py` |
 | `generation/` | Ollama client (`qwen2.5:1.5b`), test-only mock client, standard & abstention prompts | `llm_client.py`, `generator.py` |
 | `verification/` | Pre-gen evidence sufficiency, claim extraction, claim-chunk NLI, pairwise conflict detection, citation verification | `evidence_verifier.py`, `claim_extractor.py`, `conflict_detector.py`, `citation_verifier.py` |
 | `uncertainty/` | Active-signal uncertainty estimator, dev-split calibration (Brier/ECE), selective refusal policy | `estimator.py`, `calibration.py`, `refusal.py` |
 | `baselines/` | Config 1 (Conventional RAG) & Config 2 (Prompt-based abstention RAG) | `__init__.py` (expand in Phase 2B) |
-| `evaluation/` | Accuracy (factual vs. evidence-supported), faithfulness, refusal, conflict F1, Brier/ECE, risk–coverage/AURC, paired bootstrap CIs | `metrics.py`, `evaluator.py` |
+| `evaluation/` | Paired benchmark validator/leakage/cue auditor, retrieval metrics (`Recall@K`, `Precision@K`, `MRR`, `NDCG@K`, latency), future QA/faithfulness/calibration/bootstrap metrics | `benchmark_validator.py`, `metrics.py`, `evaluator.py` |
 | `ui/` | Streamlit research demo (Phase 8) | `app.py` |
 
 ---
 
 ## 8. Planned Data Contracts (`src/trustrag/schemas.py`)
 
-- `Document`, `Chunk`, `RetrievedChunk`
+- `Document`, `Chunk`, `RetrievedChunk` (preserves `rank`, `dense_score`/`dense_rank`, `sparse_score`/`sparse_rank`, `fused_score`, `reranker_score`, and `provenance` distinguishing `controlled_supplied_evidence` vs. `end_to_end_retrieval`)
 - `EvidenceCondition`: literal `"complete" | "partial" | "missing" | "contradictory"`
 - `BenchmarkExample`: `example_id`, `base_question_id`, `split` (`"dev" | "test"`), `condition`, `question`, `supplied_passages`, `gold_answer`, `evidence_supported_answer`, `should_abstain`, `conflict_pairs_gold`, `cue_metadata`
 - `EvidenceSufficiencyResult`: sufficiency score, coverage/answer-presence/NLI sub-scores, flag, latency
 - `Claim`, `ClaimVerification`: claim text, cited chunk IDs, entailment/neutral/contradiction probabilities, status (`SUPPORTED`, `UNSUPPORTED`, `CONTRADICTED`), citation valid flag
 - `ConflictPair`: chunk A/B IDs, contradiction score, snippets
 - `UncertaintyEstimate`: active signal scores, raw composite score, dev-calibrated confidence, active weight map, attribution
-- `TrustRAGResponse`: `config_id`, `example_id`, `base_question_id`, `condition`, status (`ANSWER`, `ANSWER_WITH_CAUTION`, `REFUSE_INSUFFICIENT_EVIDENCE`, `REFUSE_CONFLICTING_SOURCES`), final answer or refusal explanation, citations, claim verifications, conflicts, sufficiency result, uncertainty estimate, adaptive round trace, stage latencies, peak RAM MB
+- `TrustRAGResponse`: `config_id`, `example_id`, `base_question_id`, `condition`, status (`ANSWER`, `ANSWER_WITH_CAUTION`, `REFUSE_INSUFFICIENT_EVIDENCE`, `REFUSE_CONFLICTING_SOURCES`), final answer or refusal explanation, `cited_chunk_ids` (answer citations only), `refusal_cited_chunk_ids` (citations inside refusal rationale), claim verifications, conflicts, sufficiency result, uncertainty estimate, adaptive round trace, stage latencies, peak RAM MB, optional CUDA VRAM fields
 - `ExperimentManifest`: run ID, git commit, timestamp, seed, resolved config hash, hardware spec, cache paths, model IDs, `is_mock: bool` (must be `false` for research runs)

@@ -55,8 +55,14 @@ class RetrievedChunk(BaseModel):
     chunk: Chunk
     retriever: Literal["dense", "sparse", "hybrid", "supplied"] = "dense"
     raw_score: float = 0.0
+    rank: int | None = None
+    dense_score: float | None = None
+    dense_rank: int | None = None
+    sparse_score: float | None = None
+    sparse_rank: int | None = None
     fused_score: float | None = None
     reranker_score: float | None = None
+    provenance: dict[str, Any] = Field(default_factory=dict)
 
 
 class BenchmarkPassage(BaseModel):

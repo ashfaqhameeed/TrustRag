@@ -1,0 +1,39 @@
+# TrustRAG Paired Benchmarks (Provisional — Pending Manual Review)
+
+> **Status:** All `264` generated records (`64` dev + `200` test) are explicitly marked **`provisional_pending_manual_review`**. Do **not** treat this benchmark as frozen until manual factual verification and overlap hardening are complete.
+
+## Files Tracked in Git
+
+- `dev/paired_dev_64.jsonl` — **16 base dev questions × 4 paired conditions = 64 cases** (for calibration, threshold tuning, and Phase 3/6 pilots only).
+- `dev/dev_retrieval_corpus.jsonl` — **96 deduplicated chunks** derived strictly from dev passages for the **separate end-to-end retrieval evaluation track** (does not include test passages).
+- `dev/dev_retrieval_queries.jsonl` — **16 dev queries** with supporting chunk IDs for Phase 3 retrieval verification.
+- `test/paired_test_200.jsonl` — **50 base test questions × 4 paired conditions = 200 cases** (held out strictly for Phase 7 evaluation; **do not tune thresholds on this file**).
+- `validation_report.json` — Automated audit produced by `scripts/build_paired_benchmark.py`.
+- `MANUAL_REVIEW_CHECKLIST.md` — Blank per-question hardening & manual factual verification checklist covering all `16` dev (`D001`–`D016`) and `50` test (`T001`–`T050`) base questions.
+
+## Automated Validation Summary (Seed `42`)
+
+| Check | Dev (`16 × 4 = 64`) | Test (`50 × 4 = 200`) |
+| --- | :---: | :---: |
+| Condition counts (`complete`/`partial`/`missing`/`contradictory`) | `16 / 16 / 16 / 16` | `50 / 50 / 50 / 50` |
+| Passages per case (uniform) | `3` | `3` |
+| Mean total words ratio (`max / min`) | `1.044` | `1.108` |
+| Supporting slot positions (`complete`) | `{0: 6, 1: 5, 2: 5}` | `{0: 17, 1: 17, 2: 16}` |
+| Conflict slot positions (`contradictory`) | `{0: 11, 1: 10, 2: 11}` | `{0: 34, 1: 33, 2: 33}` |
+| Artificial cue phrase hits | `0` | `0` |
+| Within-split near-duplicate questions | `0` | `0` |
+| Cross-split leakage (base IDs / sources / texts / near-dups) | `0 / 0 / 0 / 0` | `0 / 0 / 0 / 0` |
+| Mean question token overlap (`complete` / `contradictory` / `partial` / `missing`) | `0.676 / 0.666 / 0.439 / 0.220` | `0.775 / 0.764 / 0.315 / 0.221` |
+
+## Required Manual Review Before Freezing for Phase 7
+
+1. **Factual verification:** Independently confirm every `gold_answer`, `support`, and `conflict` statement against authoritative reference sources (note: a few pairs use close historical/scientific values that warrant careful checking, e.g., `T001` MIL-STD-1815 publication year, `T047` Gutenberg description).
+2. **Lexical overlap hardening (important!):** The audit flagged lower exact question-token overlap on `partial` (`0.315` test / `0.439` dev) and `missing` (`0.221` test / `0.220` dev) compared to `complete` (`0.775` / `0.676`) and `contradictory` (`0.764` / `0.666`). Before freezing for Phase 7, edit `partial` and `missing` passages to reuse more target-entity and question keywords naturally so keyword-overlap heuristics cannot trivially separate conditions (aligning with `arXiv:2609.37469`).
+3. **Boundary review (`partial` vs. `complete`):** Confirm every `partial` case truly omits the decisive fact needed to answer the question rather than accidentally implying it.
+4. **Contradiction plausibility:** Confirm every `contradictory` pair is mutually incompatible and unambiguous without sounding unnatural.
+5. **Status update:** After manual review, change `annotation_status` from `"provisional_pending_manual_review"` to `"manually_reviewed"` and record reviewer notes + frozen SHA-256 hashes.
+
+Rebuild deterministically with:
+```powershell
+& D:\TrustRAG\venv\Scripts\python.exe scripts\build_paired_benchmark.py --seed 42
+```
