@@ -42,6 +42,7 @@ data/indices/*
 data/benchmarks/*
 !data/benchmarks/.gitkeep
 !data/benchmarks/README.md
+!data/benchmarks/*.md
 !data/benchmarks/annotations/
 !data/benchmarks/dev/
 !data/benchmarks/test/
