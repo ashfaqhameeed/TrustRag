@@ -1,6 +1,6 @@
 # TrustRAG: A Controlled Evaluation of Evidence Verification and Uncertainty-Aware Abstention in Retrieval-Augmented Generation
 
-> **Status:** Phase 1–4 and **Phase 4B (Verification Reliability Correction — Local Complete)** done. Corrected `TrustRAG_Phase4B_Colab.ipynb` compares `DeBERTa-v3-small`, `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli`, and `MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli` sequentially on dev `v1.1`. All benchmark cases remain **`provisional_pending_manual_review`**. Stopped before GPU execution & Phase 5.
+> **Status:** Phase 1–4 and **Phase 4B (Exploratory NLI Audit Complete)** done; **Phase 4C (Real-Model Citation, Sufficiency & C1–C6 Dev v1.1 Verification)** prepared locally in `TrustRAG_Phase4C_Colab.ipynb`. `MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli` is the **provisional leading candidate** (not finalized). All benchmark cases remain **`provisional_pending_manual_review`**. Stopped before Phase 4C GPU execution & Phase 5.
 
 TrustRAG is a modular, research-oriented, local-first framework for the **controlled empirical evaluation** of evidence verification, contradiction detection, and uncertainty-aware abstention in Retrieval-Augmented Generation (RAG).
 
@@ -61,7 +61,8 @@ TrustRAG/
 │   ├── TrustRAG_Phase3_Colab.ipynb  # Original Phase 3 T4 notebook (archived run: chunk_id collision issue)
 │   ├── TrustRAG_Phase3D_Colab.ipynb # Corrected Phase 3D T4 notebook (unique IDs, warmup, CUDA sync, provenance)
 │   ├── TrustRAG_Phase4_Colab.ipynb  # Phase 4 T4 notebook (dev-only NLI verification & C3-C6 smoke)
-│   └── TrustRAG_Phase4B_Colab.ipynb # Phase 4B T4 notebook (sequential 3-model NLI comparison, dev v1.1)
+│   ├── TrustRAG_Phase4B_Colab.ipynb # Phase 4B T4 notebook (sequential 3-model NLI comparison, dev v1.1)
+│   └── TrustRAG_Phase4C_Colab.ipynb # Phase 4C T4 notebook (citations, sufficiency & C1-C6, dev v1.1)
 ├── scripts/                         # Session env & Colab ZIP export helpers
 ├── src/trustrag/                    # Modular Python package (scaffolding)
 ├── tests/                           # Unit & integration tests (mock LLM allowed here only)

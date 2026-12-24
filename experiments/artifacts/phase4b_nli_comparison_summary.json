@@ -1,0 +1,188 @@
+{
+  "phase": "4b_exploratory_nli_comparison",
+  "benchmark_file": "data/benchmarks/dev/paired_dev_64_v1_1.jsonl",
+  "split": "dev_only",
+  "is_mock": false,
+  "seed": 42,
+  "scores_are_calibrated": false,
+  "selection_policy": "exploratory_only_reserve_grouped_cv_for_phase5",
+  "hardware": {
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "cpu_count_logical": 2,
+    "total_ram_gb": 12.67,
+    "available_ram_gb": 10.22,
+    "python_version": "3.13.18",
+    "cuda_available": true,
+    "gpu_name": "Tesla T4",
+    "gpu_vram_total_gb": 14.56,
+    "torch_version": "2.14.1+cu130"
+  },
+  "models": [
+    {
+      "model_name": "cross-encoder/nli-deberta-v3-small",
+      "num_cases": 64,
+      "num_pairs": 192,
+      "threshold_untuned": 0.65,
+      "case_level": {
+        "tp": 15,
+        "fp": 29,
+        "fn": 1,
+        "tn": 19,
+        "precision": 0.3409,
+        "recall": 0.9375,
+        "f1": 0.5,
+        "auroc": 0.7754
+      },
+      "pair_level": {
+        "tp": 14,
+        "fp": 61,
+        "fn": 2,
+        "tn": 115,
+        "precision": 0.1867,
+        "recall": 0.875,
+        "f1": 0.3077,
+        "auroc": 0.8551
+      },
+      "latency_ms": {
+        "mean_ms": 19.916,
+        "median_ms": 15.99,
+        "p95_ms": 25.583
+      },
+      "memory_snapshot": {
+        "process_rss_mb": 1561.52,
+        "system_total_gb": 12.67,
+        "system_available_gb": 10.36,
+        "system_used_pct": 18.2,
+        "gpu_name": "Tesla T4",
+        "cuda_mem_allocated_mb": 550.63,
+        "cuda_mem_reserved_mb": 612.0,
+        "cuda_max_mem_allocated_mb": 590.81
+      },
+      "scores_are_calibrated": false,
+      "exploratory_dev_only": true,
+      "selection_policy": "exploratory_only_reserve_grouped_cv_for_phase5",
+      "is_mock": false,
+      "alias": "deberta_v3_small_baseline",
+      "status": "sanity_check_failed",
+      "accepted_as_valid_candidate": false,
+      "cold_start_load_ms": 21453.425,
+      "id2label": {
+        "0": "contradiction",
+        "1": "entailment",
+        "2": "neutral"
+      },
+      "sanity_passed": "4/6"
+    },
+    {
+      "model_name": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+      "num_cases": 64,
+      "num_pairs": 192,
+      "threshold_untuned": 0.65,
+      "case_level": {
+        "tp": 16,
+        "fp": 10,
+        "fn": 0,
+        "tn": 38,
+        "precision": 0.6154,
+        "recall": 1.0,
+        "f1": 0.7619,
+        "auroc": 0.9616
+      },
+      "pair_level": {
+        "tp": 15,
+        "fp": 21,
+        "fn": 1,
+        "tn": 155,
+        "precision": 0.4167,
+        "recall": 0.9375,
+        "f1": 0.5769,
+        "auroc": 0.9615
+      },
+      "latency_ms": {
+        "mean_ms": 28.159,
+        "median_ms": 27.386,
+        "p95_ms": 31.229
+      },
+      "memory_snapshot": {
+        "process_rss_mb": 1791.12,
+        "system_total_gb": 12.67,
+        "system_available_gb": 10.13,
+        "system_used_pct": 20.0,
+        "gpu_name": "Tesla T4",
+        "cuda_mem_allocated_mb": 366.99,
+        "cuda_mem_reserved_mb": 402.0,
+        "cuda_max_mem_allocated_mb": 389.47
+      },
+      "scores_are_calibrated": false,
+      "exploratory_dev_only": true,
+      "selection_policy": "exploratory_only_reserve_grouped_cv_for_phase5",
+      "is_mock": false,
+      "alias": "moritz_deberta_v3_base",
+      "status": "sanity_check_failed",
+      "accepted_as_valid_candidate": false,
+      "cold_start_load_ms": 5112.481,
+      "id2label": {
+        "0": "entailment",
+        "1": "neutral",
+        "2": "contradiction"
+      },
+      "sanity_passed": "5/6"
+    },
+    {
+      "model_name": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+      "num_cases": 64,
+      "num_pairs": 192,
+      "threshold_untuned": 0.65,
+      "case_level": {
+        "tp": 15,
+        "fp": 7,
+        "fn": 1,
+        "tn": 41,
+        "precision": 0.6818,
+        "recall": 0.9375,
+        "f1": 0.7895,
+        "auroc": 0.9492
+      },
+      "pair_level": {
+        "tp": 15,
+        "fp": 16,
+        "fn": 1,
+        "tn": 160,
+        "precision": 0.4839,
+        "recall": 0.9375,
+        "f1": 0.6383,
+        "auroc": 0.9719
+      },
+      "latency_ms": {
+        "mean_ms": 120.099,
+        "median_ms": 112.354,
+        "p95_ms": 149.257
+      },
+      "memory_snapshot": {
+        "process_rss_mb": 1735.73,
+        "system_total_gb": 12.67,
+        "system_available_gb": 10.17,
+        "system_used_pct": 19.8,
+        "gpu_name": "Tesla T4",
+        "cuda_mem_allocated_mb": 838.2,
+        "cuda_mem_reserved_mb": 872.0,
+        "cuda_max_mem_allocated_mb": 864.18
+      },
+      "scores_are_calibrated": false,
+      "exploratory_dev_only": true,
+      "selection_policy": "exploratory_only_reserve_grouped_cv_for_phase5",
+      "is_mock": false,
+      "alias": "moritz_deberta_v3_large_ling_wanli",
+      "status": "passed",
+      "accepted_as_valid_candidate": true,
+      "cold_start_load_ms": 17702.704,
+      "id2label": {
+        "0": "entailment",
+        "1": "neutral",
+        "2": "contradiction"
+      },
+      "sanity_passed": "6/6"
+    }
+  ]
+}

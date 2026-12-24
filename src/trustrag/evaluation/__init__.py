@@ -19,12 +19,20 @@ from trustrag.evaluation.metrics import (
     reciprocal_rank,
     summarize_latencies,
 )
+from trustrag.evaluation.phase4c_diagnostics import (
+    check_opaque_id_leakage,
+    evaluate_sufficiency_on_dev,
+    inspect_citation_format,
+)
 
 __all__ = [
     "DEFAULT_ARTIFICIAL_CUE_PHRASES",
     "REQUIRED_CONDITIONS",
     "build_retrieval_corpus_from_examples",
+    "check_opaque_id_leakage",
     "evaluate_retrieval_run",
+    "evaluate_sufficiency_on_dev",
+    "inspect_citation_format",
     "load_benchmark_jsonl",
     "make_unique_corpus_chunk_id",
     "ndcg_at_k",

@@ -152,8 +152,8 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 
 ---
 
-## Phase 4B — Verification Reliability Correction (Local Complete — Colab Pending Execution)
-**Goal:** Resolve the citation formatting bug, interrogative NLI sufficiency issue, `D004` distractor leak, and prepare exploratory dev-only comparison of stronger NLI checkpoints before Phase 5 calibration.
+## Phase 4B — Verification Reliability Correction & Exploratory NLI Audit (Completed)
+**Goal:** Resolve the citation formatting bug, interrogative NLI sufficiency issue, `D004` distractor leak, and run an exploratory dev-only comparison of stronger NLI checkpoints before Phase 5 calibration.
 
 **Completed Local Work (2026-12-25):**
 - [x] **Citation prompts & parser fixed (`src/trustrag/generation/generator.py`):** Replaced literal `[chunk_id]` prompt placeholders with concrete opaque examples (`[c1]`, `[c2]`); `extract_citations()` now normalizes optional `chunk_id:`/`passage_id:`/`doc_id:`/`source_id:` prefixes and rejects bare literal placeholders.
@@ -162,11 +162,26 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 - [x] **Configurable NLI comparison & sanity checks (`src/trustrag/verification/nli_comparison.py`):** Verified exact HF IDs (`cross-encoder/nli-deberta-v3-small`, `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli`, `MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli`) + `id2label` mappings, 6 declarative label/direction sanity checks, case-level + pair-level P/R/F1/AUROC, latency, and RAM/VRAM logging. Marked exploratory only (question-grouped dev validation reserved for Phase 5).
 - [x] **Notebook & regression tests:** Created [notebooks/TrustRAG_Phase4B_Colab.ipynb](notebooks/TrustRAG_Phase4B_Colab.ipynb) (sequential loading, OOM & sanity-failure guards, `phase4b_` outputs, dev `v1.1` only) and `tests/unit/test_phase4b_corrections.py`.
 
-**Next Verification Steps Before Phase 5:**
-- [ ] Run [notebooks/TrustRAG_Phase4B_Colab.ipynb](notebooks/TrustRAG_Phase4B_Colab.ipynb) on Google Colab (Tesla T4) for exploratory 3-model NLI comparison on `paired_dev_64_v1_1.jsonl`.
-- [ ] Run **separate real-model dev verification** of the citation prompt/parser fix (`[c1]`, `[chunk_id:c3]`) and tightened/isolated evidence-sufficiency heuristic before Phase 5 calibration.
+**Completed Real-Model T4 Audit (2026-12-25):**
+- [x] Executed [notebooks/TrustRAG_Phase4B_Colab.ipynb](notebooks/TrustRAG_Phase4B_Colab.ipynb) on Google Colab (**Tesla T4**, `torch 2.14.1+cu130`, `is_mock: false`); preserved unmodified `phase4b_nli_comparison_summary.json`, `phase4b_nli_comparison_pairs.jsonl` (`576` rows), and `phase4b_sanity_checks.json`.
+- [x] Documented findings in [experiments/artifacts/phase4b_nli_comparison_report.md](experiments/artifacts/phase4b_nli_comparison_report.md): exact independent recomputation matched summary for all 3 models; all 3 matched verified `id2label` mappings. Small (`4/6`) and Base (`5/6`) failed compatible-neutral sanity checks (`sc4`, plus `sc5` for Small) due to over-aggressive contradiction bias. **`MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli`** passed `6/6` sanity checks and achieved the best exploratory case F1 (`0.7895`), pair F1 (`0.6383`), and pair AUROC (`0.9719`) at `120.1 ms`/case (`864 MB` peak VRAM), while missing `D014_contradictory` (`sym=0.1247`). Treated strictly as the **provisional leading candidate**, NOT a finalized model selection. Discovered strong one-way directional asymmetry in FPs (`13/16` Large, `16/21` Base, `38/61` Small) to test in Phase 5 grouped CV.
 
-**Exit criteria:** Local tests, lint, protected hashes, and rebuilt ZIP passing. **Stopped before GPU execution & Phase 5.**
+**Exit criteria:** Met — Phase 4B artifacts validated, audited, preserved unmodified, and reported.
+
+---
+
+## Phase 4C — Real-Model Citation, Sufficiency & C1–C6 Dev v1.1 Verification (Local Complete — Colab Pending Execution)
+**Goal:** Verify the Phase 4B citation prompt/parser fixes, tightened/isolated evidence sufficiency checker (`use_nli_sufficiency=False`), and full `C1`–`C6` pipeline behavior with real GPU models on `paired_dev_64_v1_1.jsonl` before Phase 5.
+
+**Completed Local Work (2026-12-25):**
+- [x] **Offline diagnostic helpers (`src/trustrag/evaluation/phase4c_diagnostics.py`):** `inspect_citation_format()` (literal placeholders, optional prefix normalization, exact opaque `[c1]` compliance), `check_opaque_id_leakage()`, and `evaluate_sufficiency_on_dev()` (full 64-case dev v1.1 audit with `D004`/`D009`/`D011` spotlight).
+- [x] **Separate Phase 4C Colab notebook (`notebooks/TrustRAG_Phase4C_Colab.ipynb`):** Dev-only (`paired_dev_64_v1_1.jsonl`), Stage A sufficiency (`64` cases), Stage B real-model `C1`–`C6` on diagnostic subset `D001`/`D004`/`D009`/`D011`/`D014` (`20 × 6 = 120` runs) using `Qwen/Qwen2.5-1.5B-Instruct` FP16 + provisional `MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli` (`nli_selection_status: "provisional_leading_candidate_not_finalized"`), OOM guards, sequential unload, Drive fallback, manual export, and new `phase4c_` output filenames.
+- [x] **Offline tests:** Added `tests/unit/test_phase4c_prep.py` verifying citation diagnostics, leakage check, 64-case dev v1.1 sufficiency (`D004` cleanly separated; `complete` mean `0.7122` > `partial` `0.4135` > `missing` `0.2111`; `D009_complete`=`0.3636` & `D011_complete`=`0.4000` flagged as lexical-fallback false-refusal diagnostics for `C3` vs `C4`), and notebook validity.
+
+**Pending Execution:**
+- [ ] Run [notebooks/TrustRAG_Phase4C_Colab.ipynb](notebooks/TrustRAG_Phase4C_Colab.ipynb) on Google Colab (Tesla T4) and audit `phase4c_dev_v1_1_summary.json`, `phase4c_dev_v1_1_sufficiency_64.jsonl`, and `phase4c_dev_v1_1_c1_c6.jsonl` before Phase 5.
+
+**Exit criteria:** Local code, notebook, tests, lint, protected hashes, and rebuilt ZIP passing. **Stopped before Phase 4C GPU execution & Phase 5.**
 
 ---
 

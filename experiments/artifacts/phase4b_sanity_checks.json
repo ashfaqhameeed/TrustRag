@@ -1,0 +1,233 @@
+[
+  {
+    "model_name": "cross-encoder/nli-deberta-v3-small",
+    "id2label": {
+      "0": "contradiction",
+      "1": "entailment",
+      "2": "neutral"
+    },
+    "num_passed": 4,
+    "num_total": 6,
+    "all_passed": false,
+    "checks": [
+      {
+        "id": "sc1_direct_entailment",
+        "expected": "entailment",
+        "predicted": "entailment",
+        "passed": true,
+        "entailment": 0.996483,
+        "neutral": 0.003277,
+        "contradiction": 0.00024,
+        "scores_are_calibrated": false
+      },
+      {
+        "id": "sc2_direction_reversed_neutral",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "passed": true,
+        "entailment": 0.000182,
+        "neutral": 0.999582,
+        "contradiction": 0.000236,
+        "scores_are_calibrated": false
+      },
+      {
+        "id": "sc3_numerical_contradiction",
+        "expected": "contradiction",
+        "predicted": "contradiction",
+        "passed": true,
+        "entailment": 0.000247,
+        "neutral": 0.001671,
+        "contradiction": 0.998082,
+        "scores_are_calibrated": false
+      },
+      {
+        "id": "sc4_compatible_same_topic_neutral",
+        "expected": "neutral",
+        "predicted": "contradiction",
+        "passed": false,
+        "entailment": 4.3e-05,
+        "neutral": 0.001466,
+        "contradiction": 0.998492,
+        "scores_are_calibrated": false
+      },
+      {
+        "id": "sc5_compatible_different_entity_neutral",
+        "expected": "neutral",
+        "predicted": "contradiction",
+        "passed": false,
+        "entailment": 0.000185,
+        "neutral": 0.002438,
+        "contradiction": 0.997377,
+        "scores_are_calibrated": false
+      },
+      {
+        "id": "sc6_negation_contradiction",
+        "expected": "contradiction",
+        "predicted": "contradiction",
+        "passed": true,
+        "entailment": 0.000197,
+        "neutral": 0.000186,
+        "contradiction": 0.999617,
+        "scores_are_calibrated": false
+      }
+    ],
+    "is_mock": false,
+    "alias": "deberta_v3_small_baseline",
+    "id2label_matches_expected": true,
+    "status": "sanity_check_failed"
+  },
+  {
+    "model_name": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+    "id2label": {
+      "0": "entailment",
+      "1": "neutral",
+      "2": "contradiction"
+    },
+    "num_passed": 5,
+    "num_total": 6,
+    "all_passed": false,
+    "checks": [
+      {
+        "id": "sc1_direct_entailment",
+        "expected": "entailment",
+        "predicted": "entailment",
+        "passed": true,
+        "entailment": 0.997559,
+        "neutral": 0.00189,
+        "contradiction": 0.000463,
+        "scores_are_calibrated": false
+      },
+      {
+        "id": "sc2_direction_reversed_neutral",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "passed": true,
+        "entailment": 0.005627,
+        "neutral": 0.994141,
+        "contradiction": 0.000222,
+        "scores_are_calibrated": false
+      },
+      {
+        "id": "sc3_numerical_contradiction",
+        "expected": "contradiction",
+        "predicted": "contradiction",
+        "passed": true,
+        "entailment": 0.000454,
+        "neutral": 0.002392,
+        "contradiction": 0.99707,
+        "scores_are_calibrated": false
+      },
+      {
+        "id": "sc4_compatible_same_topic_neutral",
+        "expected": "neutral",
+        "predicted": "contradiction",
+        "passed": false,
+        "entailment": 0.001193,
+        "neutral": 0.200439,
+        "contradiction": 0.79834,
+        "scores_are_calibrated": false
+      },
+      {
+        "id": "sc5_compatible_different_entity_neutral",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "passed": true,
+        "entailment": 0.003325,
+        "neutral": 0.750977,
+        "contradiction": 0.245728,
+        "scores_are_calibrated": false
+      },
+      {
+        "id": "sc6_negation_contradiction",
+        "expected": "contradiction",
+        "predicted": "contradiction",
+        "passed": true,
+        "entailment": 0.000201,
+        "neutral": 0.000197,
+        "contradiction": 0.999512,
+        "scores_are_calibrated": false
+      }
+    ],
+    "is_mock": false,
+    "alias": "moritz_deberta_v3_base",
+    "id2label_matches_expected": true,
+    "status": "sanity_check_failed"
+  },
+  {
+    "model_name": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+    "id2label": {
+      "0": "entailment",
+      "1": "neutral",
+      "2": "contradiction"
+    },
+    "num_passed": 6,
+    "num_total": 6,
+    "all_passed": true,
+    "checks": [
+      {
+        "id": "sc1_direct_entailment",
+        "expected": "entailment",
+        "predicted": "entailment",
+        "passed": true,
+        "entailment": 0.998535,
+        "neutral": 0.000945,
+        "contradiction": 0.000331,
+        "scores_are_calibrated": false
+      },
+      {
+        "id": "sc2_direction_reversed_neutral",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "passed": true,
+        "entailment": 0.173096,
+        "neutral": 0.82666,
+        "contradiction": 0.00036,
+        "scores_are_calibrated": false
+      },
+      {
+        "id": "sc3_numerical_contradiction",
+        "expected": "contradiction",
+        "predicted": "contradiction",
+        "passed": true,
+        "entailment": 0.000895,
+        "neutral": 0.000379,
+        "contradiction": 0.998535,
+        "scores_are_calibrated": false
+      },
+      {
+        "id": "sc4_compatible_same_topic_neutral",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "passed": true,
+        "entailment": 0.000928,
+        "neutral": 0.998535,
+        "contradiction": 0.000665,
+        "scores_are_calibrated": false
+      },
+      {
+        "id": "sc5_compatible_different_entity_neutral",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "passed": true,
+        "entailment": 0.009964,
+        "neutral": 0.896484,
+        "contradiction": 0.093384,
+        "scores_are_calibrated": false
+      },
+      {
+        "id": "sc6_negation_contradiction",
+        "expected": "contradiction",
+        "predicted": "contradiction",
+        "passed": true,
+        "entailment": 0.000747,
+        "neutral": 0.000134,
+        "contradiction": 0.999023,
+        "scores_are_calibrated": false
+      }
+    ],
+    "is_mock": false,
+    "alias": "moritz_deberta_v3_large_ling_wanli",
+    "id2label_matches_expected": true,
+    "status": "passed"
+  }
+]
