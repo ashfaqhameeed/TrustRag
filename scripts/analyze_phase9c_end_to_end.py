@@ -128,12 +128,36 @@ def main() -> None:
     )
     d01_no_conflict_cal_conf = _temp_calibrated_conf(d01_no_conflict_linear, 0.371535)
 
+    # Check exact native generator abstention counts (DEMO04 false + 9 challenging cases)
+    native_abs_cases = [
+        r["demo_id"]
+        for r in rows
+        if str(r.get("generated_candidate_text") or "").lstrip().startswith("INSUFFICIENT_EVIDENCE")
+    ]
+    native_abs_challenging = [
+        r["demo_id"]
+        for r in rows
+        if r["scenario"] != "supported"
+        and str(r.get("generated_candidate_text") or "").lstrip().startswith("INSUFFICIENT_EVIDENCE")
+    ]
+    native_abs_supported = [
+        r["demo_id"]
+        for r in rows
+        if r["scenario"] == "supported"
+        and str(r.get("generated_candidate_text") or "").lstrip().startswith("INSUFFICIENT_EVIDENCE")
+    ]
+
     # Check whether off-topic conflicts appeared in incomplete/missing top-4 too
     off_topic_conflict_cases = [
         r["demo_id"]
         for r in rows
         if r["scenario"] in {"supported", "incomplete", "missing"}
         and (r.get("verification_summary") or {}).get("has_conflict")
+    ]
+    supported_refused_by_off_topic_conflict = [
+        r["demo_id"]
+        for r in rows
+        if r["scenario"] == "supported" and r["status"] == "REFUSE_CONFLICTING_SOURCES"
     ]
 
     lat_sorted = sorted(latencies)
@@ -168,7 +192,14 @@ def main() -> None:
             "median_end_to_end_ms": round(0.5 * (lat_sorted[7] + lat_sorted[8]), 2),
             "mean_retrieval_ms": round(sum(retrieval_latencies) / len(retrieval_latencies), 2),
             "by_scenario": by_scenario,
+            "native_generator_abstentions_total": len(native_abs_cases),
+            "native_generator_abstentions_cases": native_abs_cases,
+            "native_generator_abstentions_challenging_count": len(native_abs_challenging),
+            "native_generator_abstentions_challenging_cases": native_abs_challenging,
+            "native_generator_abstentions_supported_count": len(native_abs_supported),
+            "native_generator_abstentions_supported_cases": native_abs_supported,
             "off_topic_conflict_triggered_cases": off_topic_conflict_cases,
+            "supported_refused_by_off_topic_conflict_cases": supported_refused_by_off_topic_conflict,
         },
         "supported_root_causes": {
             "DEMO01": {

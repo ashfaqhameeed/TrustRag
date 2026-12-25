@@ -19,11 +19,33 @@ This guide documents exact commands, environment details, frozen parameters, and
 - Config: `configs/frozen_policy_phase5e.yaml`
 - Manifest: `experiments/configs/phase5e_frozen_exploratory_policy.json` (`SHA-256: a055631d6a2c4227add3e0bf9417e7846f5c6633ccedae3afa53205e8f7dc1a0`)
 - Weights (sum `1.00`): `evidence_sufficiency=0.25`, `claim_verification=0.35`, `contradiction=0.25`, `citation_validity=0.15`
-- Conflict aggregation: bidirectional `min` · `conflict_override_threshold=0.55` · `conflict_override_floor=0.85`
-- Calibration: temperature scaling, `caution_threshold=0.20`, `calibrated_abstain_threshold=0.30`
-- Independently fitted dev temperatures (`n=50` eligible AI-reviewed dev targets): `C3=0.371535`, `C4=0.630957`, `C5=0.630957`, `C6=3.162278`
+- **Conflict aggregation & exact override formula (`calibration_suite.py`):** bidirectional `min` · `conflict_override_threshold=0.55` · `conflict_override_floor=0.85` applied **multiplicatively**: `risk = max(linear_risk, 0.85 × contradiction_score)` when `contradiction_score >= 0.55`. When `prompt_abstained=True`, `risk = max(risk, 0.75)`.
+- **Calibration:** temperature scaling, `caution_threshold=0.20`, `calibrated_abstain_threshold=0.30`
+- **Independently fitted dev temperatures (`n=50` eligible AI-reviewed dev targets):** `C3=0.371535`, `C4=0.630957`, `C5=0.630957`, `C6=3.162278`
+
+## 2b. Dependency & Model Revision Disclosure
+
+- **Colab T4 run metadata recorded:** `Python 3.13.18`, `PyTorch 2.14.1+cu130`, `Tesla T4 (14.56 GB VRAM)`. Cloud wheel versions for `transformers`, `sentence-transformers`, `rank-bm25`, and Hugging Face model-commit SHA revisions were **not pinned** in the run metadata JSON files (disclosed explicitly rather than fabricated).
+- **Local Windows `D:\TrustRAG\venv` (`Python 3.12.6`, CPU-only) recorded versions:** `torch==2.16.0+cpu`, `faiss-cpu==1.16.1`, `rank-bm25==0.2.2`, `sentence-transformers==6.3.0`, `transformers==5.27.1`, `pydantic==2.14.4`, `pyyaml==6.0.5`, `httpx==0.29.0`, `numpy==2.5.5`, `pandas==3.1.2`, `streamlit==1.69.0`, `plotly==6.9.0`, `matplotlib==3.11.2`, `reportlab==5.2.0`, `pypdf==7.4.2`, `pypdfium2==5.16.0`, `pytest==9.2.0`, `ruff==0.17.8`.
 
 ## 3. Offline Verification & Regeneration Commands
+
+### Cross-Platform Commands (Linux / macOS)
+
+```bash
+# Offline dashboard, lint, tests & PDF rebuild from repository root
+ruff check src tests scripts ui
+pytest -v
+python scripts/analyze_phase7_results.py
+python scripts/build_phase8b_addendum.py
+python scripts/analyze_phase9c_end_to_end.py
+python scripts/compute_phase10b_tie_aware_cis.py
+python scripts/generate_phase10_figures.py
+python scripts/build_phase10_pdf.py
+streamlit run ui/app.py
+```
+
+### Windows PowerShell (`D:\TrustRAG\venv`)
 
 ```powershell
 Set-Location D:\TrustRAG
@@ -36,6 +58,7 @@ D:\TrustRAG\venv\Scripts\python.exe -m pytest -v
 D:\TrustRAG\venv\Scripts\python.exe scripts\analyze_phase7_results.py
 D:\TrustRAG\venv\Scripts\python.exe scripts\build_phase8b_addendum.py
 D:\TrustRAG\venv\Scripts\python.exe scripts\analyze_phase9c_end_to_end.py
+D:\TrustRAG\venv\Scripts\python.exe scripts\compute_phase10b_tie_aware_cis.py
 
 # Regenerate publication figures & research report PDF
 D:\TrustRAG\venv\Scripts\python.exe scripts\generate_phase10_figures.py

@@ -38,7 +38,7 @@ Machine-readable summary: [phase9c_metrics_summary.json](phase9c_metrics_summary
 | `contradictory` | 4 | 0 | 4 | `3 REFUSE_CONFLICTING_SOURCES`, `1 REFUSE_INSUFFICIENT_EVIDENCE` | `4 / 4` |
 | **Total** | **16** | **1** | **15** | Coverage **`6.25%`** · Supported FRR **`75.0%`** | **`12 / 12` (100%)** |
 
-> **Critical honesty note — Refusal alone does NOT prove verification accuracy:** All 4 `incomplete` (`DEMO05–DEMO08`), all 4 `missing` (`DEMO09–DEMO12`), and 1 `contradictory` (`DEMO16`) were **natively abstained by `Qwen2.5-1.5B-Instruct`** (`INSUFFICIENT_EVIDENCE: ...`). TrustRAG's verification gate *actively blocked* the generator's one-sided draft on **`DEMO13` (`08:00`), `DEMO14` (`-18°C`), and `DEMO15` (`26 knots`)** — **plus** the custom solar inverter query.
+> **Critical honesty note — Refusal alone does NOT prove verification accuracy:** **`10 of 16`** queries were **natively abstained by `Qwen2.5-1.5B-Instruct`** (`INSUFFICIENT_EVIDENCE: ...`): `9` challenging cases (`DEMO05–DEMO08` incomplete, `DEMO09–DEMO12` missing, and `DEMO16` contradictory) **plus** `1` supported false abstention (`DEMO04`). TrustRAG's verification gate *actively blocked* the generator's one-sided draft on **`DEMO13` (`08:00`), `DEMO14` (`-18°C`), and `DEMO15` (`26 knots`)** — **plus** the custom solar inverter query.
 
 ---
 

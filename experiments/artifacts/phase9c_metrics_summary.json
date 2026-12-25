@@ -77,6 +77,35 @@
         "expected_doc_total": 4
       }
     },
+    "native_generator_abstentions_total": 10,
+    "native_generator_abstentions_cases": [
+      "DEMO04",
+      "DEMO05",
+      "DEMO06",
+      "DEMO07",
+      "DEMO08",
+      "DEMO09",
+      "DEMO10",
+      "DEMO11",
+      "DEMO12",
+      "DEMO16"
+    ],
+    "native_generator_abstentions_challenging_count": 9,
+    "native_generator_abstentions_challenging_cases": [
+      "DEMO05",
+      "DEMO06",
+      "DEMO07",
+      "DEMO08",
+      "DEMO09",
+      "DEMO10",
+      "DEMO11",
+      "DEMO12",
+      "DEMO16"
+    ],
+    "native_generator_abstentions_supported_count": 1,
+    "native_generator_abstentions_supported_cases": [
+      "DEMO04"
+    ],
     "off_topic_conflict_triggered_cases": [
       "DEMO01",
       "DEMO03",
@@ -85,6 +114,10 @@
       "DEMO10",
       "DEMO11",
       "DEMO12"
+    ],
+    "supported_refused_by_off_topic_conflict_cases": [
+      "DEMO01",
+      "DEMO03"
     ]
   },
   "supported_root_causes": {

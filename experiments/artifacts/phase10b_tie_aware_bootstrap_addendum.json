@@ -1,0 +1,72 @@
+{
+  "schema_version": "phase10b_tie_aware_bootstrap_addendum_v1",
+  "note": "Non-destructive addendum computing exact tie-aware expected AURC paired question-group bootstrap 95% CIs (10,000 resamples, seed=42). Original phase7_bootstrap_cis.json remains untouched.",
+  "n_clusters_base_questions": 50,
+  "n_resamples": 10000,
+  "seed": 42,
+  "tie_aware_point_aurc": {
+    "C1_conventional_rag": 0.755,
+    "C2_prompt_abstention_rag": 0.7372,
+    "C3_trustrag_full": 0.4775,
+    "C4_no_evidence_sufficiency": 0.4729,
+    "C5_no_claim_verification": 0.5588,
+    "C6_no_contradiction_detection": 0.6165
+  },
+  "phase8b_reference_aurc": {
+    "C1_conventional_rag": 0.755,
+    "C2_prompt_abstention_rag": 0.7372,
+    "C3_trustrag_full": 0.4775,
+    "C4_no_evidence_sufficiency": 0.4729,
+    "C5_no_claim_verification": 0.5588,
+    "C6_no_contradiction_detection": 0.6165
+  },
+  "paired_diff_tie_aware_aurc_95_cis": {
+    "C3_minus_C1": {
+      "tie_aware_point_diff": -0.2775,
+      "tie_aware_ci_low": -0.308,
+      "tie_aware_ci_high": -0.2407,
+      "historical_phase7_point_diff": -0.2584,
+      "historical_phase7_ci_low": -0.2979,
+      "historical_phase7_ci_high": -0.2257,
+      "delta_point_tie_aware_minus_phase7": -0.0191
+    },
+    "C3_minus_C2": {
+      "tie_aware_point_diff": -0.2597,
+      "tie_aware_ci_low": -0.2879,
+      "tie_aware_ci_high": -0.2261,
+      "historical_phase7_point_diff": -0.2481,
+      "historical_phase7_ci_low": -0.2748,
+      "historical_phase7_ci_high": -0.2108,
+      "delta_point_tie_aware_minus_phase7": -0.0116
+    },
+    "C3_minus_C4": {
+      "tie_aware_point_diff": 0.0046,
+      "tie_aware_ci_low": -0.005,
+      "tie_aware_ci_high": 0.0165,
+      "historical_phase7_point_diff": 0.0047,
+      "historical_phase7_ci_low": -0.0049,
+      "historical_phase7_ci_high": 0.0164,
+      "delta_point_tie_aware_minus_phase7": -0.0001
+    },
+    "C3_minus_C5": {
+      "tie_aware_point_diff": -0.0813,
+      "tie_aware_ci_low": -0.1289,
+      "tie_aware_ci_high": -0.0303,
+      "historical_phase7_point_diff": -0.0715,
+      "historical_phase7_ci_low": -0.1252,
+      "historical_phase7_ci_high": -0.0282,
+      "delta_point_tie_aware_minus_phase7": -0.0098
+    },
+    "C3_minus_C6": {
+      "tie_aware_point_diff": -0.139,
+      "tie_aware_ci_low": -0.1727,
+      "tie_aware_ci_high": -0.101,
+      "historical_phase7_point_diff": -0.1383,
+      "historical_phase7_ci_low": -0.1703,
+      "historical_phase7_ci_high": -0.0967,
+      "delta_point_tie_aware_minus_phase7": -0.0007
+    }
+  },
+  "human_verified": false,
+  "confirmatory": false
+}

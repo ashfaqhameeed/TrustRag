@@ -159,8 +159,9 @@ def _render_saved_17_runs(data: DashboardData, *, research_mode: bool) -> None:
             "Because the conflict checker compared <em>every</em> retrieved pair, those unrelated disagreements triggered a holdback.</li>"
             "<li><strong>Over-cautious AI draft (DEMO04):</strong> The writing model itself said it lacked information "
             "even though the water-tower inspection schedule was literally the #1 retrieved note.</li>"
-            "<li><strong>Honest note on the other 12 scenarios:</strong> All 4 incomplete, all 4 missing, and 1 conflicting scenario "
-            "were already declined by the writing model itself — so refusal alone does not prove the safety checker caught every issue.</li>"
+            "<li><strong>Honest note on refusal attribution:</strong> <strong>10 of 16</strong> runs were already declined natively by the writing model itself "
+            "(9 challenging cases: all 4 incomplete, all 4 missing, and DEMO16 — plus 1 supported false abstention, DEMO04). "
+            "Refusal alone does not prove the safety checker caught every issue.</li>"
             "</ul></div>",
             unsafe_allow_html=True,
         )

@@ -376,6 +376,12 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 
 **Exit criteria:** Met — all deliverables visually checked, lint & full pytest clean, all `44` protected hashes unchanged, committed locally. **Not pushed to GitHub.**
 
+**Completed Phase 10B Independent Review Corrections & Formatting Polish (2026-12-26):**
+- [x] **Reconciled native generator abstention count (`10 / 16`):** Verified `9` challenging cases (`DEMO05–DEMO12, DEMO16`) + `1` supported false abstention (`DEMO04`) = **`10 / 16`**; updated `phase9c_metrics_summary.json`, `phase9c_end_to_end_audit.md`, `fig10`, `Executive_Summary.md`, `ui/ask_view.py`, Markdown report, and PDF.
+- [x] **Tie-aware paired bootstrap CIs addendum (`scripts/compute_phase10b_tie_aware_cis.py`):** Saved `experiments/artifacts/phase10b_tie_aware_bootstrap_addendum.json` (`10,000` draws, `seed=42`, exact `0.0000` agreement with Phase 8B: `C3−C1 = -0.2775 [-0.3080, -0.2407]`, `C3−C2 = -0.2597 [-0.2879, -0.2261]`, `C3−C4 = +0.0046 [-0.0050, +0.0165]`, `C3−C5 = -0.0813 [-0.1289, -0.0303]`, `C3−C6 = -0.1390 [-0.1727, -0.1010]`). Original Phase 7 artifacts untouched.
+- [x] **Scientific & citation corrections:** Corrected exact multiplicative `conflict_override` formula (`max(linear, 0.85 × contradiction_score)` + `0.75` native abstention floor) across docs and `ui/views.py`/`ui/data_loader.py`; documented exact rubric-alias proxy rules & dev-AI-vs.-test-proxy shift; flagged `C1`/`C2` constructed scores; separated `7/12` off-topic conflicts retrieved vs. `2/4` supported refused vs. `DEMO04`; noted independently fitted `T` confounding; clarified exploratory Phase 2A hypotheses & GRAB-RAG `41.6%` phrasing; replaced absolute leakage claims with *no leakage detected by implemented checks*; updated `C-Pack` full SIGIR '24 citation/DOI, `Cormack` DOI, and Hugging Face model cards; added cross-platform commands & unpinned Colab/HF disclosure.
+- [x] **Compact academic PDF layout:** Removed unnecessary forced page breaks, added automatic clickable two-pass Table of Contents, condensed abstract, replaced raw status codes with readable labels (+ Appendix A mapping), displayed **all 30 failure diagnostics untruncated** with repeating headers, and visually inspected **every rendered PDF page** via `pypdfium2`.
+
 ---
 
 ## Risk Register & Mitigations

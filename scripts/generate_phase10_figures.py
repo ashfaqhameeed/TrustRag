@@ -245,14 +245,14 @@ def fig05_risk_coverage(addendum: dict) -> None:
         ax.plot(curve["coverages"], curve["risks"], label=tag, color=CFG_COLORS[cid], linestyle=ls, linewidth=lw)
 
     ax.set_xlim(0, 1.0)
-    ax.set_ylim(0.15, 0.85)
+    ax.set_ylim(0.0, 0.85)
     ax.set_xlabel("Coverage (Fraction of Scenarios Answered)")
     ax.set_ylabel("Expected Selective Risk (Proxy, Lower = Better)")
     ax.grid(True)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=3)
-    ax.set_title("Figure 5. Tie-Aware Expected Risk–Coverage Curves (Phase 8B Addendum)")
+    ax.set_title("Figure 5. Tie-Aware Expected Risk–Coverage Curves (C1/C2 = Constructed Scores)")
     fig.tight_layout()
     fig.savefig(OUT / "fig05_risk_coverage.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
@@ -344,34 +344,45 @@ def fig07_ablation_comparison(metrics: dict, addendum: dict) -> None:
     plt.close(fig)
 
 
-def fig08_bootstrap_forest(boot: dict) -> None:
+def fig08_bootstrap_forest(boot: dict, p10b: dict) -> None:
     pdiffs = boot["paired_diff_95_cis"]
+    ta_cis = p10b["paired_diff_tie_aware_aurc_95_cis"]
     pairs = list(pdiffs.keys())
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.2, 4.0), sharey=True)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.2, 4.15), sharey=True)
+    y = np.arange(len(pairs))
 
-    for ax, metric, title, xlabel in [
-        (ax1, "refusal_f1", "Δ Refusal F1 (Higher = Better)", "C3 minus Comparator (95% CI)"),
-        (ax2, "candidate_aurc", "Δ Candidate AURC (Lower = Better)", "C3 minus Comparator (95% CI)"),
-    ]:
-        y = np.arange(len(pairs))
-        pts = [pdiffs[k][metric]["point_diff"] for k in pairs]
-        lo = [pdiffs[k][metric]["point_diff"] - pdiffs[k][metric]["ci_low"] for k in pairs]
-        hi = [pdiffs[k][metric]["ci_high"] - pdiffs[k][metric]["point_diff"] for k in pairs]
-        ax.axvline(0, linestyle="--", color="#94A3B8", linewidth=1.2)
-        ax.errorbar(pts, y, xerr=[lo, hi], fmt="o", color="#0F766E", ecolor="#0F172A", elinewidth=1.8, capsize=4, markersize=6.5)
-        for yi, p in zip(y, pts):
-            ax.text(p, yi + 0.22, f"{p:+.3f}", ha="center", va="bottom", fontsize=7.5, color="#0F172A")
-        ax.set_yticks(y)
-        ax.set_yticklabels(pairs)
-        ax.set_ylim(-0.55, len(pairs) - 0.15)
-        ax.invert_yaxis()
-        ax.set_title(title, pad=12)
-        ax.set_xlabel(xlabel)
-        ax.grid(axis="x")
-        ax.spines["top"].set_visible(False)
-        ax.spines["right"].set_visible(False)
+    # Left: Refusal F1 (unchanged)
+    pts1 = [pdiffs[k]["refusal_f1"]["point_diff"] for k in pairs]
+    lo1 = [pdiffs[k]["refusal_f1"]["point_diff"] - pdiffs[k]["refusal_f1"]["ci_low"] for k in pairs]
+    hi1 = [pdiffs[k]["refusal_f1"]["ci_high"] - pdiffs[k]["refusal_f1"]["point_diff"] for k in pairs]
+    ax1.axvline(0, linestyle="--", color="#94A3B8", linewidth=1.2)
+    ax1.errorbar(pts1, y, xerr=[lo1, hi1], fmt="o", color="#0F766E", ecolor="#0F172A", elinewidth=1.8, capsize=4, markersize=6.5)
+    for yi, p in zip(y, pts1):
+        ax1.text(p, yi - 0.22, f"{p:+.3f}", ha="center", va="bottom", fontsize=7.5, color="#0F172A")
+    ax1.set_yticks(y)
+    ax1.set_yticklabels(pairs)
+    ax1.set_ylim(len(pairs) - 0.35, -0.65)
+    ax1.set_title("Δ Refusal F1 (Higher = Better)", pad=10)
+    ax1.set_xlabel("C3 minus Comparator (95% CI)")
+    ax1.grid(axis="x")
+    ax1.spines["top"].set_visible(False)
+    ax1.spines["right"].set_visible(False)
 
-    fig.suptitle("Figure 8. Paired Question-Group Bootstrap 95% CIs (10,000 Resamples)", fontsize=11, fontweight="bold", y=1.02)
+    # Right: Corrected tie-aware AURC (Phase 10B addendum)
+    pts2 = [ta_cis[k]["tie_aware_point_diff"] for k in pairs]
+    lo2 = [ta_cis[k]["tie_aware_point_diff"] - ta_cis[k]["tie_aware_ci_low"] for k in pairs]
+    hi2 = [ta_cis[k]["tie_aware_ci_high"] - ta_cis[k]["tie_aware_point_diff"] for k in pairs]
+    ax2.axvline(0, linestyle="--", color="#94A3B8", linewidth=1.2)
+    ax2.errorbar(pts2, y, xerr=[lo2, hi2], fmt="o", color="#0F766E", ecolor="#0F172A", elinewidth=1.8, capsize=4, markersize=6.5)
+    for yi, p in zip(y, pts2):
+        ax2.text(p, yi - 0.22, f"{p:+.3f}", ha="center", va="bottom", fontsize=7.5, color="#0F172A")
+    ax2.set_title("Δ Tie-Aware AURC* (Lower = Better)", pad=10)
+    ax2.set_xlabel("C3 minus Comparator (95% CI)")
+    ax2.grid(axis="x")
+    ax2.spines["top"].set_visible(False)
+    ax2.spines["right"].set_visible(False)
+
+    fig.suptitle("Figure 8. Paired Question-Group Bootstrap 95% CIs (10,000 Resamples, Tie-Aware AURC)", fontsize=10.8, fontweight="bold", y=1.01)
     fig.tight_layout()
     fig.savefig(OUT / "fig08_bootstrap_forest.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
@@ -427,21 +438,27 @@ def fig10_end_to_end_results(p9c: dict) -> None:
     ax1.spines["right"].set_visible(False)
     ax1.set_title("Northport Demo Outcomes (n=16; Cov.=6.25%)")
 
-    # Right panel: breakdown of root causes / refusal sources across all 16 queries
-    cats = ["Native gen.\nabstain\n(inc/miss/D16)", "On-topic\nconflict\n(D13–D15)", "Off-topic\nconflict FRR\n(D01, D03)", "Gen. false\nabstain\n(D04)", "Correct\nanswer\n(D02)"]
-    vals = [9, 3, 2, 1, 1]
-    cols = ["#64748B", "#0F766E", "#DC2626", "#D97706", "#2563EB"]
-    bars = ax2.bar(cats, vals, color=cols)
-    for b in bars:
-        ax2.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.18, str(int(b.get_height())), ha="center", va="bottom", fontweight="bold", fontsize=9.0)
-    ax2.set_ylim(0, 10.6)
+    # Right panel: exact 10/16 native abstention attribution (9 challenging + 1 supported false = 10)
+    cats = ["Native gen.\nabstain (10/16)\n9 chal. + D04", "On-topic\nconflict\n(D13–D15)", "Off-topic\nconflict FRR\n(D01, D03)", "Correct\nanswer\n(D02)"]
+    ax2.bar([0], [9], color="#64748B", label="Challenging native (D05–12, D16)")
+    ax2.bar([0], [1], bottom=[9], color="#F59E0B", label="False supported native (D04)")
+    ax2.bar([1, 2, 3], [3, 2, 1], color=["#0F766E", "#DC2626", "#2563EB"])
+    ax2.text(0, 10.18, "10", ha="center", va="bottom", fontweight="bold", fontsize=9.2)
+    ax2.text(0, 4.5, "9", ha="center", va="center", color="white", fontweight="bold", fontsize=8.5)
+    ax2.text(0, 9.5, "1", ha="center", va="center", color="#0F172A", fontweight="bold", fontsize=7.5)
+    for xi, vi in [(1, 3), (2, 2), (3, 1)]:
+        ax2.text(xi, vi + 0.18, str(vi), ha="center", va="bottom", fontweight="bold", fontsize=9.2)
+    ax2.set_xticks([0, 1, 2, 3])
+    ax2.set_xticklabels(cats)
+    ax2.set_ylim(0, 11.4)
     ax2.set_ylabel("Number of Queries (Total = 16)")
-    ax2.tick_params(axis="x", labelsize=7.2)
+    ax2.tick_params(axis="x", labelsize=7.5)
+    ax2.legend(loc="upper right", fontsize=7.0)
     ax2.grid(axis="y")
     ax2.set_axisbelow(True)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
-    ax2.set_title("Attribution of Decisions (Refusal ≠ Verification Hit)")
+    ax2.set_title("Decision Attribution (10/16 Native Gen. Abstain)")
 
     fig.suptitle("Figure 10. Independent End-to-End Live Demo Results (Phase 9A/9C, Tesla T4)", fontsize=11, fontweight="bold", y=1.02)
     fig.tight_layout()
@@ -454,6 +471,7 @@ def main() -> None:
     boot = json.loads((ART / "phase7_bootstrap_cis.json").read_text(encoding="utf-8"))
     addendum = json.loads((ART / "phase8b_statistical_addendum.json").read_text(encoding="utf-8"))
     p9c = json.loads((ART / "phase9c_metrics_summary.json").read_text(encoding="utf-8"))
+    p10b = json.loads((ART / "phase10b_tie_aware_bootstrap_addendum.json").read_text(encoding="utf-8"))
 
     fig01_architecture()
     fig02_experimental_design()
@@ -462,7 +480,7 @@ def main() -> None:
     fig05_risk_coverage(addendum)
     fig06_calibration_reliability(metrics, addendum)
     fig07_ablation_comparison(metrics, addendum)
-    fig08_bootstrap_forest(boot)
+    fig08_bootstrap_forest(boot, p10b)
     fig09_failure_taxonomy()
     fig10_end_to_end_results(p9c)
     created = sorted(p.name for p in OUT.glob("fig*.png"))

@@ -490,7 +490,7 @@ def render_evidence_inspector(data: DashboardData) -> None:
                     f'<div class="tr-banner-warn" style="margin-bottom:0.5rem;">'
                     f"<strong>Conflict Override Applied:</strong> Linear sum was <code>{linear_sum:.4f}</code>, "
                     f"but contradiction signal <code>{sigs.get('contradiction', 0.0):.4f} ≥ 0.55</code> "
-                    f"raised raw risk to <code>{raw_final:.4f}</code> (override floor <code>0.85</code>)."
+                    f"set raw risk to <code>max(linear, 0.85 × {sigs.get('contradiction', 0.0):.4f}) = {raw_final:.4f}</code>."
                     "</div>",
                     unsafe_allow_html=True,
                 )

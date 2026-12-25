@@ -213,7 +213,8 @@ GLOSSARY_TERMS: dict[str, str] = {
     ),
     "Conflict Override (0.55)": (
         "A safety rule in the frozen Phase 5E policy: if mutual contradiction reaches ≥ 0.55, the raw risk "
-        "score is raised to at least 0.85 regardless of other signals."
+        "score is set to max(linear_risk, 0.85 × contradiction_score). If the generator natively abstained, "
+        "raw risk is also floored at 0.75."
     ),
     "Temperature Scaling (T)": (
         "A monotonic post-processing step that stretches (T > 1) or sharpens (T < 1) raw risk scores "
