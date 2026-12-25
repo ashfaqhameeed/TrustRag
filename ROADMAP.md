@@ -366,6 +366,18 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 
 ---
 
+## Phase 10 — Final Research Report & Publication Documentation (Completed)
+**Goal:** Synthesize all genuine TrustRAG controlled (`1,200` runs) and end-to-end (`17` runs) experimental findings, verified academic references, publication-quality figures, and reproducibility artifacts into a clean, honest academic report and PDF — author **Hameed Ashfaq** (independent, exploratory, AI-assisted; not peer-reviewed).
+
+**Completed Deliverables (2026-12-26):**
+- [x] **Full Research Report (Markdown & PDF):** [docs/research/TrustRAG_Research_Report.md](docs/research/TrustRAG_Research_Report.md) and [docs/research/TrustRAG_Research_Report.pdf](docs/research/TrustRAG_Research_Report.pdf) (22 pages, numbered sections 1–25 + Appendix A, running headers/footers, page numbers, tables, 10 embedded 300-DPI figures, clickable reference links).
+- [x] **Supporting Docs:** [docs/research/Executive_Summary.md](docs/research/Executive_Summary.md), [docs/research/REPRODUCIBILITY.md](docs/research/REPRODUCIBILITY.md), [docs/research/references.bib](docs/research/references.bib) (`13` verified references checked against `arxiv.org`, PMLR, SIGIR, and DOI records).
+- [x] **Figure & PDF Build Scripts:** [scripts/generate_phase10_figures.py](scripts/generate_phase10_figures.py) (`docs/research/figures/fig01`–`fig10`) and [scripts/build_phase10_pdf.py](scripts/build_phase10_pdf.py) (uses genuine artifacts only, incorporates Phase 8B tie-aware corrections & Phase 9C `75%` supported FRR / `6.25%` coverage / `DEMO01–04` root-cause findings).
+
+**Exit criteria:** Met — all deliverables visually checked, lint & full pytest clean, all `44` protected hashes unchanged, committed locally. **Not pushed to GitHub.**
+
+---
+
 ## Risk Register & Mitigations
 
 | Risk | Mitigation |
