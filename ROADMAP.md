@@ -227,6 +227,28 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 
 ---
 
+## Phase 5C — AI-Assisted Annotation Finalization & Offline Calibration Prep (Local Complete — Execution Pending)
+**Goal:** Cross-check `dev_v1_2_AI_suggested_review.csv`, create a transparently labeled **AI-reviewed exploratory** dataset (never claiming human verification), and prepare a leak-free, **100% offline** nested question-grouped CV calibration runner.
+
+**Completed Local Work (2026-12-25):**
+- [x] **Cross-checked all 64 AI-suggested annotations (`scripts/build_dev_v1_2_ai_reviewed.py`):** `0` formula/consistency flags across all 64 rows; `0` modified base columns. Created `data/benchmarks/dev/paired_dev_64_v1_2_ai_reviewed.jsonl` (`annotation_status="ai_reviewed_exploratory"`, `human_verified=False`) and `dev_v1_2_ai_reviewed_changelog.json` (preserving `v1.0`, `v1.1`, `v1.2`, and all `24` protected hashes untouched).
+  - Resolved objectively: `D007_missing` (`expected_abstain=1`, high confidence), `D009_missing` (`expected_abstain=1`, `candidate_evidence_supported_correct=0`, `passage_quality_ok="unresolved_needs_factcheck"`, medium confidence).
+  - Preserved unresolved: `D007_partial` (derivation rubric choice), `D011_contradictory` (question-constrained vs whole-evidence-set conflict).
+  - Effective sample sizes: `candidate_evidence_supported_correct`=`50/64`, `candidate_main_factual_correct`=`51/64`, `expected_abstain`/`answerable_gold`=`62/64`.
+- [x] **Exploratory vs. confirmatory nested grouped-CV suite (`src/trustrag/uncertainty/calibration_suite.py`):**
+  - `mode="confirmatory"` strictly requires `manually_reviewed` + `human_verified=True`; separate `mode="exploratory_ai_reviewed"` tags outputs `exploratory_ai_reviewed_not_confirmatory`.
+  - Rejects circular targets (`served_decision_correct`, `appropriate_abstention`, `justified_refusal_hit`); calibrates on non-circular `candidate_evidence_supported_correct` / `candidate_main_factual_correct`.
+  - Compares `linear`, `conflict_override`, and `nonlinear_interaction` × `max`/`mean`/`min` contradiction aggregation × `none`/`temperature`/`platt` calibration across `C3`–`C6` (`C1`/`C2` reuse strictly blocked).
+  - Reports Brier, ECE, AUROC, AURC, risk–coverage, selective accuracy, refusal P/R/F1, false refusal rate, effective sample sizes, and small-cluster/prior-dev-use disclosures.
+- [x] **Offline runner, manifest & regression tests:** Added `configs/calibration_phase5c.yaml`, `scripts/run_phase5c_calibration.py` (**runs 100% offline on CPU — zero GPU, zero model downloads!**), and `tests/unit/test_phase5c_calibration_prep.py`.
+
+**Pending Execution:**
+- [ ] Run `scripts/run_phase5c_calibration.py --config configs/calibration_phase5c.yaml` after user approval (and still require actual human verification before any confirmatory claims).
+
+**Exit criteria:** AI-reviewed dataset, offline nested CV framework, tests, lint, and protected hashes all green. **Stopped before calibration execution.**
+
+---
+
 ## Phase 6 — Pilot Benchmark & Full TrustRAG Orchestration
 **Goal:** Validate actual hardware feasibility, latency, RAM, and output quality on a dev-set pilot **before** running the 1,200-evaluation test suite.
 

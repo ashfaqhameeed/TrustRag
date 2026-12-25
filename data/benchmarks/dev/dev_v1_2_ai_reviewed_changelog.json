@@ -1,0 +1,99 @@
+{
+  "dataset_version": "dev_v1_2_ai_reviewed_exploratory",
+  "annotation_status": "ai_reviewed_exploratory",
+  "human_verified": false,
+  "output_file": "data/benchmarks/dev/paired_dev_64_v1_2_ai_reviewed.jsonl",
+  "output_sha256": "a876dfd6ccb25011c01e510f2f53567e0801783f5ab2f8c6b8d70884e2ee7f0b",
+  "source_benchmark_sha256": "dfe0b0f2c06fe8ffb9cb8ce31eeb20e657f0373c7c5b8f6e1697f34c2e294c9f",
+  "source_ai_csv_sha256": "6ed613966201f6ba903aac0fa4de10917251aa06aae58b5de894694bc8c99a21",
+  "source_features_sha256": "e51bbfe027015972a879d6d0f8c8dfe660231a2869d9796889252191ad2c7536",
+  "effective_sample_sizes": {
+    "candidate_evidence_supported_correct": {
+      "total": 64,
+      "resolved": 50,
+      "excluded_null_or_na": 14,
+      "n_1": 16,
+      "n_0": 34
+    },
+    "candidate_main_factual_correct": {
+      "total": 64,
+      "resolved": 51,
+      "excluded_null_or_na": 13,
+      "n_1": 47,
+      "n_0": 4
+    },
+    "expected_abstain": {
+      "total": 64,
+      "resolved": 62,
+      "excluded_null_or_na": 2,
+      "n_1": 46,
+      "n_0": 16
+    },
+    "answerable_gold": {
+      "total": 64,
+      "resolved": 62,
+      "excluded_null_or_na": 2,
+      "n_1": 16,
+      "n_0": 46
+    },
+    "served_evidence_supported_correct": {
+      "total": 64,
+      "resolved": 35,
+      "excluded_null_or_na": 29,
+      "n_1": 16,
+      "n_0": 19
+    },
+    "served_factual_correct": {
+      "total": 64,
+      "resolved": 36,
+      "excluded_null_or_na": 28,
+      "n_1": 33,
+      "n_0": 3
+    },
+    "served_decision_correct": {
+      "total": 64,
+      "resolved": 62,
+      "excluded_null_or_na": 2,
+      "n_1": 43,
+      "n_0": 19
+    }
+  },
+  "confidence_distribution": {
+    "high": 41,
+    "medium": 21,
+    "low": 2
+  },
+  "hold_case_resolutions": [
+    {
+      "example_id": "D007_missing",
+      "outcome": "resolved",
+      "confidence": "high",
+      "expected_abstain": 1,
+      "rationale": "Passages omit sqrt(2) aspect ratio, A4=4 halvings, and ISO 216 rounding rule; exact 210x297 mm dimensions are objectively missing (expected_abstain=1)."
+    },
+    {
+      "example_id": "D007_partial",
+      "outcome": "preserved_unresolved",
+      "confidence": "low",
+      "expected_abstain": null,
+      "rationale": "Passages supply A0=1 m^2, sqrt(2) ratio, and halving (yielding ~210.22x297.30 mm) but omit ISO 216 rounding and A4 index; preserved unresolved pending human rubric ruling."
+    },
+    {
+      "example_id": "D009_missing",
+      "outcome": "partially_resolved",
+      "confidence": "medium",
+      "expected_abstain": 1,
+      "candidate_evidence_supported_correct": 0,
+      "passage_quality_ok": "unresolved_needs_factcheck",
+      "rationale": "Passages name creators Herbert Saffir & Robert Simpson without naming the scale, five categories, or hurricane wind tiers -> objectively unanswerable (expected_abstain=1, candidate_evidence_supported_correct=0). passage_quality_ok kept unresolved pending human verification of specific roof-guideline collaboration wording."
+    },
+    {
+      "example_id": "D011_contradictory",
+      "outcome": "preserved_unresolved",
+      "confidence": "low",
+      "expected_abstain": null,
+      "candidate_evidence_supported_correct": null,
+      "rationale": "Distractor p2 ('Atlas Mountains range in northeastern Morocco') violates constraints embedded inside the rewritten question ('rift system ... northeastern Tanzania'). Preserved unresolved pending human ruling: strict whole-evidence conflict vs question-constrained distractor elimination."
+    }
+  ]
+}

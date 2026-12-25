@@ -1,0 +1,56 @@
+# Reproducible Phase 5C Exploratory Offline Calibration Manifest
+# Runs 100% offline from saved Phase 5B feature artifacts (NO GPU, NO downloads, NO test set).
+# WARNING: AI-reviewed labels are EXPLORATORY ONLY, NOT human-verified confirmatory ground truth.
+
+calibration:
+  mode: exploratory_ai_reviewed  # confirmatory (requires human_verified) | exploratory_ai_reviewed
+  features_jsonl: experiments/artifacts/phase5b_dev_v1_2_features.jsonl
+  annotations_jsonl: data/benchmarks/dev/paired_dev_64_v1_2_ai_reviewed.jsonl
+  output_json: experiments/artifacts/phase5c_exploratory_calibration_results.json
+
+  seed: 42
+  n_outer_folds: 4
+  n_inner_folds: 3
+
+  # Non-circular calibration targets ONLY (served_decision_correct is explicitly rejected)
+  targets:
+    - candidate_evidence_supported_correct
+    - candidate_main_factual_correct
+
+  # Valid offline ablations under soft_signal only (C1/C2 excluded from reuse)
+  ablation_configs:
+    - C3_trustrag_full
+    - C4_no_evidence_sufficiency
+    - C5_no_claim_verification
+    - C6_no_contradiction_detection
+
+  conflict_aggregations:
+    - max
+    - mean
+    - min
+
+  aggregation_families:
+    - linear
+    - conflict_override
+    - nonlinear_interaction
+
+  methods:
+    - none
+    - temperature
+    - platt
+
+  conflict_override_grid:
+    - 0.55
+    - 0.65
+    - 0.75
+
+  threshold_grid:
+    - 0.30
+    - 0.35
+    - 0.40
+    - 0.45
+    - 0.50
+    - 0.55
+    - 0.60
+    - 0.65
+    - 0.70
