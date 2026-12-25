@@ -305,26 +305,18 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 
 ---
 
-## Phase 7 — Controlled 1,200-Evaluation Study, Separate Adaptive Track & Analysis
-**Goal:** Execute the full controlled study, statistical analysis, and manual failure analysis.
+## Phase 7 — Controlled 1,200-Evaluation Study, Statistical Audit & Failure Analysis (Completed — Exploratory)
+**Goal:** Execute the full controlled study, paired question-group bootstrap statistical analysis, matched-coverage comparisons, and ~30-case failure analysis without modifying the frozen policy or benchmark.
 
-**Tasks:**
-1. Implement `src/trustrag/evaluation/metrics.py`:
-   - Factual correctness vs. evidence-supported correctness (reported separately!)
-   - Answer accuracy (EM, Token F1, rubric-verified label)
-   - Unsupported claim rate & citation correctness
-   - Refusal precision, recall, F1 (by condition)
-   - Contradiction detection F1
-   - Calibration: Brier score, ECE
-   - Selective QA: Risk–coverage curve, AURC
-   - Efficiency: median/p95 latency, peak RAM, stage breakdown
-2. Implement **paired bootstrap CIs grouped by `base_question_id`** (e.g., 10,000 resamples).
-3. Run the **1,200 fixed-context test evaluations** (50 base × 4 conditions × 6 configs) with checkpointing/resumption, recording configs, seeds, model IDs, git commit, hardware specs, and raw predictions.
-4. Run the **separate adaptive retrieval experiment** (clearly separated table/section from fixed-context ablations).
-5. Complete **manual failure analysis** on ~30 failed cases using [experiments/templates/failure_analysis_template.csv](experiments/templates/failure_analysis_template.csv).
-6. Evaluate all falsifiable hypotheses objectively—report null, mixed, or unfavorable results transparently.
+**Completed Work (2026-12-25):**
+- [x] **Executed & verified `1,200` genuine non-mock Tesla T4 runs (`experiments/artifacts/phase7_controlled_1200.jsonl`, `SHA-256: c91e4e39...`):** `git_commit=7108cfe`, `git_dirty=false`, `6` resumable batches of `200` (`37.3 min`), `resume_idempotent=true` (`1,200` skipped / `0` dup), `200/200` identical `raw_generation` across `C2`–`C6`, `0` opaque/served leaks, `0.00e+00` offline-to-live parity diff (`0/800` mismatches), steady `3,783.2 MB` VRAM (`+0.0 MB` drift). Protected hash suite expanded `38 → 41`.
+- [x] **Reproducible analysis (`scripts/analyze_phase7_results.py`):** Automated rubric-alias proxies (strictly tagged non-human-verified), `10,000`-resample paired grouped bootstrap 95% CIs (`phase7_bootstrap_cis.json`), risk–coverage curves (`phase7_risk_coverage_curves.json`), tie-aware matched-coverage comparison, dev-vs-test shift audit, and `phase7_c1_c6_comparison.csv`.
+  - **`C3` vs. `C2`:** Refusal F1 `0.823` vs. `0.125` (`+0.698`), Conflict F1 `0.970` vs. `0.000`, `AUROC` `0.8945` vs. `0.5333`, `AURC` `0.4775` vs. `0.7256` (`-0.248`), **`+21.7` to `+37.7 pp` higher selective accuracy at matched coverage (`0.25–0.50`)** at `+16.2%` latency overhead over `C2`.
+  - **Ablations:** Claim verification (`C3` vs. `C5`, `ΔAURC -0.0715`) & contradiction detection (`C3` vs. `C6`, `ΔAURC -0.1383`) clearly essential. Lexical evidence sufficiency (`C3` vs. `C4`) lowered complete FRR (`0.120` vs. `0.300`) **but showed null ranking gain (`ΔAURC +0.0047 [-0.0049, +0.0164]`) and worse held-out Brier (`0.2406` vs. `0.1882`)** due to `T=0.3715` dev over-sharpening.
+- [x] **Failure analysis (`experiments/artifacts/phase7_failure_analysis_30.csv` & `phase7_final_experimental_report.md`):** Documented `30` stratified cases: meta-clause/citation-wrapper false refusals (`5/6` of `C3`'s complete FRRs), high-overlap `partial`/`missing` evasive & parametric leaks (`20/50` each), `[Insufficient Evidence]` bracket parser gap (`T033_partial`), `T044` missed conflict (`0.388`), and `T009` near-miss merge (`0.528`).
+- [ ] **Remaining future work:** Human verification of proxy QA labels & 30 failure cases; separate **end-to-end retrieval + adaptive retrieval track** (strictly separate from fixed-context ablations); optional Phase 8 Streamlit dashboard.
 
-**Exit criteria:** Complete raw predictions, reproducible manifests, bootstrap CIs, plots, failure analysis, and documented limitations.
+**Exit criteria:** Met — complete raw results, statistical artifacts, failure analysis, and report committed locally (`human_verified: false`, `confirmatory: false`). **Stopped before Phase 8 dashboard and GitHub push.**
 
 ---
 

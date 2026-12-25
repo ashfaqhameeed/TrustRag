@@ -1,0 +1,53 @@
+{
+  "adaptive_retrieval_enabled": false,
+  "benchmark_file": "/content/TrustRAG/data/benchmarks/test/paired_test_200_v1_2_frozen.jsonl",
+  "benchmark_mode": "fixed_context",
+  "benchmark_sha256": "c9d60d2d0d8f3d06bd9512567bdc8dd0d7273bebe78a64c12c33bd81390d9c47",
+  "build_info_present": true,
+  "build_source_version": "phase6d_frozen_v1_2",
+  "config_hash": "e3daaf985eb1e432dff65fbc95432be0c693cb513ec124dd51de93bab234e471",
+  "configs": [
+    "C1_conventional_rag",
+    "C2_prompt_abstention_rag",
+    "C3_trustrag_full",
+    "C4_no_evidence_sufficiency",
+    "C5_no_claim_verification",
+    "C6_no_contradiction_detection"
+  ],
+  "confirmatory": false,
+  "created_utc": "2026-12-25T07:10:47.182619+00:00",
+  "generator_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "git_commit": "7108cfe",
+  "git_dirty": false,
+  "hardware": {
+    "available_ram_gb": 7.49,
+    "cpu_count_logical": 2,
+    "cuda_available": true,
+    "gpu_name": "Tesla T4",
+    "gpu_vram_total_gb": 14.56,
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "python_version": "3.13.18",
+    "torch_version": "2.14.1+cu130",
+    "total_ram_gb": 12.67
+  },
+  "human_verified": false,
+  "is_mock": false,
+  "manifest_file": "/content/TrustRAG/experiments/configs/phase5e_frozen_exploratory_policy.json",
+  "manifest_sha256": "a055631d6a2c4227add3e0bf9417e7846f5c6633ccedae3afa53205e8f7dc1a0",
+  "manifest_version": "phase5e_v1_exploratory_frozen",
+  "nli_model": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+  "num_examples": 200,
+  "per_config_temperatures": {
+    "C1_conventional_rag": null,
+    "C2_prompt_abstention_rag": null,
+    "C3_trustrag_full": 0.371535,
+    "C4_no_evidence_sufficiency": 0.630957,
+    "C5_no_claim_verification": 0.630957,
+    "C6_no_contradiction_detection": 3.162278
+  },
+  "policy_status": "exploratory_ai_reviewed_frozen_for_phase6_7_test",
+  "run_id": "ctrl_20261225T071047Z_a1b1d3a1",
+  "seed": 42,
+  "total_planned_evaluations": 1200
+}

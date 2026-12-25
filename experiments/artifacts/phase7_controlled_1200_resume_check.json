@@ -1,0 +1,15 @@
+{
+  "checkpoint_path": "/content/TrustRAG_runs/phase7_final_controlled/phase7_controlled_1200.jsonl",
+  "checkpoint_sha256": "c91e4e397027c703d9f7fed438cb8bb07ddf0e676723047794098d9f36b70499",
+  "completed_after": 1200,
+  "completed_before": 1200,
+  "config_hash": "e3daaf985eb1e432dff65fbc95432be0c693cb513ec124dd51de93bab234e471",
+  "duplicate_keys_detected": 0,
+  "executed_this_call": 0,
+  "resume_idempotent": true,
+  "run_id": "ctrl_20261225T074804Z_936068fd",
+  "schema_version": "trustrag_resume_check_v1",
+  "skipped_existing": 1200,
+  "total_planned": 1200,
+  "verified_utc": "2026-12-25T07:48:04.316279+00:00"
+}

@@ -78,6 +78,9 @@ PROTECTED_HASHES: dict[str, str] = {
     "experiments/artifacts/phase6_pilot_dev_48.jsonl": "da8f1946429d045ab72090588e96f00f4238c6e10b264224e2c9812bd8784d2f",
     "experiments/artifacts/phase6_pilot_dev_48.jsonl.meta.json": "5790d9a1d4dc872cac1a3f62d21a35222f5b363800d6c2ecb97ef6c78f26d71d",
     "experiments/artifacts/phase6_pilot_dev_summary.json": "4cc2e67351131a99637b31a4d6bcefed37981984991c7fe17959dcbf2fb58d2f",
+    "experiments/artifacts/phase7_controlled_1200.jsonl": "c91e4e397027c703d9f7fed438cb8bb07ddf0e676723047794098d9f36b70499",
+    "experiments/artifacts/phase7_controlled_1200.jsonl.meta.json": "5b52a95f60dc20ad6ab7af93e506fce0c191c8d8081741b956ca123b12a8da60",
+    "experiments/artifacts/phase7_controlled_1200_resume_check.json": "18e015476c0533551aa5edaedab8f176d1adce4c4a49aa71b4af2fd633663a5f",
 }
 
 
@@ -89,7 +92,7 @@ def _sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-def test_all_38_protected_artifact_and_benchmark_hashes_unchanged() -> None:
+def test_all_41_protected_artifact_and_benchmark_hashes_unchanged() -> None:
     for rel, expected in PROTECTED_HASHES.items():
         path = REPO_ROOT / rel
         assert path.is_file(), f"Missing protected file: {rel}"
