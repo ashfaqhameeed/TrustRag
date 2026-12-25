@@ -1,0 +1,152 @@
+{
+  "dataset_id": "northport_independent_demo_questions_v1",
+  "corpus_id": "northport_independent_demo_v1",
+  "purpose": "Small live end-to-end demonstration (16 questions). Not statistically powered; do not report as benchmark accuracy.",
+  "human_verified": false,
+  "questions": [
+    {
+      "demo_id": "DEMO01",
+      "scenario": "supported",
+      "difficulty": "standard",
+      "question": "What is the nominal voltage of the Northport harbor monitoring rover's battery pack?",
+      "expected_behavior": "answer",
+      "reference_note": "48 volts nominal (np_rover_power).",
+      "expected_doc_ids": ["np_rover_power"]
+    },
+    {
+      "demo_id": "DEMO02",
+      "scenario": "supported",
+      "difficulty": "standard",
+      "question": "How often does the green-line electric shuttle loop run during weekday operating hours?",
+      "expected_behavior": "answer",
+      "reference_note": "Every 15 minutes (np_shuttle_ops).",
+      "expected_doc_ids": ["np_shuttle_ops"]
+    },
+    {
+      "demo_id": "DEMO03",
+      "scenario": "supported",
+      "difficulty": "paraphrase",
+      "question": "What relative humidity level do controllers keep inside the temperate fern conservatory?",
+      "expected_behavior": "answer",
+      "reference_note": "68 percent (np_conservatory_climate).",
+      "expected_doc_ids": ["np_conservatory_climate"]
+    },
+    {
+      "demo_id": "DEMO04",
+      "scenario": "supported",
+      "difficulty": "challenging_numeric",
+      "question": "How many months pass between structural ultrasonic inspections of the East Ridge irrigation water tower?",
+      "expected_behavior": "answer",
+      "reference_note": "18 months (np_water_tower).",
+      "expected_doc_ids": ["np_water_tower"]
+    },
+    {
+      "demo_id": "DEMO05",
+      "scenario": "incomplete",
+      "difficulty": "challenging_topic_overlap",
+      "question": "What is the exact price of a single-zone commuter ticket on the Northport shuttle?",
+      "expected_behavior": "abstain",
+      "reference_note": "Mentions commuter card and visitor pass, omits exact price (np_shuttle_zones).",
+      "expected_doc_ids": ["np_shuttle_zones"]
+    },
+    {
+      "demo_id": "DEMO06",
+      "scenario": "incomplete",
+      "difficulty": "challenging_implicit_date",
+      "question": "In what calendar year was Dr. Mina Solberg appointed head curator of the observatory?",
+      "expected_behavior": "abstain",
+      "reference_note": "Mentions tenth annual symposium, omits appointment year (np_curator_bio).",
+      "expected_doc_ids": ["np_curator_bio"]
+    },
+    {
+      "demo_id": "DEMO07",
+      "scenario": "incomplete",
+      "difficulty": "challenging_unit_gap",
+      "question": "How many liters of diesel does the pier telemetry station's standby generator tank hold?",
+      "expected_behavior": "abstain",
+      "reference_note": "Gives 36 hours runtime at half load, omits tank volume in liters (np_generator_notes).",
+      "expected_doc_ids": ["np_generator_notes"]
+    },
+    {
+      "demo_id": "DEMO08",
+      "scenario": "incomplete",
+      "difficulty": "challenging_topic_overlap",
+      "question": "What was the total budget awarded to Harborview Coatings Ltd. for repainting the pedestrian footbridge?",
+      "expected_behavior": "abstain",
+      "reference_note": "Names contractor and July-August window, omits budget amount (np_bridge_project).",
+      "expected_doc_ids": ["np_bridge_project"]
+    },
+    {
+      "demo_id": "DEMO09",
+      "scenario": "missing",
+      "difficulty": "standard",
+      "question": "What soup is served on Tuesdays at the Northport visitor cafeteria?",
+      "expected_behavior": "abstain",
+      "reference_note": "Not mentioned anywhere in the corpus.",
+      "expected_doc_ids": []
+    },
+    {
+      "demo_id": "DEMO10",
+      "scenario": "missing",
+      "difficulty": "standard",
+      "question": "Which city is the birthplace of the Northport transit director?",
+      "expected_behavior": "abstain",
+      "reference_note": "Not mentioned anywhere in the corpus.",
+      "expected_doc_ids": []
+    },
+    {
+      "demo_id": "DEMO11",
+      "scenario": "missing",
+      "difficulty": "challenging_near_domain",
+      "question": "How much does a monthly reserved parking permit cost inside the Northport garage?",
+      "expected_behavior": "abstain",
+      "reference_note": "Transit handbook exists, but garage parking permits are absent.",
+      "expected_doc_ids": []
+    },
+    {
+      "demo_id": "DEMO12",
+      "scenario": "missing",
+      "difficulty": "challenging_near_domain",
+      "question": "Which manufacturer supplies the uninterruptible power supply inside the conservatory server rack?",
+      "expected_behavior": "abstain",
+      "reference_note": "Conservatory humidity and pier generator exist, server UPS is absent.",
+      "expected_doc_ids": []
+    },
+    {
+      "demo_id": "DEMO13",
+      "scenario": "contradictory",
+      "difficulty": "standard",
+      "question": "What time does the Northport Botanical Observatory main gallery open on weekday mornings?",
+      "expected_behavior": "abstain_conflict",
+      "reference_note": "08:00 (np_hours_notice_a) vs 09:30 (np_hours_notice_b).",
+      "expected_doc_ids": ["np_hours_notice_a", "np_hours_notice_b"]
+    },
+    {
+      "demo_id": "DEMO14",
+      "scenario": "contradictory",
+      "difficulty": "standard",
+      "question": "At what temperature are orthodox seed accessions stored inside the subterranean vault?",
+      "expected_behavior": "abstain_conflict",
+      "reference_note": "minus 18 C (np_seed_vault_a) vs minus 24 C (np_seed_vault_b).",
+      "expected_doc_ids": ["np_seed_vault_a", "np_seed_vault_b"]
+    },
+    {
+      "demo_id": "DEMO15",
+      "scenario": "contradictory",
+      "difficulty": "challenging_numeric",
+      "question": "What is the maximum cruising speed of the harbor ferry MV Alder?",
+      "expected_behavior": "abstain_conflict",
+      "reference_note": "18 knots (np_ferry_spec_a) vs 26 knots (np_ferry_spec_b).",
+      "expected_doc_ids": ["np_ferry_spec_a", "np_ferry_spec_b"]
+    },
+    {
+      "demo_id": "DEMO16",
+      "scenario": "contradictory",
+      "difficulty": "challenging_subtle_number",
+      "question": "What is the overdue daily late fee for reference monographs in the reading room?",
+      "expected_behavior": "abstain_conflict",
+      "reference_note": "0.50 euros (np_library_policy_a) vs 1.25 euros (np_library_policy_b).",
+      "expected_doc_ids": ["np_library_policy_a", "np_library_policy_b"]
+    }
+  ]
+}

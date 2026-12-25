@@ -1,6 +1,6 @@
 # TrustRAG: A Controlled Evaluation of Evidence Verification and Uncertainty-Aware Abstention in Retrieval-Augmented Generation
 
-> **Status:** Phase 1–8C complete. Dual-audience offline-first Streamlit + Plotly dashboard built in [ui/app.py](ui/app.py) with **Simple Mode** (default, plain-English 8-page experience) and **Research Mode** (full 8-page scientific evaluation interface with glossary & tooltips) over the genuine **`1,200`** Phase 7 Tesla T4 evaluations (`phase7_final_experimental_report.md` + `phase8b_statistical_addendum.md`). All `41` protected artifact/benchmark hashes preserved; metrics remain exploratory (`human_verified: false`, `confirmatory: false`, automated rubric proxies).
+> **Status:** Phase 1–9A complete. Dual-audience offline-first Streamlit + Plotly dashboard built in [ui/app.py](ui/app.py) (**Simple Mode** default + **Research Mode** + backend-gated **Ask Your Own Question**) over the genuine **`1,200`** Phase 7 Tesla T4 evaluations, **plus** genuine end-to-end retrieval + verification engine ([src/trustrag/end_to_end.py](src/trustrag/end_to_end.py)), independent 18-doc / 16-question Northport demo bundle (`data/demo/`), and Colab T4 notebook ([notebooks/TrustRAG_Phase9A_EndToEnd_Colab.ipynb](notebooks/TrustRAG_Phase9A_EndToEnd_Colab.ipynb)). All `41` protected artifact/benchmark hashes preserved; metrics remain exploratory (`human_verified: false`, `confirmatory: false`, automated rubric proxies). Live end-to-end inference is ready for Colab T4 execution (**not yet executed/validated on GPU**).
 
 ### Launch the Dual-Mode Dashboard (Offline · No GPU or API Keys Required)
 
@@ -77,7 +77,8 @@ TrustRAG/
 │   ├── TrustRAG_Phase5_Colab.ipynb  # Phase 5 T4 notebook (unmasked 64-case dev v1.1 feature collection)
 │   ├── TrustRAG_Phase5B_Colab.ipynb # Phase 5B T4 notebook (192 dev v1.2 regeneration runs)
 │   ├── TrustRAG_Phase6_Pilot_Colab.ipynb # Phase 6 dev-only pilot notebook (48 runs, test split forbidden)
-│   └── TrustRAG_Phase7_Final_Colab.ipynb # Phase 7 final 1,200-run notebook (approval-gated, NOT executed)
+│   ├── TrustRAG_Phase7_Final_Colab.ipynb # Phase 7 final 1,200-run notebook (completed on T4)
+│   └── TrustRAG_Phase9A_EndToEnd_Colab.ipynb # Phase 9A genuine end-to-end T4 demo (custom docs/questions)
 ├── scripts/                         # Session env & Colab ZIP export helpers
 ├── src/trustrag/                    # Modular Python package (scaffolding)
 ├── tests/                           # Unit & integration tests (mock LLM allowed here only)

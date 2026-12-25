@@ -22,6 +22,7 @@ if str(REPO_ROOT) not in sys.path:
 if str(REPO_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "src"))
 
+from ui.ask_view import render_ask_your_own  # noqa: E402
 from ui.data_loader import (  # noqa: E402
     GLOSSARY_TERMS,
     ArtifactLoadError,
@@ -53,6 +54,7 @@ RESEARCH_PAGES = {
     "6 · Ablation Analysis": render_ablation_analysis,
     "7 · Failure Explorer": render_failure_explorer,
     "8 · Methodology & Reproducibility": render_methodology_reproducibility,
+    "9 · Ask Your Own Question": lambda data: render_ask_your_own(data, research_mode=True),
 }
 
 # Backwards-compatible alias referencing the 8 research pages.

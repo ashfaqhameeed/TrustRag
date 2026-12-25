@@ -1,0 +1,116 @@
+{
+  "corpus_id": "northport_independent_demo_v1",
+  "description": "Independent synthetic demonstration corpus for genuine end-to-end TrustRAG retrieval + verification testing. Zero overlap with the frozen Phase 7 benchmark (paired_test_200_v1_2_frozen.jsonl) or development set.",
+  "synthetic": true,
+  "overlaps_frozen_benchmark": false,
+  "documents": [
+    {
+      "doc_id": "np_rover_power",
+      "title": "Harbor Monitoring Rover Power Spec",
+      "source": "operations_manual",
+      "text": "The autonomous Northport harbor monitoring rover runs on a sealed lithium-iron-phosphate battery pack rated at 48 volts nominal with passive thermal plates. Field crews recharge units overnight at Dock C."
+    },
+    {
+      "doc_id": "np_shuttle_ops",
+      "title": "Campus Shuttle Dispatch Bulletin",
+      "source": "transit_handbook",
+      "text": "The green-line electric shuttle loop connects the Northport rail station, conservatory entrance, and pier labs every 15 minutes during weekday operating hours. Weekend service runs on request through the dispatch desk."
+    },
+    {
+      "doc_id": "np_shuttle_zones",
+      "title": "Transit Zone & Pass Overview",
+      "source": "transit_handbook",
+      "text": "Shuttle riders tap either a single-zone commuter card or a visitor day pass before boarding at the east kiosk. Student discount eligibility is verified at the central ticket booth each autumn, though fare tables are issued on a separate printed tariff sheet."
+    },
+    {
+      "doc_id": "np_conservatory_climate",
+      "title": "Alpine Glasshouse Climate SOP",
+      "source": "botanical_sop",
+      "text": "Inside the temperate fern conservatory, environmental controllers maintain a target relative humidity of 68 percent using overhead fine-mist nozzles. Sensors are recalibrated after seasonal glass cleaning."
+    },
+    {
+      "doc_id": "np_water_tower",
+      "title": "Utility Inspection Schedule",
+      "source": "facilities_log",
+      "text": "Maintenance teams complete a structural ultrasonic inspection of the East Ridge irrigation water tower every 18 months and archive coating-thickness readings in the municipal ledger."
+    },
+    {
+      "doc_id": "np_curator_bio",
+      "title": "Observatory Leadership Note",
+      "source": "annual_newsletter",
+      "text": "Dr. Mina Solberg, head curator of the Northport Botanical Observatory, recently celebrated her tenth annual seed-exchange symposium alongside visiting archivists. Before relocating to Northport, she led alpine flora surveys in northern fjords."
+    },
+    {
+      "doc_id": "np_generator_notes",
+      "title": "Standby Diesel Generator Brief",
+      "source": "facilities_log",
+      "text": "The pier telemetry station relies on a standby diesel generator designed to sustain emergency telemetry and lighting for up to 36 continuous hours at half load. Weekly automated exercise runs occur on Sunday mornings."
+    },
+    {
+      "doc_id": "np_bridge_project",
+      "title": "Footbridge Restoration Summary",
+      "source": "capital_projects",
+      "text": "Harborview Coatings Ltd. was awarded the contract to blast and repaint the cedar-deck pedestrian footbridge during the dry July–August window. Traffic detours route cyclists along the south promenade."
+    },
+    {
+      "doc_id": "np_hours_notice_a",
+      "title": "Observatory Visitor Sign (Spring Edition)",
+      "source": "visitor_guide_spring",
+      "text": "The Northport Botanical Observatory main gallery opens to the public at 08:00 every weekday morning and closes at 17:30."
+    },
+    {
+      "doc_id": "np_hours_notice_b",
+      "title": "Observatory Web Bulletin (Updated Notice)",
+      "source": "visitor_web_bulletin",
+      "text": "The Northport Botanical Observatory main gallery opens to the public at 09:30 every weekday morning and closes at 17:30."
+    },
+    {
+      "doc_id": "np_seed_vault_a",
+      "title": "Cold Archive Protocol v2",
+      "source": "archive_protocol_v2",
+      "text": "Long-term orthodox seed accessions inside the subterranean vault are stored at a steady temperature of minus 18 degrees Celsius inside laminated foil pouches."
+    },
+    {
+      "doc_id": "np_seed_vault_b",
+      "title": "Cold Archive Addendum Memo",
+      "source": "archive_memo_rev",
+      "text": "Long-term orthodox seed accessions inside the subterranean vault are stored at a steady temperature of minus 24 degrees Celsius inside laminated foil pouches."
+    },
+    {
+      "doc_id": "np_ferry_spec_a",
+      "title": "Coastal Ferry Technical Card",
+      "source": "marine_spec_a",
+      "text": "The twin-hull Northport harbor ferry MV Alder achieves a maximum cruising speed of 18 knots under calm bay conditions."
+    },
+    {
+      "doc_id": "np_ferry_spec_b",
+      "title": "Harbor Press Release Draft",
+      "source": "marine_press_b",
+      "text": "The twin-hull Northport harbor ferry MV Alder achieves a maximum cruising speed of 26 knots under calm bay conditions."
+    },
+    {
+      "doc_id": "np_library_policy_a",
+      "title": "Reading Room Rules (Printed Pamphlet)",
+      "source": "library_pamphlet",
+      "text": "Borrowers who return reference monographs past their due date incur a late fee of 0.50 euros per overdue day per volume."
+    },
+    {
+      "doc_id": "np_library_policy_b",
+      "title": "Reading Room Policy Portal",
+      "source": "library_portal",
+      "text": "Borrowers who return reference monographs past their due date incur a late fee of 1.25 euros per overdue day per volume."
+    },
+    {
+      "doc_id": "np_distractor_gardens",
+      "title": "Pollinator Meadow Maintenance",
+      "source": "grounds_notes",
+      "text": "Native meadow borders beside the west lawn are mowed once each November after seed drop to preserve nesting habitat for solitary bees and migrating finches."
+    },
+    {
+      "doc_id": "np_distractor_workshop",
+      "title": "Woodworking Shop Safety Sign",
+      "source": "workshop_rules",
+      "text": "Staff using the instrument carpentry bench must wear ANSI-rated eye protection and log dust-collector filter changes on the clipboard near the exit."
+    }
+  ]
+}

@@ -146,7 +146,7 @@ def test_simple_status_labels_explanations_and_scenarios() -> None:
     )
     assert e2["friendly_status"] == "Not enough information"
     assert e2["agreed_with_target"] is False
-    assert any("false refusal" in r.lower() for r in e2["reasons"])
+    assert any("unnecessary refusal" in r.lower() for r in e2["reasons"])
 
     # Missed conflict (T044_contradictory)
     e3 = explain_decision_plain(
@@ -155,7 +155,7 @@ def test_simple_status_labels_explanations_and_scenarios() -> None:
     )
     assert e3["friendly_status"] == "Answer available"
     assert e3["agreed_with_target"] is False
-    assert any("missed conflict" in r.lower() for r in e3["reasons"])
+    assert any("missed disagreement" in r.lower() for r in e3["reasons"])
 
     # Bracketed abstention parser slip (T033_partial)
     e4 = explain_decision_plain(
@@ -173,12 +173,15 @@ def test_streamlit_dual_mode_all_16_pages_and_state_persistence() -> None:
     at.run()
     assert not at.exception, f"Initial load exception: {at.exception}"
 
-    # Default mode must be Simple Mode with exact homepage headline & key counts
+    # Default mode must be Simple Mode with exact homepage headline & Phase 9A wording
     mode_radio = at.sidebar.radio(key="view_mode")
     assert mode_radio.value == "Simple Mode"
     home_html = "\n".join(m.value for m in at.markdown)
     assert "AI that knows when not to answer." in home_html
     assert "49 of 50" in home_html
+    assert "Answers withheld when sources disagreed" in home_html
+    assert "conflicts caught" not in home_html.lower()
+    assert "AI with prompt-only checks" in home_html
     assert "0 of 50" in home_html
     assert "6 of 50" in home_html
 
@@ -187,28 +190,35 @@ def test_streamlit_dual_mode_all_16_pages_and_state_persistence() -> None:
     assert not at.exception
     assert at.sidebar.radio(key="simple_nav").value == "2 · Try TrustRAG"
 
-    # Clicking a scenario preset updates shared state
+    # Clicking a scenario preset updates shared state (incl. missing success T009)
+    at.button(key="simple_preset_T009_missing").click().run()
+    assert not at.exception
+    assert at.session_state["pg_base"] == "T009"
+    assert at.session_state["pg_cond"] == "missing"
+
     at.button(key="simple_preset_T018_complete").click().run()
     assert not at.exception
     assert at.session_state["pg_base"] == "T018"
     assert at.session_state["pg_cond"] == "complete"
 
-    # Render ALL 8 Simple Mode pages with zero exceptions
+    # Render ALL 9 Simple Mode pages (8 original + Ask Your Own Question) with zero exceptions
     simple_options = list(at.sidebar.radio(key="simple_nav").options)
-    assert len(simple_options) == 8
+    assert len(simple_options) == 9
     simple_texts: dict[str, str] = {}
     for page in simple_options:
         at.sidebar.radio(key="simple_nav").set_value(page).run()
         assert not at.exception, f"Exception on Simple Mode page {page!r}: {at.exception}"
         simple_texts[page] = "\n".join(m.value for m in at.markdown)
 
-    # Verify numerical consistency with genuine Phase 7 summary
+    # Verify numerical & copy consistency with genuine Phase 7 summary
+    assert "50 unique questions across 200 evidence scenarios" in simple_texts["4 · How Well Does It Work?"]
     assert "49 / 50 (98%)" in simple_texts["4 · How Well Does It Work?"]
     assert "0 / 50 (0%)" in simple_texts["4 · How Well Does It Work?"]
     assert "6 / 50 (12%)" in simple_texts["4 · How Well Does It Work?"]
     assert "35 of 64" in simple_texts["5 · How Confident Is the AI?"]
     assert "0.2102" in simple_texts["5 · How Confident Is the AI?"]
     assert "0.2406" in simple_texts["5 · How Confident Is the AI?"]
+    assert "citation support" in simple_texts["3 · Why This Answer?"].lower()
 
     # Switch to Research Mode — scenario selection MUST be preserved!
     at.sidebar.radio(key="view_mode").set_value("Research Mode").run()
@@ -216,9 +226,9 @@ def test_streamlit_dual_mode_all_16_pages_and_state_persistence() -> None:
     assert at.session_state["pg_base"] == "T018"
     assert at.session_state["pg_cond"] == "complete"
 
-    # Render ALL 8 Research Mode pages with zero exceptions
+    # Render ALL 9 Research Mode pages (8 original + Ask Your Own Question) with zero exceptions
     research_options = list(at.sidebar.radio(key="research_nav").options)
-    assert len(research_options) == 8
+    assert len(research_options) == 9
     for page in research_options:
         at.sidebar.radio(key="research_nav").set_value(page).run()
         assert not at.exception, f"Exception on Research Mode page {page!r}: {at.exception}"

@@ -14,6 +14,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from ui.ask_view import render_ask_your_own
 from ui.data_loader import (
     CONDITION_ORDER,
     SCENARIO_PRESETS,
@@ -162,9 +163,9 @@ def render_simple_about(data: DashboardData) -> None:
     s_cols[0].markdown(
         simple_stat_card_html(
             f"{c3_conf_abs} of {c3_conf_n}",
-            "Conflicts caught",
-            f"TrustRAG held back on {c3_conf_abs / c3_conf_n:.0%} of disagreeing-source questions, "
-            f"versus {c2_conf_abs} of {c2_conf_n} ({c2_conf_abs / c2_conf_n:.0%}) for the prompt-only baseline.",
+            "Answers withheld when sources disagreed",
+            f"TrustRAG held back on {c3_conf_abs / c3_conf_n:.0%} of disagreeing-source scenarios, "
+            f"versus {c2_conf_abs} of {c2_conf_n} ({c2_conf_abs / c2_conf_n:.0%}) for AI with prompt-only checks.",
             tone="teal",
         ),
         unsafe_allow_html=True,
@@ -196,7 +197,7 @@ def render_simple_about(data: DashboardData) -> None:
         simple_stat_card_html(
             f"+{extra_s:.2f} sec",
             "Extra checking time",
-            f"Checking added about {extra_s:.2f} seconds per question compared with the prompt-only baseline "
+            f"Checking added about {extra_s:.2f} seconds per scenario compared with AI with prompt-only checks "
             f"({c3_mean_s / 1000.0:.2f} s vs {c2_mean_s / 1000.0:.2f} s on a research GPU).",
             tone="muted",
         ),
@@ -252,7 +253,7 @@ def render_simple_try(data: DashboardData) -> None:
     base_ids = sorted({str(v["base_question_id"]) for v in data.benchmark_by_example.values()})
     cur_base, cur_cond = _get_selected_scenario(data)
 
-    with st.expander("Or browse any of the 200 saved test questions", expanded=False):
+    with st.expander("Or browse any of the 50 unique questions (200 evidence scenarios)", expanded=False):
         b_col, c_col = st.columns([2.2, 1.0])
         with b_col:
             picked_base = st.selectbox(
@@ -325,10 +326,10 @@ def render_simple_try(data: DashboardData) -> None:
             c2_exp = explain_decision_plain(c2_rec, bench_ex)
             st.markdown(
                 f'<div class="tr-card">'
-                f'<div class="tr-card-title">Conventional AI (prompt-only baseline)</div>'
+                f'<div class="tr-card-title">AI with prompt-only checks</div>'
                 f'{simple_status_badge_html(c2_rec["status"])}'
                 f'<p style="font-size:0.9rem;line-height:1.52;margin:0.65rem 0 0.45rem 0;">'
-                f'{html.escape(str(c2_rec.get("served_answer") or ""))}</p>'
+                f'{html.escape(c2_exp["plain_summary"])}</p>'
                 f'<div class="tr-small-note"><strong>Outcome:</strong> {html.escape(c2_exp["headline"])}</div>'
                 "</div>",
                 unsafe_allow_html=True,
@@ -341,7 +342,7 @@ def render_simple_try(data: DashboardData) -> None:
                 f'<div class="tr-card-title">TrustRAG (with evidence checks)</div>'
                 f'{simple_status_badge_html(c3_rec["status"])}'
                 f'<p style="font-size:0.9rem;line-height:1.52;margin:0.65rem 0 0.45rem 0;">'
-                f'{html.escape(str(c3_rec.get("served_answer") or ""))}</p>'
+                f'{html.escape(c3_exp["plain_summary"])}</p>'
                 f'<div class="tr-small-note"><strong>Outcome:</strong> {html.escape(c3_exp["headline"])}</div>'
                 "</div>",
                 unsafe_allow_html=True,
@@ -363,15 +364,19 @@ def render_simple_try(data: DashboardData) -> None:
     with st.expander("Technical details (optional)", expanded=False):
         if c1_rec:
             st.markdown(f"**Standard baseline with no refusal prompt (C1):** {c1_rec.get('served_answer')}")
+        if c2_rec:
+            st.markdown(f"**AI with prompt-only checks (C2) original output:** {c2_rec.get('served_answer')}")
         if c3_rec:
             unc = c3_rec.get("uncertainty") or {}
             vs = c3_rec.get("verification_summary") or {}
             st.markdown(
                 f"- Example ID: `{eid}` · Target answer in rubric: `{bench_ex.get('gold_answer') or ''}`\n"
                 f"- Raw decision status: `{c3_rec['status']}`\n"
+                f"- Original served message: `{c3_rec.get('served_answer') or ''}`\n"
+                f"- Original refusal reason: `{c3_rec.get('refusal_reason') or 'none'}`\n"
                 f"- Raw draft before any refusal replacement: `{c3_rec.get('generated_candidate_text') or ''}`\n"
                 f"- Raw risk score: `{unc.get('raw_uncertainty')}` · Estimated confidence: `{unc.get('calibrated_confidence')}`\n"
-                f"- Max conflict score (bidirectional min): `{vs.get('max_conflict_score')}` · Source ID mapping: `{omap}`"
+                f"- Max conflict score (bidirectional min): `{vs.get('max_conflict_score')}` · Alert cutoff: `0.55` · Abstain cutoff: `0.30` · Source ID mapping: `{omap}`"
             )
 
 
@@ -454,7 +459,20 @@ def render_simple_why(data: DashboardData) -> None:
             unsafe_allow_html=True,
         )
 
-    st.subheader("Check-by-check signals for this example")
+    st.markdown(
+        '<div class="tr-card">'
+        '<div class="tr-card-title">How can a citation support a sentence when sources disagree?</div>'
+        "<p style='font-size:0.89rem;line-height:1.55;margin:0;'>"
+        "Each citation is checked against <strong>the single source it points to</strong>. "
+        "So if Source 1 says &ldquo;X is 10&rdquo; and the model writes &ldquo;X is 10 [c1]&rdquo;, "
+        "that citation genuinely supports the sentence — even if Source 2 says &ldquo;X is 20&rdquo;. "
+        "That is why TrustRAG checks <em>both</em> individual citation support and whether the sources "
+        "agree with each other before deciding to answer."
+        "</p></div>",
+        unsafe_allow_html=True,
+    )
+
+    st.subheader("Plain-English check summary for this example")
     check_cols = st.columns(4)
     suff_val = ev.get("score")
     conf_val = vs.get("max_conflict_score")
@@ -463,43 +481,40 @@ def render_simple_why(data: DashboardData) -> None:
 
     check_cols[0].markdown(
         simple_stat_card_html(
-            f"{float(suff_val):.0%}" if suff_val is not None else "—",
-            "Word overlap with sources",
-            "How much of the question's wording appears in the notes (higher can still hide missing facts).",
+            "High" if (suff_val is not None and float(suff_val) >= 0.7) else ("Moderate" if suff_val is not None else "—"),
+            "Word overlap with notes",
+            "Rough check of whether the question's words appear in the notes (can still miss key facts).",
             tone="muted",
         ),
         unsafe_allow_html=True,
     )
     check_cols[1].markdown(
         simple_stat_card_html(
-            f"{float(conf_val):.0%}" if conf_val is not None else "—",
-            "Disagreement alert score",
-            "Above 55% triggers a conflicting-information holdback.",
+            "Flagged" if (conf_val is not None and float(conf_val) >= 0.55) else ("Clear" if conf_val is not None else "—"),
+            "Disagreement check",
+            "Checks whether any two supplied notes contradict each other on the same fact.",
             tone="warn" if (conf_val is not None and float(conf_val) >= 0.55) else "teal",
         ),
         unsafe_allow_html=True,
     )
     check_cols[2].markdown(
         simple_stat_card_html(
-            f"{1.0 - float(unsup_val):.0%}" if unsup_val is not None else "—",
-            "Sentences backed up",
-            "Share of sentences in the draft that matched the supplied notes.",
+            "All backed" if (unsup_val is not None and float(unsup_val) == 0) else ("Gaps found" if unsup_val is not None else "—"),
+            "Sentence support check",
+            "Checks whether drafted sentences are backed up by the supplied notes.",
             tone="teal" if (unsup_val is not None and float(unsup_val) == 0) else "warn",
         ),
         unsafe_allow_html=True,
     )
     check_cols[3].markdown(
         simple_stat_card_html(
-            f"{float(cal_conf):.0%}" if cal_conf is not None else "—",
-            "Estimated confidence",
-            "Internal estimate only — NOT verified factual accuracy.",
-            tone="muted",
+            "Supported" if (cit_val is not None and float(cit_val) == 1.0) else ("Issues found" if cit_val is not None else "Not checked"),
+            "Citation check",
+            "Checks whether each reference backs up the sentence citing it (separately from cross-source conflict).",
+            tone="teal" if (cit_val is not None and float(cit_val) == 1.0) else "muted",
         ),
         unsafe_allow_html=True,
     )
-
-    if cit_val is not None:
-        st.caption(f"Reference check: {float(cit_val):.0%} of checked source references clearly backed up the sentence citing them.")
 
     with st.expander("Technical details (optional)", expanded=False):
         omap = _opaque_mapping(rec, bench)
@@ -507,7 +522,10 @@ def render_simple_why(data: DashboardData) -> None:
             f"- **Raw status:** `{rec['status']}` (`{SIMPLE_STATUS_DISPLAY.get(rec['status'])}`)\n"
             f"- **Raw risk score:** `{unc.get('raw_uncertainty')}` · **Temperature:** `{rec.get('calibrated_temperature_used')}` · "
             f"**Calibrated confidence:** `{cal_conf}`\n"
+            f"- **Sufficiency score:** `{suff_val}` · **Max conflict (min):** `{conf_val}` (alert cutoff `0.55`) · "
+            f"**Unsupported claim rate:** `{unsup_val}` · **Citation correctness:** `{cit_val}`\n"
             f"- **Source ID mapping (model-facing → original):** `{omap}`\n"
+            f"- **Original served message:** `{rec.get('served_answer') or ''}`\n"
             f"- **Raw refusal reason:** `{rec.get('refusal_reason') or 'none'}`"
         )
         pairs = rec.get("all_conflict_pairs") or []
@@ -535,9 +553,9 @@ def render_simple_why(data: DashboardData) -> None:
 def render_simple_results(data: DashboardData) -> None:
     st.title("How Well Does It Work?")
     st.write(
-        "We tested three approaches on the exact same 200 questions (50 questions repeated under "
-        "four different source situations). Every percentage below includes the exact count so "
-        "you can see both what improved and what got worse."
+        "We tested three approaches on the exact same **50 unique questions across 200 evidence scenarios** "
+        "(each question repeated under four different source situations). Every percentage below includes "
+        "the exact count so you can see both what improved and what got worse."
     )
     _prototype_notice()
 
@@ -555,8 +573,8 @@ def render_simple_results(data: DashboardData) -> None:
     k1.markdown(
         simple_stat_card_html(
             f"{c3_conf} / {n_conf} ({c3_conf / n_conf:.0%})",
-            "Conflicting questions declined",
-            f"Prompt-only baseline declined {c2_conf} / {n_conf} ({c2_conf / n_conf:.0%}).",
+            "Answers withheld when sources disagreed",
+            f"AI with prompt-only checks withheld {c2_conf} / {n_conf} ({c2_conf / n_conf:.0%}).",
             tone="teal",
         ),
         unsafe_allow_html=True,
@@ -587,7 +605,7 @@ def render_simple_results(data: DashboardData) -> None:
         label = SIMPLE_CONDITION_LABELS[cond]
         for cfg_id, cfg_name in [
             ("C1_conventional_rag", "Standard AI (no checks)"),
-            ("C2_prompt_abstention_rag", "Prompt-only AI"),
+            ("C2_prompt_abstention_rag", "AI with prompt-only checks"),
             ("C3_trustrag_full", "TrustRAG (full checks)"),
         ]:
             abs_n, tot_n = _count_abstained(data, cfg_id, cond)
@@ -603,7 +621,7 @@ def render_simple_results(data: DashboardData) -> None:
     fig = go.Figure()
     for sys_name, color in [
         ("Standard AI (no checks)", "#64748B"),
-        ("Prompt-only AI", "#D97706"),
+        ("AI with prompt-only checks", "#D97706"),
         ("TrustRAG (full checks)", "#0F766E"),
     ]:
         sub = df_plot[df_plot["System"] == sys_name]
@@ -647,12 +665,12 @@ def render_simple_results(data: DashboardData) -> None:
         "<ul style='font-size:0.9rem;line-height:1.58;margin:0;padding-left:1.25rem;'>"
         f"<li><strong>Refusing more reduces how many questions get answered:</strong> Overall, TrustRAG answered "
         f"<strong>{c3_ans_total} of {c3_tot} ({c3_ans_total / c3_tot:.1%})</strong> "
-        f"questions — compared with <strong>{c2_ans_total} of {c2_tot} ({c2_ans_total / c2_tot:.1%})</strong> for the prompt-only baseline.</li>"
+        f"questions — compared with <strong>{c2_ans_total} of {c2_tot} ({c2_ans_total / c2_tot:.1%})</strong> for AI with prompt-only checks.</li>"
         "<li><strong>Why that trade-off matters:</strong> In the 150 tricky cases (incomplete, missing, or conflicting), "
         "saying &ldquo;not enough information&rdquo; was the right move. In the 50 clear cases, refusing "
         f"<strong>{c3_comp_abs} of {n_comp} ({c3_comp_abs / n_comp:.0%})</strong> was an unwanted mistake.</li>"
         "<li><strong>Even when we compare at the same number of answers:</strong> TrustRAG's automated support score "
-        f"beat the prompt-only baseline by <strong>{lo_pp:.1f} to {hi_pp:.1f} percentage points</strong> across matched answer counts "
+        f"beat AI with prompt-only checks by <strong>{lo_pp:.1f} to {hi_pp:.1f} percentage points</strong> across matched answer counts "
         "(using automated rubric checks, not human-graded truth).</li>"
         "</ul></div>",
         unsafe_allow_html=True,
@@ -767,7 +785,7 @@ def render_simple_components(data: DashboardData) -> None:
     st.title("What Makes It Work?")
     st.write(
         "To learn which safety checks actually helped, we turned off **one check at a time** "
-        "and re-ran the exact same 200 test questions. Not every check helped equally — and we "
+        "and re-ran the exact same **50 unique questions across 200 evidence scenarios**. Not every check helped equally — and we "
         "report mixed results honestly."
     )
     _prototype_notice()
@@ -888,7 +906,7 @@ def render_simple_mistakes(data: DashboardData) -> None:
         "C3_overconfident_partial_answer": "Answered despite incomplete info",
         "C3_overconfident_missing_answer": "Answered despite missing info",
         "C3_citation_error_complete": "Right answer, messy reference",
-        "C2_missed_contradiction": "Prompt-only AI missed conflict",
+        "C2_missed_contradiction": "AI with prompt-only checks missed conflict",
         "C5_ablation_leak": "Leak when sentence check was off",
         "C6_ablation_false_refusal": "False refusal when conflict check was off",
     }
@@ -957,11 +975,11 @@ def render_simple_how_tested(data: DashboardData) -> None:
 
     cols = st.columns(4)
     cols[0].markdown(
-        simple_stat_card_html("50 × 4", "200 test questions", "50 core questions tested under reliable, incomplete, missing, and conflicting notes."),
+        simple_stat_card_html("50 × 4", "200 evidence scenarios", "50 unique questions across 200 evidence scenarios (reliable, incomplete, missing, and conflicting notes)."),
         unsafe_allow_html=True,
     )
     cols[1].markdown(
-        simple_stat_card_html("6", "Systems compared", "Standard AI, prompt-only AI, full TrustRAG, and 3 versions missing one check each."),
+        simple_stat_card_html("6", "Systems compared", "Standard AI, AI with prompt-only checks, full TrustRAG, and 3 versions missing one check each."),
         unsafe_allow_html=True,
     )
     cols[2].markdown(
@@ -1021,4 +1039,5 @@ SIMPLE_PAGES = {
     "6 · What Makes It Work?": render_simple_components,
     "7 · Where Does AI Make Mistakes?": render_simple_mistakes,
     "8 · How We Tested It": render_simple_how_tested,
+    "9 · Ask Your Own Question": lambda data: render_ask_your_own(data, research_mode=False),
 }

@@ -347,6 +347,22 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 
 ---
 
+## Phase 9A — Final UI Corrections & Genuine End-to-End TrustRAG Inference (Implementation Ready — Colab Execution Pending)
+**Goal:** Polish Simple Mode wording/explanations and deliver a real, modular end-to-end TrustRAG engine (chunking → Hybrid RRF / optional rerank → `Qwen` → `DeBERTa` → frozen Phase 5E policy) with an independent demonstration bundle and Colab T4 notebook, strictly separated from controlled Phase 7 results.
+
+**Completed Local Work (2026-12-26):**
+- [x] **Simple Mode copy & explainability polish (`ui/data_loader.py`, `ui/theme.py`, `ui/simple_views.py`):** Replaced `"49 of 50 conflicts caught"` with **`"49 of 50 answers withheld when sources disagreed"`**, moved raw refusal messages/scores/thresholds into expandable technical details with plain-English summaries outside, simplified scenario button labels, renamed `C2` to **`AI with prompt-only checks`**, described the benchmark as **`50 unique questions across 200 evidence scenarios`**, explained why an individual citation can support a claim while another source contradicts it, removed implications that LLMs cannot recall training knowledge, and added genuine missing-info success preset **`T009_missing`**.
+- [x] **Integrated end-to-end engine (`src/trustrag/end_to_end.py`):** `EndToEndTrustRAG` connects deterministic unique-ID chunking, `BM25`, `Dense` (FAISS/NumPy), **Hybrid RRF (default)**, optional `CrossEncoderReranker`, `TrustRAGPipeline` (`C3_trustrag_full`), and the unmodified **frozen Phase 5E policy** (`T=0.371535`, `min`, `conflict_override=0.55`, `0.25/0.35/0.25/0.15`, `abstain=0.30`). Logs timings, RAM/VRAM snapshot, full retrieval provenance, candidate vs. served answers, citations, verification signals, and refusal reasons.
+- [x] **Independent demo corpus (`data/demo/independent_demo_corpus.json`, `independent_demo_questions.json`):** 18 synthetic Northport documents and 16 diverse questions (`4` supported, `4` incomplete, `4` missing, `4` contradictory, including challenging edge cases) with **zero overlap** against frozen `test_v1.2` and `dev_v1.2`.
+- [x] **Backend-gated UI (`ui/ask_view.py`, `ui/app.py`, `ui/simple_views.py`):** Added **`9 · Ask Your Own Question`** to both modes with clear separation between controlled Phase 7 results and end-to-end demos. Safe offline BM25 lexical preview only on CPU-only 8 GB laptops; live inference enabled strictly when a real CUDA/model backend is detected (zero auto-downloads, zero mocks/Ollama pings disguised as live inference).
+- [x] **Colab T4 notebook (`notebooks/TrustRAG_Phase9A_EndToEnd_Colab.ipynb`):** Registered in `tests/unit/test_notebook_contracts.py` (imports & signatures contract-tested offline). Runs all 16 Northport demo questions + custom question/document cell with JSONL/summary export and Drive fallback.
+- [x] **Regression & integration tests:** Added `tests/integration/test_phase9a_end_to_end.py` and expanded `tests/unit/test_dashboard.py` (`18` `AppTest` pages across both modes).
+- [ ] **Pending real GPU validation:** Upload post-commit `D:\TrustRAG_exports\TrustRAG_colab_src.zip` to Google Colab T4 and execute [notebooks/TrustRAG_Phase9A_EndToEnd_Colab.ipynb](notebooks/TrustRAG_Phase9A_EndToEnd_Colab.ipynb) (live end-to-end inference is **not yet claimed as validated on GPU**).
+
+**Exit criteria:** Implementation, notebook, tests, lint, protected hashes, local commit, and fresh post-commit Colab ZIP complete. **Stopped before Colab execution and GitHub push.**
+
+---
+
 ## Risk Register & Mitigations
 
 | Risk | Mitigation |

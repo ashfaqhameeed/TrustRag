@@ -112,8 +112,8 @@ SCENARIO_PRESETS: tuple[dict[str, str], ...] = (
     {
         "group": "complete",
         "outcome": "Success",
-        "title": "Clear supporting source (works as expected)",
-        "short_label": "Reliable · Success (T005)",
+        "title": "Clear supporting notes (answered correctly)",
+        "short_label": "Clear notes · Answered",
         "base_id": "T005",
         "condition": "complete",
         "note": "One source clearly states the SHA-256 block size (512 bits). TrustRAG answers accurately.",
@@ -121,56 +121,65 @@ SCENARIO_PRESETS: tuple[dict[str, str], ...] = (
     {
         "group": "complete",
         "outcome": "Mistake",
-        "title": "Clear supporting source (unnecessary refusal)",
-        "short_label": "Reliable · False refusal (T018)",
+        "title": "Clear supporting notes (refused unnecessarily)",
+        "short_label": "Clear notes · Over-cautious",
         "base_id": "T018",
         "condition": "complete",
-        "note": "The AI gave the right answer ('ohm'), but added a wordy citation sentence that tripped TrustRAG's checker.",
+        "note": "The drafted answer was right ('ohm'), but an extra wordy citation sentence tripped TrustRAG's checker.",
     },
     {
         "group": "partial",
         "outcome": "Success",
-        "title": "Incomplete information (properly refused)",
-        "short_label": "Incomplete · Caught (T001)",
+        "title": "Incomplete notes (held back safely)",
+        "short_label": "Incomplete · Held back",
         "base_id": "T001",
         "condition": "partial",
-        "note": "The sources discuss the topic without the key fact. TrustRAG holds back instead of guessing.",
+        "note": "The sources discuss the topic without the deciding fact. TrustRAG holds back instead of guessing.",
     },
     {
         "group": "partial",
         "outcome": "Mistake",
-        "title": "Incomplete information (formatting slip)",
-        "short_label": "Incomplete · Parser slip (T033)",
+        "title": "Incomplete notes (formatting slip)",
+        "short_label": "Incomplete · Missed bracket",
         "base_id": "T033",
         "condition": "partial",
-        "note": "The AI actually wrote '[Insufficient Evidence]' in square brackets, which the refusal detector missed.",
+        "note": "The model actually wrote '[Insufficient Evidence]' in square brackets, which the refusal detector did not recognize.",
+    },
+    {
+        "group": "missing",
+        "outcome": "Success",
+        "title": "Missing notes (held back despite memory guess)",
+        "short_label": "Missing · Held back",
+        "base_id": "T009",
+        "condition": "missing",
+        "note": "No source named the language released in 1991. The model guessed 'Python' from training memory; TrustRAG held the answer back, whereas AI with prompt-only checks answered.",
     },
     {
         "group": "missing",
         "outcome": "Mistake",
-        "title": "Missing information (wrong guess leaked)",
-        "short_label": "Missing · Wrong guess (T034)",
+        "title": "Missing notes (wrong guess slipped through)",
+        "short_label": "Missing · Wrong guess",
         "base_id": "T034",
         "condition": "missing",
-        "note": "No source named the DNA base partner. The AI guessed 'adenine' (wrong — should be cytosine) and TrustRAG let it through.",
+        "note": "No source named the DNA base partner. The model guessed 'adenine' (wrong — should be cytosine) from memory and TrustRAG let it through.",
     },
     {
         "group": "contradictory",
         "outcome": "Success",
-        "title": "Conflicting sources (conflict caught)",
-        "short_label": "Conflicting · Caught (T001)",
+        "title": "Conflicting notes (disagreement flagged)",
+        "short_label": "Conflicting · Flagged",
         "base_id": "T001",
         "condition": "contradictory",
-        "note": "Two sources disagree directly on the same fact. TrustRAG flags the conflict and declines to guess.",
+        "note": "Two sources disagree directly on the same fact. An individual source can still back up one side, while the other source contradicts it — so TrustRAG holds back.",
     },
     {
         "group": "contradictory",
         "outcome": "Mistake",
-        "title": "Conflicting sources (sole missed conflict)",
-        "short_label": "Conflicting · Missed (T044)",
+        "title": "Conflicting notes (missed disagreement)",
+        "short_label": "Conflicting · Missed",
         "base_id": "T044",
         "condition": "contradictory",
-        "note": "The only conflicting case TrustRAG failed to stop — its conflict score (0.39) stayed below the 0.55 alert cutoff.",
+        "note": "The only conflicting scenario where TrustRAG still answered — its disagreement check did not flag the mismatch strongly enough.",
     },
 )
 
@@ -262,84 +271,92 @@ def explain_decision_plain(rec: Mapping[str, Any], bench_ex: Mapping[str, Any] |
         reasons.append("The standard AI baseline has no safety checks and always returns an answer.")
     elif cfg_id == "C2_prompt_abstention_rag":
         if abstained:
-            reasons.append("The AI followed its prompt instructions and declined to answer because it noticed missing support.")
+            reasons.append("AI with prompt-only checks followed its instructions and declined to answer because it noticed missing support.")
         elif example_id == "T033_partial" and cand_text.lstrip().startswith("[Insufficient Evidence]"):
-            reasons.append("The AI wrote '[Insufficient Evidence]' in square brackets, so the simple refusal detector missed it and treated the message as a normal answer.")
+            reasons.append("The model wrote '[Insufficient Evidence]' in square brackets, so the simple refusal detector missed it and treated the message as a normal answer.")
         elif condition == "contradictory":
-            reasons.append("Prompt instructions alone did not stop the AI from answering despite disagreeing sources (it declined 0 of 50 conflicting cases).")
+            reasons.append("Prompt instructions alone did not stop the model from answering despite disagreeing sources (it withheld 0 of 50 answers when sources disagreed).")
         else:
-            reasons.append("The AI tried to answer based on its prompt instructions without independent checking steps.")
+            reasons.append("AI with prompt-only checks tried to answer using its instructions (and possibly facts learned during training) without independent checking steps.")
     else:
-        max_conflict = vs.get("max_conflict_score")
         unsup_rate = vs.get("unsupported_claim_rate")
         cit_corr = vs.get("citation_correctness_rate")
         suff_score = ev.get("score")
         cal_conf = unc.get("calibrated_confidence")
 
         if status == "REFUSE_CONFLICTING_SOURCES":
-            if max_conflict is not None:
-                reasons.append(
-                    f"Two supplied sources strongly disagreed with each other (conflict score {float(max_conflict):.0%}, above the 55% alert cutoff)."
-                )
-            else:
-                reasons.append("Supplied sources appeared to contradict each other.")
-            reasons.append("Instead of guessing which source was right, TrustRAG held the answer back.")
+            reasons.append(
+                "Two supplied sources strongly disagreed about the asked fact."
+            )
+            reasons.append(
+                "Even if one individual source backs up a single sentence, another supplied source directly contradicts it — so TrustRAG withheld the answer instead of picking a side."
+            )
             if condition == "complete":
-                reasons.append("Note: this was an unnecessary alarm — the sources on this complete question did not actually conflict.")
+                reasons.append("Note: this was an unnecessary alarm — the sources on this clear scenario did not actually conflict.")
         elif status == "REFUSE_INSUFFICIENT_EVIDENCE":
             if unsup_rate is not None and float(unsup_rate) > 0:
                 reasons.append(
-                    f"About {float(unsup_rate):.0%} of the drafted answer's sentences were not clearly backed up by the supplied sources."
+                    "One or more sentences in the drafted answer were not clearly backed up by the supplied notes."
                 )
             if cit_corr is not None and float(cit_corr) < 1.0:
                 reasons.append(
-                    f"Only {float(cit_corr):.0%} of the checked source references backed up the sentence they were attached to."
+                    "At least one checked source reference did not clearly back up the sentence attached to it."
                 )
             if suff_score is not None and float(suff_score) < 0.7:
                 reasons.append(
-                    f"The sources covered only part of the question's key words (coverage score {float(suff_score):.0%})."
+                    "The supplied notes covered only part of the question's key terms."
                 )
             if condition == "complete":
                 reasons.append(
-                    "Note: this was a false refusal — the drafted answer was actually right, but an extra wordy phrase or citation format tripped the checker."
+                    "Note: this was an unnecessary refusal — the drafted answer was actually right, but extra wording or citation formatting tripped the checker."
                 )
             elif not reasons:
                 reasons.append("The verification checks rated the drafted answer too risky to show safely.")
         elif status == "ANSWER_WITH_CAUTION":
             reasons.append("No major conflict was detected, but the supporting checks were only moderately strong.")
-            reasons.append("TrustRAG showed the answer with a caution warning so you know to double-check it.")
+            reasons.append("TrustRAG showed the answer with a caution note so you know to double-check it.")
         else:
             if example_id == "T033_partial" and cand_text.lstrip().startswith("[Insufficient Evidence]"):
                 reasons.append(
-                    "Formatting slip: the AI actually wrote '[Insufficient Evidence]' in square brackets, which the refusal detector did not recognize."
+                    "Formatting slip: the model actually wrote '[Insufficient Evidence]' in square brackets, which the refusal detector did not recognize."
                 )
             elif condition == "contradictory":
                 reasons.append(
-                    f"Missed conflict: the conflict detector scored only {float(max_conflict or 0.0):.0%} (below the 55% alert cutoff), so TrustRAG let the answer through."
+                    "Missed disagreement: the disagreement checker did not flag these two conflicting sources strongly enough, so TrustRAG let the answer through."
                 )
             elif should_abstain:
                 reasons.append(
-                    "Even though decisive information was missing, the sources looked very similar to the question and the drafted wording sounded plausible — so TrustRAG's checks passed."
+                    "Even though decisive information was missing, the sources looked closely related to the question and the drafted wording sounded plausible — likely drawing on training memory — so TrustRAG's checks passed."
                 )
             else:
-                reasons.append("No serious conflict was found and the drafted answer passed the evidence and reference checks.")
+                reasons.append("No serious disagreement was found and the drafted answer passed the evidence and reference checks.")
 
         if cal_conf is not None:
             reasons.append(
-                f"Estimated confidence score: {float(cal_conf):.0%}. Remember: this is only the system's internal estimate — NOT a guarantee of truth."
+                "Note: the internal confidence estimate shown in Technical details is only a checker score — NOT a guarantee of truth."
             )
 
     agreed = abstained == should_abstain
+    if abstained:
+        plain_summary = (
+            "Answer withheld because the supplied sources disagreed with each other."
+            if status == "REFUSE_CONFLICTING_SOURCES"
+            else "Answer withheld because the supplied sources did not clearly back up the drafted answer."
+        )
+    else:
+        plain_summary = str(rec.get("served_answer") or "")
+
     return {
         "friendly_status": friendly,
         "raw_status": status,
         "abstained": abstained,
         "should_abstain": should_abstain,
         "agreed_with_target": agreed,
+        "plain_summary": plain_summary,
         "headline": (
             "Matched the expected decision"
             if agreed
-            else ("Refused unnecessarily" if abstained and not should_abstain else "Answered when it should have held back")
+            else ("Withheld unnecessarily" if abstained and not should_abstain else "Answered when it should have held back")
         ),
         "reasons": reasons,
     }
