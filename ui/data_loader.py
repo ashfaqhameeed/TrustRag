@@ -33,6 +33,10 @@ ARTIFACT_PATHS: dict[str, Path] = {
     "rubric_v1_2": REPO_ROOT / "data/benchmarks/test/test_v1_2_evaluation_rubric.json",
     "dev_retrieval_summary": REPO_ROOT / "experiments/artifacts/phase3d_dev_retrieval_summary.json",
     "phase8b_addendum": REPO_ROOT / "experiments/artifacts/phase8b_statistical_addendum.json",
+    "phase9a_demo_16": REPO_ROOT / "experiments/artifacts/phase9a_end_to_end_demo_16.jsonl",
+    "phase9a_demo_summary": REPO_ROOT / "experiments/artifacts/phase9a_end_to_end_demo_16_summary.json",
+    "phase9a_custom_query": REPO_ROOT / "experiments/artifacts/phase9a_custom_query_result.json",
+    "phase9c_metrics": REPO_ROOT / "experiments/artifacts/phase9c_metrics_summary.json",
 }
 
 EXPECTED_KEY_HASHES: dict[str, str] = {
@@ -41,6 +45,9 @@ EXPECTED_KEY_HASHES: dict[str, str] = {
     "resume_json": "18e015476c0533551aa5edaedab8f176d1adce4c4a49aa71b4af2fd633663a5f",
     "frozen_manifest": "a055631d6a2c4227add3e0bf9417e7846f5c6633ccedae3afa53205e8f7dc1a0",
     "benchmark_v1_2": "c9d60d2d0d8f3d06bd9512567bdc8dd0d7273bebe78a64c12c33bd81390d9c47",
+    "phase9a_demo_16": "e533d9342e1a5b7638780182a4df72cbaa9efcce4ded38ee1a7a7cddbf138020",
+    "phase9a_demo_summary": "856aad5e9696135404f971fb7e362902e4c68e014faa6b3932c207d660925b9d",
+    "phase9a_custom_query": "43fcb1bfa244bf28c6eddc4a5039febd81943301cc440dd92bbbbdf611601a84",
 }
 
 CONFIG_ORDER: tuple[str, ...] = (
@@ -424,6 +431,10 @@ class DashboardData:
     rubric: dict[str, Any]
     dev_retrieval_summary: dict[str, Any] | None
     phase8b_addendum: dict[str, Any] | None = None
+    phase9a_demo_records: list[dict[str, Any]] | None = None
+    phase9a_demo_summary: dict[str, Any] | None = None
+    phase9a_custom_result: dict[str, Any] | None = None
+    phase9c_metrics: dict[str, Any] | None = None
 
 
 def compute_sha256(path: Path) -> str:
@@ -541,6 +552,19 @@ def load_dashboard_data(paths: Mapping[str, Path] | None = None) -> DashboardDat
     if p["phase8b_addendum"].is_file():
         addendum = _read_json(p["phase8b_addendum"], "phase8b_statistical_addendum.json")
 
+    p9_records = None
+    if p["phase9a_demo_16"].is_file():
+        p9_records = _read_jsonl_payloads(p["phase9a_demo_16"], "phase9a_end_to_end_demo_16.jsonl")
+    p9_summary = None
+    if p["phase9a_demo_summary"].is_file():
+        p9_summary = _read_json(p["phase9a_demo_summary"], "phase9a_end_to_end_demo_16_summary.json")
+    p9_custom = None
+    if p["phase9a_custom_query"].is_file():
+        p9_custom = _read_json(p["phase9a_custom_query"], "phase9a_custom_query_result.json")
+    p9c_metrics = None
+    if p["phase9c_metrics"].is_file():
+        p9c_metrics = _read_json(p["phase9c_metrics"], "phase9c_metrics_summary.json")
+
     by_example: dict[str, dict[str, dict[str, Any]]] = {}
     by_key: dict[str, dict[str, Any]] = {}
     for rec in records:
@@ -568,6 +592,10 @@ def load_dashboard_data(paths: Mapping[str, Path] | None = None) -> DashboardDat
         rubric=rubric,
         dev_retrieval_summary=dev_ret,
         phase8b_addendum=addendum,
+        phase9a_demo_records=p9_records,
+        phase9a_demo_summary=p9_summary,
+        phase9a_custom_result=p9_custom,
+        phase9c_metrics=p9c_metrics,
     )
 
 

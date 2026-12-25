@@ -1,0 +1,25 @@
+{
+  "schema_version": "phase9a_end_to_end_demo_v1",
+  "created_utc": "2026-12-25T19:25:32.511423+00:00",
+  "git_commit": "a5cc2a1",
+  "git_dirty": false,
+  "retrieval_method": "hybrid_rrf",
+  "use_reranker": false,
+  "num_runs": 16,
+  "total_elapsed_s": 25.686,
+  "hardware_after_run": {
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "cpu_count_logical": 2,
+    "total_ram_gb": 12.67,
+    "available_ram_gb": 7.66,
+    "python_version": "3.13.18",
+    "cuda_available": true,
+    "gpu_name": "Tesla T4",
+    "gpu_vram_total_gb": 14.56,
+    "torch_version": "2.14.1+cu130"
+  },
+  "is_mock": false,
+  "human_verified": false,
+  "note": "Small 16-question independent end-to-end demo. Not statistically powered; keep separate from Phase 7."
+}

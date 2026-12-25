@@ -1,0 +1,274 @@
+{
+  "evaluation_track": "end_to_end_live_demo",
+  "question": "What is the standard parts warranty period for the Model S-400 solar inverter?",
+  "retrieval_method": "hybrid_rrf",
+  "use_reranker": false,
+  "num_documents": 2,
+  "num_chunks": 2,
+  "status": "REFUSE_CONFLICTING_SOURCES",
+  "abstained": true,
+  "plain_summary": "Answer withheld because retrieved documents appeared to disagree with each other.",
+  "generated_candidate_text": "The standard parts warranty period for the Model S-400 solar inverter is 5 years according to [c1], but it can be up to 10 years as stated in [c2].",
+  "served_answer": "REFUSED (conflicting sources): Cannot provide a reliable answer because supplied evidence conflicts. Detected 1 conflicting passage pair(s) (min raw contradiction=0.993).; 1 claim(s) contradicted by supplied evidence.; Elevated inter-source contradiction score (0.993).; Citation validity risk=1.000 (0/2 valid).; Uncertainty risk=0.989 >= abstain_threshold=0.30.; Citation correctness rate=0.000 (< 1.000).",
+  "refusal_reason": "Detected 1 conflicting passage pair(s) (min raw contradiction=0.993).; 1 claim(s) contradicted by supplied evidence.; Elevated inter-source contradiction score (0.993).; Citation validity risk=1.000 (0/2 valid).; Uncertainty risk=0.989 >= abstain_threshold=0.30.; Citation correctness rate=0.000 (< 1.000).",
+  "cited_chunk_ids": [],
+  "refusal_cited_chunk_ids": [
+    "custom_1_ch000_0001",
+    "custom_2_ch000_0002"
+  ],
+  "retrieved_passages": [
+    {
+      "chunk_id": "custom_1_ch000_0001",
+      "doc_id": "custom_1",
+      "source": "user_supplied",
+      "title": "Manual A",
+      "text": "The Model S-400 solar inverter carries a 5-year standard parts warranty.",
+      "retriever": "hybrid",
+      "rank": 1,
+      "raw_score": 0.03278688524590164,
+      "dense_score": 0.9026246070861816,
+      "dense_rank": 1,
+      "sparse_score": -3.4487955266444996,
+      "sparse_rank": 1,
+      "fused_score": 0.03278688524590164,
+      "reranker_score": null,
+      "provenance": {
+        "mode": "end_to_end_retrieval",
+        "source_id": "custom_1",
+        "source": "user_supplied",
+        "retrievers": [
+          "dense",
+          "sparse"
+        ],
+        "fusion_method": "rrf",
+        "rrf_k": 60,
+        "embedding_model": "BAAI/bge-small-en-v1.5",
+        "dense_backend": "numpy",
+        "sparse_model": "BM25Okapi(k1=1.5,b=0.75)"
+      }
+    },
+    {
+      "chunk_id": "custom_2_ch000_0002",
+      "doc_id": "custom_2",
+      "source": "user_supplied",
+      "title": "Bulletin B",
+      "text": "The Model S-400 solar inverter carries a 10-year standard parts warranty.",
+      "retriever": "hybrid",
+      "rank": 2,
+      "raw_score": 0.03225806451612903,
+      "dense_score": 0.8986766338348389,
+      "dense_rank": 2,
+      "sparse_score": -3.4487955266444996,
+      "sparse_rank": 2,
+      "fused_score": 0.03225806451612903,
+      "reranker_score": null,
+      "provenance": {
+        "mode": "end_to_end_retrieval",
+        "source_id": "custom_2",
+        "source": "user_supplied",
+        "retrievers": [
+          "dense",
+          "sparse"
+        ],
+        "fusion_method": "rrf",
+        "rrf_k": 60,
+        "embedding_model": "BAAI/bge-small-en-v1.5",
+        "dense_backend": "numpy",
+        "sparse_model": "BM25Okapi(k1=1.5,b=0.75)"
+      }
+    }
+  ],
+  "evidence_sufficiency": {
+    "score": 0.875,
+    "is_sufficient": true,
+    "question_coverage_score": 0.875,
+    "answer_span_score": 0.875,
+    "nli_sufficiency_score": null,
+    "semantic_similarity_score": null,
+    "scores_are_calibrated": false,
+    "explanation": "Raw heuristic sufficiency=0.875 (sufficient, threshold=0.50, norm=ON, interrogative_nli=OFF); signals: coverage=0.875, answer_span=0.875. Scores are uncalibrated.",
+    "latency_ms": 0.097
+  },
+  "verification_summary": {
+    "config_id": "C3_trustrag_full",
+    "evidence_sufficiency_enabled": true,
+    "claim_verification_enabled": true,
+    "contradiction_detection_enabled": true,
+    "citation_verification_enabled": true,
+    "num_claims": 1,
+    "num_supported_claims": 0,
+    "num_unsupported_claims": 0,
+    "num_contradicted_claims": 1,
+    "unsupported_claim_rate": 1.0,
+    "has_conflict": true,
+    "max_conflict_score": 0.9927,
+    "num_citations_checked": 2,
+    "citation_existence_rate": 1.0,
+    "citation_correctness_rate": 0.0,
+    "preliminary_decision": "REFUSE_CONFLICTING_SOURCES",
+    "decision_reasons": [
+      "Detected 1 conflicting passage pair(s) (min raw contradiction=0.993).",
+      "1 claim(s) contradicted by supplied evidence.",
+      "Elevated inter-source contradiction score (0.993).",
+      "Citation validity risk=1.000 (0/2 valid).",
+      "Uncertainty risk=0.989 >= abstain_threshold=0.30.",
+      "Citation correctness rate=0.000 (< 1.000)."
+    ],
+    "evidence_support_note": "Evidence support reflects entailment by supplied passages, NOT guaranteed real-world truth. Raw NLI scores are NOT calibrated probabilities.",
+    "scores_are_calibrated": false
+  },
+  "uncertainty": {
+    "active_signals": {
+      "evidence_sufficiency": 0.125,
+      "claim_verification": 0.9986,
+      "contradiction": 0.9927,
+      "citation_validity": 1.0
+    },
+    "active_weights": {
+      "evidence_sufficiency": 0.25,
+      "claim_verification": 0.35,
+      "contradiction": 0.25,
+      "citation_validity": 0.15
+    },
+    "raw_uncertainty": 0.843795,
+    "calibrated_confidence": 0.010561,
+    "scores_are_calibrated": true,
+    "decision_action": "ABSTAIN",
+    "caution_threshold": 0.2,
+    "abstain_threshold": 0.3,
+    "trigger_reasons": [
+      "1 claim(s) contradicted by supplied evidence.",
+      "Elevated inter-source contradiction score (0.993).",
+      "Citation validity risk=1.000 (0/2 valid)."
+    ]
+  },
+  "claim_verifications": [
+    {
+      "claim": {
+        "claim_id": "cl000",
+        "text": "The standard parts warranty period for the Model S-400 solar inverter is 5 years according to, but it can be up to 10 years as stated in.",
+        "source_sentence_index": 0,
+        "cited_chunk_ids": [
+          "custom_1_ch000_0001",
+          "custom_2_ch000_0002"
+        ]
+      },
+      "best_chunk_id": "custom_2_ch000_0002",
+      "entailment_prob": 0.0014,
+      "neutral_prob": 0.0172,
+      "contradiction_prob": 0.9814,
+      "status": "CONTRADICTED",
+      "citation_valid": false,
+      "unsupported_flag": true,
+      "hallucination_risk_label": "CONTRADICTED_BY_EVIDENCE",
+      "supporting_chunk_ids": [],
+      "contradicting_chunk_ids": [
+        "custom_2_ch000_0002"
+      ],
+      "is_conflicted": false,
+      "scores_are_calibrated": false,
+      "explanation": "Contradicted by passage custom_2_ch000_0002 (raw NLI contradiction=0.981 >= 0.65; entailment=0.001). Uncalibrated evidence-level check."
+    }
+  ],
+  "conflict_pairs": [
+    {
+      "chunk_a_id": "custom_1_ch000_0001",
+      "chunk_b_id": "custom_2_ch000_0002",
+      "contradiction_score": 0.9927,
+      "score_ab": 0.998535,
+      "score_ba": 0.992676,
+      "aggregation_mode": "min",
+      "snippet_a": "The Model S-400 solar inverter carries a 5-year standard parts warranty.",
+      "snippet_b": "The Model S-400 solar inverter carries a 10-year standard parts warranty.",
+      "scores_are_calibrated": false,
+      "explanation": "Raw NLI contradiction (min)=0.993 (A->B=0.999, B->A=0.993, threshold=0.65). Uncalibrated score."
+    }
+  ],
+  "all_conflict_pairs": [
+    {
+      "chunk_a_id": "custom_1_ch000_0001",
+      "chunk_b_id": "custom_2_ch000_0002",
+      "score_ab": 0.998535,
+      "score_ba": 0.992676,
+      "aggregated_score": 0.9927,
+      "aggregation_mode": "min",
+      "scores_are_calibrated": false
+    }
+  ],
+  "citation_verifications": [
+    {
+      "claim_id": "cl000",
+      "cited_chunk_id": "custom_1_ch000_0001",
+      "exists": true,
+      "lexical_relevance": 0.4667,
+      "nli_entailment_score": 0.0007,
+      "is_supported_by_cited": false,
+      "citation_correct": false,
+      "scores_are_calibrated": false,
+      "explanation": "Citation [custom_1_ch000_0001] exists (lexical_relevance=0.467) and does not entail claim (raw NLI entailment=0.001, threshold=0.60). Uncalibrated score."
+    },
+    {
+      "claim_id": "cl000",
+      "cited_chunk_id": "custom_2_ch000_0002",
+      "exists": true,
+      "lexical_relevance": 0.5333,
+      "nli_entailment_score": 0.0014,
+      "is_supported_by_cited": false,
+      "citation_correct": false,
+      "scores_are_calibrated": false,
+      "explanation": "Citation [custom_2_ch000_0002] exists (lexical_relevance=0.533) and does not entail claim (raw NLI entailment=0.001, threshold=0.60). Uncalibrated score."
+    }
+  ],
+  "opaque_id_map": {
+    "c1": "custom_1_ch000_0001",
+    "c2": "custom_2_ch000_0002"
+  },
+  "timings_ms": {
+    "chunking_ms": 0.122,
+    "indexing_ms": 14.67,
+    "dense_retrieval_ms": 11.779,
+    "sparse_retrieval_ms": 0.206,
+    "fusion_ms": 0.053,
+    "total_retrieval_ms": 12.037,
+    "rerank_ms": 0.0,
+    "verification_and_generation_ms": 1691.341,
+    "end_to_end_query_ms": 1712.152
+  },
+  "memory_snapshot": {
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "cpu_count_logical": 2,
+    "total_ram_gb": 12.67,
+    "available_ram_gb": 7.63,
+    "python_version": "3.13.18",
+    "cuda_available": true,
+    "gpu_name": "Tesla T4",
+    "gpu_vram_total_gb": 14.56,
+    "torch_version": "2.14.1+cu130"
+  },
+  "provenance": {
+    "evaluation_track": "end_to_end_live_demo",
+    "frozen_manifest_version": "phase5e_v1_exploratory_frozen",
+    "frozen_manifest_sha256": "a055631d6a2c4227add3e0bf9417e7846f5c6633ccedae3afa53205e8f7dc1a0",
+    "c3_temperature": 0.371535,
+    "conflict_aggregation": "min",
+    "conflict_override_threshold": 0.55,
+    "calibrated_abstain_threshold": 0.3,
+    "weights": {
+      "evidence_sufficiency": 0.25,
+      "claim_verification": 0.35,
+      "contradiction": 0.25,
+      "citation_validity": 0.15
+    },
+    "retrieval_method": "hybrid_rrf",
+    "use_reranker": false,
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "reranker_model": null,
+    "generator_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "nli_model": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+    "is_mock": false,
+    "human_verified": false,
+    "note": "Independent end-to-end retrieval + verification demonstration. Do not pool with controlled fixed-context Phase 7 results."
+  },
+  "is_mock": false
+}

@@ -74,7 +74,7 @@ def test_dashboard_filters_and_metric_consistency_match_phase7_summary() -> None
 
 def test_dashboard_provenance_hashes_and_csv_export() -> None:
     checks = verify_artifact_integrity()
-    assert len(checks) == 5
+    assert len(checks) == 8
     assert all(row["Status"] == "VERIFIED" for row in checks), checks
     # Must expose clean repo-relative POSIX paths (no Windows absolute drive prefix)
     assert all(":\\" not in row["Repository Path"] and not row["Repository Path"].startswith("/") for row in checks)
@@ -220,6 +220,11 @@ def test_streamlit_dual_mode_all_16_pages_and_state_persistence() -> None:
     assert "0.2406" in simple_texts["5 · How Confident Is the AI?"]
     assert "citation support" in simple_texts["3 · Why This Answer?"].lower()
 
+    # Verify Phase 9C end-to-end saved-run integration on page 9
+    assert "6.25%" in simple_texts["9 · Ask Your Own Question"]
+    assert "75%" in simple_texts["9 · Ask Your Own Question"]
+    assert "solar inverter" in simple_texts["9 · Ask Your Own Question"].lower()
+
     # Switch to Research Mode — scenario selection MUST be preserved!
     at.sidebar.radio(key="view_mode").set_value("Research Mode").run()
     assert not at.exception
@@ -242,3 +247,24 @@ def test_streamlit_dual_mode_all_16_pages_and_state_persistence() -> None:
     assert not at.exception
     assert at.session_state["pg_base"] == "T018"
     assert at.session_state["pg_cond"] == "complete"
+
+
+def test_phase9c_saved_17_end_to_end_runs_loaded_and_honest() -> None:
+    data = load_dashboard_data()
+    assert data.phase9a_demo_records is not None
+    assert len(data.phase9a_demo_records) == 16
+    assert sum(1 for r in data.phase9a_demo_records if r["is_mock"]) == 0
+    assert data.phase9a_custom_result is not None
+    assert data.phase9a_custom_result["is_mock"] is False
+    assert data.phase9a_custom_result["status"] == "REFUSE_CONFLICTING_SOURCES"
+    assert data.phase9a_custom_result["verification_summary"]["max_conflict_score"] == pytest.approx(0.9927, abs=1e-4)
+    assert data.phase9a_custom_result["timings_ms"]["end_to_end_query_ms"] == pytest.approx(1712.152, abs=1e-2)
+    assert data.phase9c_metrics is not None
+    m = data.phase9c_metrics["demo_16_metrics"]
+    assert m["overall_coverage"] == pytest.approx(0.0625, abs=1e-4)
+    assert m["supported_false_refusal_rate"] == pytest.approx(0.75, abs=1e-4)
+    assert m["total_elapsed_s"] == pytest.approx(25.686, abs=1e-3)
+    rc = data.phase9c_metrics["supported_root_causes"]
+    assert rc["DEMO01"]["primary_cause"] == "retrieval_pollution_off_topic_conflicting_pair"
+    assert rc["DEMO03"]["primary_cause"] == "retrieval_pollution_off_topic_conflicting_pair"
+    assert rc["DEMO04"]["primary_cause"] == "generator_false_native_abstention"
