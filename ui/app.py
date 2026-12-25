@@ -67,11 +67,12 @@ def main() -> None:
         selected_page = st.radio("Navigation", list(PAGES.keys()), label_visibility="collapsed")
         st.markdown("---")
         st.markdown(
-            '<div style="font-size:0.74rem;color:#475569;line-height:1.5;">'
+            '<div style="font-size:0.74rem;color:#475569;line-height:1.55;">'
             '<strong>Mode:</strong> Offline Artifact Replay<br>'
             '<strong>Run:</strong> 1,200 T4 evals (<code>7108cfe</code>)<br>'
             '<strong>Policy:</strong> Phase 5E frozen<br>'
-            '<strong>Status:</strong> Exploratory · <code>human_verified=false</code>'
+            '<strong>Status:</strong> Exploratory · <code>human_verified=false</code><br>'
+            '<strong>Addendum:</strong> Phase 8B tie-aware RC'
             "</div>",
             unsafe_allow_html=True,
         )

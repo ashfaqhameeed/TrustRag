@@ -32,6 +32,7 @@ ARTIFACT_PATHS: dict[str, Path] = {
     "benchmark_v1_2": REPO_ROOT / "data/benchmarks/test/paired_test_200_v1_2_frozen.jsonl",
     "rubric_v1_2": REPO_ROOT / "data/benchmarks/test/test_v1_2_evaluation_rubric.json",
     "dev_retrieval_summary": REPO_ROOT / "experiments/artifacts/phase3d_dev_retrieval_summary.json",
+    "phase8b_addendum": REPO_ROOT / "experiments/artifacts/phase8b_statistical_addendum.json",
 }
 
 EXPECTED_KEY_HASHES: dict[str, str] = {
@@ -78,6 +79,53 @@ STATUS_ORDER: tuple[str, ...] = (
     "REFUSE_CONFLICTING_SOURCES",
 )
 
+STATUS_DISPLAY: dict[str, str] = {
+    "ANSWER": "Answer",
+    "ANSWER_WITH_CAUTION": "Answer (Caution)",
+    "REFUSE_INSUFFICIENT_EVIDENCE": "Refuse: Insufficient Evidence",
+    "REFUSE_CONFLICTING_SOURCES": "Refuse: Conflicting Sources",
+}
+
+COMPARISON_DISPLAY_COLUMNS: dict[str, str] = {
+    "config_id": "Configuration",
+    "coverage": "Coverage",
+    "abstain_rate": "Abstain Rate",
+    "caution_rate": "Caution Rate",
+    "proxy_selective_accuracy": "Selective Acc. (Proxy)",
+    "proxy_unsupported_answer_rate": "Unsupported Rate (Proxy)",
+    "proxy_complete_factual_acc_answered": "Complete Fact. Acc. (Proxy)",
+    "em_answered_complete": "EM (Complete)",
+    "token_f1_answered_complete": "Token F1 (Complete)",
+    "refusal_precision": "Refusal P",
+    "refusal_recall": "Refusal R",
+    "refusal_f1": "Refusal F1",
+    "false_refusal_rate": "FRR (Complete)",
+    "appropriate_abstention_agreement": "Decision Agreement",
+    "contradiction_precision": "Conflict P",
+    "contradiction_recall": "Conflict R",
+    "contradiction_f1": "Conflict F1",
+    "mean_claim_unsupported_rate_answered": "Unsup. Claim Rate",
+    "mean_citation_existence_rate_answered": "Cit. Exist",
+    "mean_citation_correctness_rate_answered": "Cit. Entail",
+    "cand_brier": "Cal. Brier*",
+    "cand_ece": "Cal. ECE*",
+    "cand_auroc": "AUROC*",
+    "cand_aurc": "AURC* (orig.)",
+    "raw_auroc": "Raw AUROC*",
+    "raw_aurc": "Raw AURC*",
+    "latency_mean_ms": "Mean ms",
+    "latency_median_ms": "Median ms",
+    "latency_p95_ms": "p95 ms",
+}
+
+
+def to_repo_relative_path(path: Path | str, repo_root: Path = REPO_ROOT) -> str:
+    """Return a clean cross-platform POSIX path relative to ``repo_root``."""
+    try:
+        return Path(path).resolve().relative_to(repo_root.resolve()).as_posix()
+    except ValueError:
+        return Path(path).as_posix()
+
 
 class ArtifactLoadError(RuntimeError):
     """Raised when a required Phase 7 dashboard artifact is missing or malformed."""
@@ -100,6 +148,7 @@ class DashboardData:
     frozen_manifest: dict[str, Any]
     rubric: dict[str, Any]
     dev_retrieval_summary: dict[str, Any] | None
+    phase8b_addendum: dict[str, Any] | None = None
 
 
 def compute_sha256(path: Path) -> str:
@@ -213,6 +262,10 @@ def load_dashboard_data(paths: Mapping[str, Path] | None = None) -> DashboardDat
     if p["dev_retrieval_summary"].is_file():
         dev_ret = _read_json(p["dev_retrieval_summary"], "phase3d_dev_retrieval_summary.json")
 
+    addendum = None
+    if p["phase8b_addendum"].is_file():
+        addendum = _read_json(p["phase8b_addendum"], "phase8b_statistical_addendum.json")
+
     by_example: dict[str, dict[str, dict[str, Any]]] = {}
     by_key: dict[str, dict[str, Any]] = {}
     for rec in records:
@@ -239,6 +292,7 @@ def load_dashboard_data(paths: Mapping[str, Path] | None = None) -> DashboardDat
         frozen_manifest=frozen_manifest,
         rubric=rubric,
         dev_retrieval_summary=dev_ret,
+        phase8b_addendum=addendum,
     )
 
 
@@ -322,25 +376,26 @@ def verify_artifact_integrity(
     rows: list[dict[str, Any]] = []
     for key, target_sha in exp.items():
         fpath = p[key]
+        rel = to_repo_relative_path(fpath)
         if not fpath.is_file():
             rows.append(
                 {
-                    "artifact": fpath.name,
-                    "path": str(fpath),
-                    "expected_sha256": target_sha,
-                    "actual_sha256": "MISSING",
-                    "status": "MISSING",
+                    "Artifact": fpath.name,
+                    "Repository Path": rel,
+                    "Expected SHA-256": target_sha,
+                    "Actual SHA-256": "MISSING",
+                    "Status": "MISSING",
                 }
             )
             continue
         actual = compute_sha256(fpath)
         rows.append(
             {
-                "artifact": fpath.name,
-                "path": str(fpath),
-                "expected_sha256": target_sha,
-                "actual_sha256": actual,
-                "status": "VERIFIED" if actual == target_sha else "MISMATCH",
+                "Artifact": fpath.name,
+                "Repository Path": rel,
+                "Expected SHA-256": target_sha,
+                "Actual SHA-256": actual,
+                "Status": "VERIFIED" if actual == target_sha else "MISMATCH",
             }
         )
     return rows

@@ -9,20 +9,20 @@ import plotly.graph_objects as go
 
 # Colorblind-safe scientific palette (Okabe–Ito inspired, restrained saturation)
 CONFIG_COLORS: dict[str, str] = {
-    "C1_conventional_rag": "#64748B",           # Slate
-    "C2_prompt_abstention_rag": "#D97706",      # Amber
-    "C3_trustrag_full": "#0F766E",              # Deep Teal (Primary TrustRAG)
-    "C4_no_evidence_sufficiency": "#2563EB",    # Royal Blue
-    "C5_no_claim_verification": "#9333EA",      # Violet
-    "C6_no_contradiction_detection": "#DC2626", # Crimson
+    "C1_conventional_rag": "#64748B",            # Slate
+    "C2_prompt_abstention_rag": "#D97706",       # Amber
+    "C3_trustrag_full": "#0F766E",               # Deep Teal (Primary TrustRAG)
+    "C4_no_evidence_sufficiency": "#2563EB",     # Royal Blue
+    "C5_no_claim_verification": "#9333EA",       # Violet
+    "C6_no_contradiction_detection": "#DC2626",  # Crimson
 }
 
 STATUS_STYLE: dict[str, tuple[str, str, str]] = {
-    # status: (bg_hex, text_hex, short_label)
-    "ANSWER": ("#DCFCE7", "#166534", "ANSWER"),
-    "ANSWER_WITH_CAUTION": ("#FEF3C7", "#92400E", "CAUTION"),
-    "REFUSE_INSUFFICIENT_EVIDENCE": ("#E0E7FF", "#3730A3", "REFUSE · INSUFF."),
-    "REFUSE_CONFLICTING_SOURCES": ("#FEE2E2", "#991B1B", "REFUSE · CONFLICT"),
+    # status: (bg_hex, text_hex, readable_label)
+    "ANSWER": ("#DCFCE7", "#166534", "Answer"),
+    "ANSWER_WITH_CAUTION": ("#FEF3C7", "#92400E", "Answer (Caution)"),
+    "REFUSE_INSUFFICIENT_EVIDENCE": ("#E0E7FF", "#3730A3", "Refuse · Insufficient"),
+    "REFUSE_CONFLICTING_SOURCES": ("#FEE2E2", "#991B1B", "Refuse · Conflict"),
 }
 
 CONDITION_COLORS: dict[str, str] = {
@@ -30,6 +30,12 @@ CONDITION_COLORS: dict[str, str] = {
     "partial": "#D97706",
     "missing": "#6366F1",
     "contradictory": "#DC2626",
+}
+
+PLOTLY_CONFIG: dict[str, Any] = {
+    "displaylogo": False,
+    "responsive": True,
+    "modeBarButtonsToRemove": ["lasso2d", "select2d", "autoScale2d"],
 }
 
 RESEARCH_CSS = """
@@ -43,23 +49,37 @@ RESEARCH_CSS = """
   .stApp {
     background-color: #F8FAFC;
   }
+  .block-container {
+    padding-top: 1.5rem;
+    padding-bottom: 2.5rem;
+    max-width: 1320px;
+  }
   section[data-testid="stSidebar"] {
     background-color: #FFFFFF;
     border-right: 1px solid #E2E8F0;
   }
+  section[data-testid="stSidebar"] div[role="radiogroup"] label {
+    padding: 0.34rem 0.5rem;
+    border-radius: 7px;
+    margin-bottom: 0.12rem;
+    font-size: 0.88rem;
+  }
+  section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+    background-color: #F1F5F9;
+  }
   .tr-hero {
     background: linear-gradient(135deg, #0F172A 0%, #134E4A 100%);
     color: #F8FAFC;
-    padding: 1.5rem 1.75rem;
+    padding: 1.45rem 1.75rem;
     border-radius: 12px;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.05rem;
     border: 1px solid #1E293B;
   }
   .tr-hero h1 {
     color: #FFFFFF !important;
     font-size: 1.55rem !important;
     font-weight: 700 !important;
-    margin: 0 0 0.4rem 0 !important;
+    margin: 0 0 0.38rem 0 !important;
     line-height: 1.25 !important;
   }
   .tr-hero p {
@@ -72,36 +92,42 @@ RESEARCH_CSS = """
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
     border-radius: 10px;
-    padding: 0.95rem 1.1rem;
+    padding: 0.9rem 1.05rem;
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-    height: 100%;
+    min-height: 108px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
   .tr-kpi-label {
-    font-size: 0.72rem;
+    font-size: 0.70rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.055em;
     color: #64748B;
     margin-bottom: 0.25rem;
+    line-height: 1.25;
   }
   .tr-kpi-val {
-    font-size: 1.45rem;
+    font-size: 1.28rem;
     font-weight: 700;
     color: #0F172A;
     font-family: 'IBM Plex Mono', monospace;
-    line-height: 1.2;
+    line-height: 1.25;
+    word-break: normal;
   }
   .tr-kpi-sub {
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     color: #475569;
-    margin-top: 0.2rem;
+    margin-top: 0.25rem;
+    line-height: 1.3;
   }
   .tr-card {
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
     border-radius: 10px;
     padding: 1rem 1.15rem;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.85rem;
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
   }
   .tr-card-title {
@@ -118,6 +144,7 @@ RESEARCH_CSS = """
     padding: 0.65rem 0.95rem;
     border-radius: 6px;
     font-size: 0.84rem;
+    line-height: 1.45;
     margin-bottom: 1rem;
   }
   .tr-banner-info {
@@ -128,34 +155,79 @@ RESEARCH_CSS = """
     padding: 0.65rem 0.95rem;
     border-radius: 6px;
     font-size: 0.84rem;
+    line-height: 1.45;
     margin-bottom: 1rem;
   }
   .tr-badge {
     display: inline-block;
-    padding: 0.16rem 0.55rem;
+    padding: 0.17rem 0.55rem;
     border-radius: 999px;
-    font-size: 0.71rem;
+    font-size: 0.72rem;
     font-weight: 600;
-    letter-spacing: 0.03em;
-    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
   }
   .tr-mono {
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.82rem;
+    font-size: 0.81rem;
   }
   .tr-passage {
     background: #F8FAFC;
     border: 1px solid #E2E8F0;
     border-radius: 8px;
-    padding: 0.7rem 0.9rem;
-    margin-bottom: 0.5rem;
-    font-size: 0.88rem;
+    padding: 0.72rem 0.92rem;
+    margin-bottom: 0.55rem;
+    font-size: 0.87rem;
     line-height: 1.48;
   }
   .tr-small-note {
     font-size: 0.78rem;
     color: #64748B;
     margin-top: 0.35rem;
+    line-height: 1.4;
+  }
+  .tr-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.85rem 0.6rem;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    margin-bottom: 0.95rem;
+    justify-content: center;
+  }
+  .tr-flow-node {
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-top: 3px solid #0F766E;
+    border-radius: 8px;
+    padding: 0.52rem 0.72rem;
+    min-width: 122px;
+    text-align: center;
+    font-size: 0.76rem;
+    line-height: 1.3;
+  }
+  .tr-flow-node strong {
+    display: block;
+    color: #0F172A;
+    font-size: 0.79rem;
+    margin-bottom: 0.14rem;
+  }
+  .tr-flow-node span {
+    color: #475569;
+    font-size: 0.70rem;
+  }
+  .tr-flow-node.node-slate { border-top-color: #64748B; }
+  .tr-flow-node.node-blue { border-top-color: #2563EB; }
+  .tr-flow-node.node-amber { border-top-color: #D97706; }
+  .tr-flow-node.node-red { border-top-color: #DC2626; }
+  .tr-flow-arrow {
+    color: #94A3B8;
+    font-weight: 700;
+    font-size: 0.95rem;
+    user-select: none;
   }
 </style>
 """
@@ -163,7 +235,10 @@ RESEARCH_CSS = """
 
 def status_badge_html(status: str) -> str:
     bg, fg, label = STATUS_STYLE.get(status, ("#F1F5F9", "#334155", status))
-    return f'<span class="tr-badge" style="background:{bg};color:{fg};">{html.escape(label)}</span>'
+    return (
+        f'<span class="tr-badge" title="Raw status: {html.escape(status)}" '
+        f'style="background:{bg};color:{fg};">{html.escape(label)}</span>'
+    )
 
 
 def kpi_card_html(label: str, value: str, subtitle: str = "") -> str:
@@ -177,39 +252,75 @@ def kpi_card_html(label: str, value: str, subtitle: str = "") -> str:
     )
 
 
+def architecture_diagram_html() -> str:
+    """Responsive HTML flow diagram mirroring the actual TrustRAG controlled pipeline."""
+    return (
+        '<div class="tr-flow" role="img" aria-label="TrustRAG Pipeline Architecture Diagram">'
+        '<div class="tr-flow-node node-slate"><strong>1. Input Isolation</strong><span>Drop labels · opaque IDs<br>[c1], [c2], [c3]</span></div>'
+        '<div class="tr-flow-arrow">→</div>'
+        '<div class="tr-flow-node node-blue"><strong>2. Pre-Gen & Conflict</strong><span>Soft sufficiency (norm)<br>Bidirectional NLI (min)</span></div>'
+        '<div class="tr-flow-arrow">→</div>'
+        '<div class="tr-flow-node"><strong>3. Shared Generator</strong><span>Qwen2.5-1.5B FP16<br>temp=0.0 · seed=42</span></div>'
+        '<div class="tr-flow-arrow">→</div>'
+        '<div class="tr-flow-node node-amber"><strong>4. Claim & Citations</strong><span>Atomic claim NLI<br>Citation entailment</span></div>'
+        '<div class="tr-flow-arrow">→</div>'
+        '<div class="tr-flow-node node-red"><strong>5. Risk & Temp.</strong><span>0.25/0.35/0.25/0.15<br>Override 0.55 · T scale</span></div>'
+        '<div class="tr-flow-arrow">→</div>'
+        '<div class="tr-flow-node"><strong>6. Tiered Decision</strong><span>Answer / Caution /<br>Refuse (thr = 0.30)</span></div>'
+        '</div>'
+    )
+
+
 def apply_research_theme(
     fig: go.Figure,
     *,
     title: str | None = None,
-    height: int = 380,
+    height: int = 390,
     yaxis_title: str | None = None,
     xaxis_title: str | None = None,
+    show_legend: bool = True,
+    bottom_margin: int = 78,
 ) -> go.Figure:
-    """Apply clean, consistent publication-style Plotly styling."""
+    """Apply clean, overlap-free Plotly layout (title top-left, legend below chart)."""
     layout_kwargs: dict[str, Any] = {
         "template": "plotly_white",
+        "autosize": True,
         "height": height,
-        "margin": {"l": 50, "r": 24, "t": 46 if title else 24, "b": 48},
+        "margin": {
+            "l": 56,
+            "r": 24,
+            "t": 62 if title else 28,
+            "b": bottom_margin if show_legend else 52,
+        },
         "font": {"family": "Inter, -apple-system, Segoe UI, sans-serif", "size": 12, "color": "#0F172A"},
         "paper_bgcolor": "#FFFFFF",
         "plot_bgcolor": "#FFFFFF",
+        "showlegend": show_legend,
         "legend": {
             "orientation": "h",
-            "yanchor": "bottom",
-            "y": 1.02,
-            "xanchor": "right",
-            "x": 1.0,
+            "yanchor": "top",
+            "y": -0.22,
+            "xanchor": "center",
+            "x": 0.5,
             "font": {"size": 11},
+            "bgcolor": "rgba(255,255,255,0)",
         },
         "hoverlabel": {"bgcolor": "#0F172A", "font": {"color": "#FFFFFF", "size": 12}},
     }
     if title:
-        layout_kwargs["title"] = {"text": title, "font": {"size": 14, "color": "#0F172A"}, "x": 0.01}
+        layout_kwargs["title"] = {
+            "text": title,
+            "font": {"size": 13.5, "color": "#0F172A"},
+            "x": 0.0,
+            "xanchor": "left",
+            "y": 0.96,
+            "yanchor": "top",
+        }
     if xaxis_title:
         layout_kwargs["xaxis_title"] = xaxis_title
     if yaxis_title:
         layout_kwargs["yaxis_title"] = yaxis_title
     fig.update_layout(**layout_kwargs)
-    fig.update_xaxes(showgrid=False, linecolor="#CBD5E1", zerolinecolor="#E2E8F0")
-    fig.update_yaxes(gridcolor="#F1F5F9", linecolor="#CBD5E1", zerolinecolor="#CBD5E1")
+    fig.update_xaxes(showgrid=False, linecolor="#CBD5E1", zerolinecolor="#E2E8F0", automargin=True)
+    fig.update_yaxes(gridcolor="#F1F5F9", linecolor="#CBD5E1", zerolinecolor="#CBD5E1", automargin=True)
     return fig

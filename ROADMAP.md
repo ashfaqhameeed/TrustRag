@@ -330,7 +330,12 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 - [x] **Automated tests & live smoke check (`tests/unit/test_dashboard.py`):** Loader, missing-file handling, filter/metric parity vs. `phase7_metrics_summary.json`, SHA-256 verification, CSV export, headless `AppTest` rendering all `8` pages with `0` exceptions, and live local Streamlit HTTP probe (`/_stcore/health` & `/`).
 - [ ] **Remaining optional future work:** Human verification of QA proxy labels & 30 failure cases; separate end-to-end/adaptive retrieval benchmark track.
 
-**Exit criteria:** Met — 8-page dashboard validated, all `41` protected hashes unchanged, lint/pytest clean, committed locally. **Not pushed to GitHub.**
+**Completed Phase 8B Visual Refinement & Scientific Presentation Audit (2026-12-26):**
+- [x] **Layout & UX polish (`ui/theme.py`, `ui/views.py`, `ui/app.py`):** Overlap-free Plotly margins (title top-left, legend below chart, `displaylogo=False`), standardized KPI card heights (`min-height: 108px`), readable decision status badges, readable table column headers, repo-relative POSIX paths in SHA-256 verification table, plain-language Overview intro, responsive HTML architecture flow diagram, curated Playground demo presets (all 4 conditions, successes & failures), paired source (`p1–p3`) ↔ opaque (`c1–c3`) ID labels, and clarified Ollama status-check-only mode.
+- [x] **Scientific NLI & statistical corrections (non-destructive addendum `experiments/artifacts/phase8b_statistical_addendum.{json,md}`):** Replaced stacked claim NLI chart with **grouped independent cross-passage maxima** (resolving `T001_contradictory`: `0.9971` from `p2` + `0.9858` from `p1`, `is_conflicted=True`), added conflict-override callout, distinguished conflict-detector signal vs. `REFUSE_CONFLICTING_SOURCES` status, computed **tie-aware expected risk–coverage curves** (`C1` `AURC=0.7550` vs. order-biased `0.7359`; `C2` `AURC=0.7372` vs. `0.7256`; `C5` `0.5588`; `C6` `0.6165`), explicitly reported **`C3` held-out Brier worsened `0.2102 → 0.2406` while ECE slightly improved `0.2949 → 0.2857`**, and softened universal language to setting-scoped conclusions.
+- [x] **Publication readiness:** Verified both arXiv citations directly on `arxiv.org` (removed unverified venue tag), added lightweight offline `ui/requirements-dashboard.txt`, expanded `tests/unit/test_dashboard.py`, verified all `41` protected hashes untouched.
+
+**Exit criteria:** Met — refined 8-page dashboard validated, all `41` protected hashes unchanged, lint/pytest clean, committed locally. **Not pushed to GitHub.**
 
 ---
 

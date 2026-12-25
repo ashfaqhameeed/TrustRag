@@ -1,0 +1,7 @@
+# Lightweight offline-only dependencies for the TrustRAG Research Dashboard.
+# Does NOT install PyTorch, Transformers, FAISS, Ollama, or download any model weights.
+streamlit>=1.38,<2.0
+plotly>=5.22,<7.0
+pandas>=2.2,<4.0
+numpy>=1.26,<3.0
+httpx>=0.27

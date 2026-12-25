@@ -1,11 +1,13 @@
 # TrustRAG: A Controlled Evaluation of Evidence Verification and Uncertainty-Aware Abstention in Retrieval-Augmented Generation
 
-> **Status:** Phase 1–8 complete. Interactive 8-page offline-first Streamlit + Plotly research dashboard built in [ui/app.py](ui/app.py) over the genuine **`1,200`** Phase 7 Tesla T4 evaluations (`phase7_final_experimental_report.md`). All `41` protected artifact/benchmark hashes preserved; metrics remain exploratory (`human_verified: false`, `confirmatory: false`, automated rubric proxies).
+> **Status:** Phase 1–8B complete. Refined, publication-ready 8-page offline-first Streamlit + Plotly research dashboard built in [ui/app.py](ui/app.py) over the genuine **`1,200`** Phase 7 Tesla T4 evaluations (`phase7_final_experimental_report.md` + `phase8b_statistical_addendum.md`). All `41` protected artifact/benchmark hashes preserved; metrics remain exploratory (`human_verified: false`, `confirmatory: false`, automated rubric proxies).
 
 ### Launch the Research Dashboard (Offline · No GPU or API Keys Required)
 
 ```powershell
 cd D:\TrustRAG
+# Lightweight dashboard-only install (optional if venv already exists; zero model downloads):
+pip install -r ui\requirements-dashboard.txt
 D:\TrustRAG\venv\Scripts\streamlit.exe run ui\app.py
 ```
 
@@ -21,8 +23,8 @@ TrustRAG is a modular, research-oriented, local-first framework for the **contro
 
 ## Related Research
 
-- Setiawan, Y. A. (2026). *Prompt-Based Abstention Fails Under Misleading Context: A Controlled Study of Small Frozen RAG Models.* arXiv:2608.22228 ([HTML](https://arxiv.org/html/2608.22228)) — AACL-IJCNLP 2026. Introduces GRAB-RAG (paired supportive, degraded, missing, and misleading contexts) and demonstrates that small frozen models (3.8B–8B) often abstain on missing evidence yet fail to abstain under misleading context, frequently echoing planted incorrect entities.
-- Chen, S., Hua, P., & Xiao, Y. (2026). *Relevance Is Not Sufficient Evidence: Detecting Evidence Gaps Before Generation in RAG.* arXiv:2609.37469 ([PDF](https://arxiv.org/pdf/2609.37469)). Introduces RINSE, a local pre-generation evidence-sufficiency scoring approach combining question-aspect coverage, answer-span presence, and collective passage sufficiency checks.
+- Setiawan, Yohanes Andre. *Prompt-Based Abstention Fails Under Misleading Context: A Controlled Study of Small Frozen RAG Models.* `arXiv:2608.22228` ([ABS](https://arxiv.org/abs/2608.22228), `cs.IR`). Introduces GRAB-RAG (paired supportive, degraded, missing, and misleading contexts) and shows that small frozen models (3.8B–8B) often abstain on missing evidence yet answer 41.6% of misleading questions (with 63% echoing the planted wrong entity).
+- Chen, Suting, Hua, Peichun, & Xiao, Yunming. *Relevance Is Not Sufficient Evidence: Detecting Evidence Gaps Before Generation in RAG.* `arXiv:2609.37469` ([ABS](https://arxiv.org/abs/2609.37469)). Introduces RINSE, a local pre-generation evidence-sufficiency scoring approach combining question-aspect coverage, answer-span presence, and collective passage sufficiency checks.
 
 See [RESEARCH_DESIGN.md](RESEARCH_DESIGN.md) for verified summaries, design alignment, differences, and non-novelty disclosures.
 

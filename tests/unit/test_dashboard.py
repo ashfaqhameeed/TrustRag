@@ -71,13 +71,45 @@ def test_dashboard_filters_and_metric_consistency_match_phase7_summary() -> None
 def test_dashboard_provenance_hashes_and_csv_export() -> None:
     checks = verify_artifact_integrity()
     assert len(checks) == 5
-    assert all(row["status"] == "VERIFIED" for row in checks), checks
+    assert all(row["Status"] == "VERIFIED" for row in checks), checks
+    # Must expose clean repo-relative POSIX paths (no Windows absolute drive prefix)
+    assert all(":\\" not in row["Repository Path"] and not row["Repository Path"].startswith("/") for row in checks)
 
     data = load_dashboard_data()
     csv_bytes = dataframe_to_csv_bytes(data.comparison_df)
     text = csv_bytes.decode("utf-8")
     assert "C3_trustrag_full" in text
     assert "C6_no_contradiction_detection" in text
+
+
+def test_phase8b_addendum_tie_handling_and_nli_honesty() -> None:
+    data = load_dashboard_data()
+    assert data.phase8b_addendum is not None
+    tie_rc = data.phase8b_addendum["tie_aware_risk_coverage"]
+    assert tie_rc["C1_conventional_rag"]["aurc_tie_aware"] == pytest.approx(0.7550, abs=1e-4)
+    assert tie_rc["C2_prompt_abstention_rag"]["aurc_tie_aware"] == pytest.approx(0.7372, abs=1e-4)
+    # C1 constant risk must be flat 0.755 across coverage (no insertion-order dip to 0.0)
+    assert tie_rc["C1_conventional_rag"]["risks"][0] == pytest.approx(0.7550, abs=1e-4)
+
+    cal_c3 = data.phase8b_addendum["pre_vs_post_calibration"]["C3_trustrag_full"]
+    assert cal_c3["raw_brier"] == pytest.approx(0.2102, abs=1e-4)
+    assert cal_c3["cal_brier"] == pytest.approx(0.2406, abs=1e-4)
+    assert cal_c3["raw_ece"] == pytest.approx(0.2949, abs=1e-4)
+    assert cal_c3["cal_ece"] == pytest.approx(0.2857, abs=1e-4)
+
+    # T001_contradictory independent cross-passage NLI maxima sum > 1.0
+    t001 = data.by_key["C3_trustrag_full::T001_contradictory"]
+    cv0 = t001["claim_verifications"][0]
+    assert cv0["is_conflicted"] is True
+    assert cv0["entailment_prob"] + cv0["contradiction_prob"] > 1.0
+
+    # Views must NEVER stack independent aggregated NLI scores or use absolute overclaims
+    views_src = (REPO_ROOT / "ui/views.py").read_text(encoding="utf-8")
+    assert 'barmode="stack"' not in views_src
+    assert 'barmode="group"' in views_src
+    assert "strongly essential" not in views_src.lower()
+    assert "0.2102" in views_src and "0.2406" in views_src
+    assert "ui/requirements-dashboard.txt" in views_src
 
 
 def test_streamlit_all_8_pages_render_without_exceptions() -> None:
