@@ -266,16 +266,25 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 
 ---
 
-## Phase 6 — Pilot Benchmark & Full TrustRAG Orchestration
-**Goal:** Validate actual hardware feasibility, latency, RAM, and output quality on a dev-set pilot **before** running the 1,200-evaluation test suite.
+## Phase 6 — Pilot Benchmark, Hardening & Full TrustRAG Orchestration (Phase 6A Complete — GPU Execution Pending Approval)
+**Goal:** Harden the held-out test benchmark without inspecting test model outputs, wire the frozen Phase 5E policy into a resumable 1,200-run controlled evaluation harness, prepare statistical analysis (paired cluster bootstrap CIs + matched-coverage), and validate on a dev-only pilot **before** running the 1,200-evaluation test suite.
 
-**Tasks:**
-1. Implement `src/trustrag/pipeline.py` supporting both **fixed-context ablation mode** (Configs 1–6, identical supplied evidence) and **adaptive retrieval mode** (`adaptive.py`, separate evaluation track).
-2. Implement checkpointing & resumption per `(config_id, example_id)` with atomic JSONL writes.
-3. Execute [docs/pilot_plan.md](docs/pilot_plan.md) on a **dev-set subset** (never test set): measure stage-by-stage latency, peak RAM, cache footprint, interrupt/resume correctness, and qualitative output quality.
-4. Decide **Proceed locally** vs. **Adjust parameters/models** vs. **Run heavy batches on optional Google Colab**.
+**Completed Phase 6A Work (2026-12-25):**
+- [x] **Hardened held-out test benchmark (`scripts/create_test_benchmark_v1_1_hardened.py`):** Preserved original `paired_test_200.jsonl` untouched (`SHA-256: 015d14de...`); created `data/benchmarks/test/paired_test_200_v1_1_hardened.jsonl` (`SHA-256: 4f6bfa7a...`), `test_v1_1_changelog.json`, `test_v1_1_validation.json`, and `test_v1_1_review_report.md` (`ai_reviewed_pending_human_approval`, `human_verified: false`).
+  - Eliminated **`35 → 0`** gold-answer/synonym leaks in `partial`/`missing`.
+  - Closed lexical-overlap shortcut (**`0.554 → 0.050`** spread across conditions: `0.904 / 0.897 / 0.890 / 0.854`; word ratio `1.093`).
+  - Refined 4 questions (`T043`, `T044`, `T045`, `T047`), made `22` `conflict` passages internally coherent (e.g., `T049` Newcomen bug), verified `8/50` questions via web search (remaining `42/50` flagged `pending_live_url_verification`), zero dev–test leakage, zero artificial cues.
+- [x] **Frozen-policy `C1`–`C6` controlled runner (`src/trustrag/evaluation/controlled_runner.py`, `scripts/run_controlled_eval.py`):** Loads `experiments/configs/phase5e_frozen_exploratory_policy.json` + `configs/frozen_policy_phase5e.yaml` with **each ablation's independently fitted temperature** (`C3=0.371535`, `C4=0.630957`, `C5=0.630957`, `C6=3.162278`), leaves `C1`/`C2` baselines untouched, forces `adaptive_retrieval.enabled=False` / `fixed_context`, attaches gold labels strictly post-inference, enforces atomic resumable JSONL checkpointing (`JSONLCheckpointStore`), `.meta.json` fingerprint checks, `.failures.jsonl` isolation, mock guard, and pilot test-split guard.
+- [x] **Statistical & matched-coverage analysis (`src/trustrag/evaluation/study_analysis.py`):** `exact_match`, `token_f1`, `compute_auroc`, `paired_group_bootstrap_ci`, `paired_group_diff_bootstrap_ci` (`base_question_id`, `n=10,000`), `compare_at_matched_coverage`, `summarize_config_records`, and strict `assert_no_mock_records`.
+- [x] **Colab notebooks & contract checks:** Added [notebooks/TrustRAG_Phase6_Pilot_Colab.ipynb](notebooks/TrustRAG_Phase6_Pilot_Colab.ipynb) (dev-only `8×6=48` pilot + resume verification, zero `paired_test_200` refs) and [notebooks/TrustRAG_Phase7_Final_Colab.ipynb](notebooks/TrustRAG_Phase7_Final_Colab.ipynb) (`1,200`-run runner with `USER_APPROVED_FINAL_TEST_RUN = False` safety gate & SHA-256 checks). Both registered in `tests/unit/test_notebook_contracts.py`.
+- [x] **Regression tests & protected hashes:** Added `tests/unit/test_phase6a_prep.py` verifying all `35` historical/Phase 5D/5E/benchmark SHA-256 hashes, hardened benchmark integrity, frozen per-ablation `T` loading, checkpoint/resume recovery, bootstrap CIs, matched coverage, and notebook safety guards.
 
-**Exit criteria:** Logged pilot report with measured CPU/RAM/latency numbers and explicit go/adjust decision before full test run.
+**Pending Before Phase 7 Execution:**
+- [ ] Human spot-check & approval of `data/benchmarks/test/paired_test_200_v1_1_hardened.jsonl` (especially `T043`, `T044`, `T045`, `T047`, and `42` textbook questions flagged `pending_live_url_verification`).
+- [ ] Execute [notebooks/TrustRAG_Phase6_Pilot_Colab.ipynb](notebooks/TrustRAG_Phase6_Pilot_Colab.ipynb) on Colab T4 (dev-only, verifies speed/VRAM/resume before full study).
+- [ ] Only after explicit approval, flip `USER_APPROVED_FINAL_TEST_RUN = True` in [notebooks/TrustRAG_Phase7_Final_Colab.ipynb](notebooks/TrustRAG_Phase7_Final_Colab.ipynb).
+
+**Exit criteria:** Phase 6A local prep complete & committed. **Stopped before GPU execution and final test-benchmark approval.**
 
 ---
 

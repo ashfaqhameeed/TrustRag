@@ -1,6 +1,6 @@
 # TrustRAG: A Controlled Evaluation of Evidence Verification and Uncertainty-Aware Abstention in Retrieval-Augmented Generation
 
-> **Status:** Phase 1–5E complete. Exploratory uncertainty policy frozen (`configs/frozen_policy_phase5e.yaml`, `min` + `conflict_override` `0.55` + `temperature` `T=0.3715`, `abs_thr=0.30`, weights `0.25/0.35/0.25/0.15`; `human_verified: false`) with exact offline-to-live parity (`max_diff < 5e-7`, `0` mismatches). Historical configs and all `24` protected hashes preserved. Stopped before Phase 6 benchmark hardening & GPU execution.
+> **Status:** Phase 1–6A complete. Hardened held-out test benchmark `data/benchmarks/test/paired_test_200_v1_1_hardened.jsonl` prepared (`0` leaks, `0.050` overlap spread, `ai_reviewed_pending_human_approval`, `human_verified: false`; original `paired_test_200.jsonl` preserved). Frozen exploratory Phase 5E policy integrated into resumable `C1`–`C6` controlled evaluation runner, paired cluster bootstrap CIs, matched-coverage comparisons, dev-only pilot notebook, and gated Phase 7 final notebook. All `35` historical/frozen artifact hashes preserved. Stopped before GPU execution & human benchmark approval.
 
 TrustRAG is a modular, research-oriented, local-first framework for the **controlled empirical evaluation** of evidence verification, contradiction detection, and uncertainty-aware abstention in Retrieval-Augmented Generation (RAG).
 
@@ -64,7 +64,9 @@ TrustRAG/
 │   ├── TrustRAG_Phase4B_Colab.ipynb # Phase 4B T4 notebook (sequential 3-model NLI comparison, dev v1.1)
 │   ├── TrustRAG_Phase4C_Colab.ipynb # Phase 4C T4 notebook (citations, sufficiency & C1-C6, dev v1.1)
 │   ├── TrustRAG_Phase5_Colab.ipynb  # Phase 5 T4 notebook (unmasked 64-case dev v1.1 feature collection)
-│   └── TrustRAG_Phase5B_Colab.ipynb # Phase 5B T4 notebook (192 dev v1.2 regeneration runs)
+│   ├── TrustRAG_Phase5B_Colab.ipynb # Phase 5B T4 notebook (192 dev v1.2 regeneration runs)
+│   ├── TrustRAG_Phase6_Pilot_Colab.ipynb # Phase 6 dev-only pilot notebook (48 runs, test split forbidden)
+│   └── TrustRAG_Phase7_Final_Colab.ipynb # Phase 7 final 1,200-run notebook (approval-gated, NOT executed)
 ├── scripts/                         # Session env & Colab ZIP export helpers
 ├── src/trustrag/                    # Modular Python package (scaffolding)
 ├── tests/                           # Unit & integration tests (mock LLM allowed here only)

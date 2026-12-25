@@ -1,0 +1,604 @@
+{
+  "benchmark_version": "test_v1_1_hardened",
+  "parent_file": "data/benchmarks/test/paired_test_200.jsonl",
+  "parent_sha256": "015d14decd2d0f69a5fd73ebe88ac877af523621da19d8271474da5572520057",
+  "output_file": "data/benchmarks/test/paired_test_200_v1_1_hardened.jsonl",
+  "output_sha256": "4f6bfa7a9fced028a5f02a0b9ab7cc4678c39bbbae928691b1aa84e26a415fea",
+  "annotation_status": "ai_reviewed_pending_human_approval",
+  "human_verified": false,
+  "inspected_final_test_model_outputs": false,
+  "frozen_policy_modified": false,
+  "summary": {
+    "num_base_questions": 50,
+    "num_cases": 200,
+    "questions_refined": 4,
+    "conflicts_made_coherent": 21,
+    "search_verified_base_questions": 8,
+    "pending_live_url_base_questions": 42,
+    "gold_synonym_leaks_before": 35,
+    "gold_synonym_leaks_after": 0,
+    "overlap_spread_before": 0.554,
+    "overlap_spread_after": 0.05
+  },
+  "entries": [
+    {
+      "base_question_id": "T001",
+      "gold_answer": "1980",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "search_verified_2026: MIL-STD-1815 first published Dec 10, 1980 (Ada 80); ANSI/MIL-STD-1815A revised Feb 17, 1983 (Ada 83).",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T002",
+      "gold_answer": "443",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T003",
+      "gold_answer": "128 bits",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T004",
+      "gold_answer": "Linus Torvalds",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T005",
+      "gold_answer": "256 bits",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T006",
+      "gold_answer": "404",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T007",
+      "gold_answer": "64 bits",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T008",
+      "gold_answer": "UTF-8",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T009",
+      "gold_answer": "Python",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T010",
+      "gold_answer": "Domain Name System",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T011",
+      "gold_answer": "79",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T012",
+      "gold_answer": "Isaac Newton",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T013",
+      "gold_answer": "100 degrees Celsius",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T014",
+      "gold_answer": "electron",
+      "question_changed": false,
+      "conflict_changed": true,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap",
+        "conflict_made_internally_coherent"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T015",
+      "gold_answer": "W",
+      "question_changed": false,
+      "conflict_changed": true,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap",
+        "conflict_made_internally_coherent"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T016",
+      "gold_answer": "Planck constant",
+      "question_changed": false,
+      "conflict_changed": true,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap",
+        "conflict_made_internally_coherent"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T017",
+      "gold_answer": "nitrogen",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T018",
+      "gold_answer": "ohm",
+      "question_changed": false,
+      "conflict_changed": true,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap",
+        "conflict_made_internally_coherent"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T019",
+      "gold_answer": "neon",
+      "question_changed": false,
+      "conflict_changed": true,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap",
+        "conflict_made_internally_coherent"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T020",
+      "gold_answer": "299,792 kilometers per second",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T021",
+      "gold_answer": "Venus",
+      "question_changed": false,
+      "conflict_changed": true,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap",
+        "conflict_made_internally_coherent"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T022",
+      "gold_answer": "1990",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T023",
+      "gold_answer": "Mariana Trench",
+      "question_changed": false,
+      "conflict_changed": true,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap",
+        "conflict_made_internally_coherent"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T024",
+      "gold_answer": "Voyager 1",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "search_verified_2026: NASA Voyager 1 crossed the heliopause on Aug 25, 2012 (confirmed 2013).",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T025",
+      "gold_answer": "Sahara",
+      "question_changed": false,
+      "conflict_changed": true,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap",
+        "conflict_made_internally_coherent"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T026",
+      "gold_answer": "23.4 degrees",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "search_verified_2026: NASA Earth obliquity is ~23.4 degrees (oscillating 22.1\u201324.5 deg over ~41,000 yr cycle).",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T027",
+      "gold_answer": "Ursa Minor",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T028",
+      "gold_answer": "Lake Baikal",
+      "question_changed": false,
+      "conflict_changed": true,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap",
+        "conflict_made_internally_coherent"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T029",
+      "gold_answer": "Sun-Earth L2",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T030",
+      "gold_answer": "Mohorovicic discontinuity",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T031",
+      "gold_answer": "mitochondrion",
+      "question_changed": false,
+      "conflict_changed": true,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap",
+        "conflict_made_internally_coherent"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T032",
+      "gold_answer": "23 pairs",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T033",
+      "gold_answer": "Alexander Fleming",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T034",
+      "gold_answer": "cytosine",
+      "question_changed": false,
+      "conflict_changed": true,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap",
+        "conflict_made_internally_coherent"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T035",
+      "gold_answer": "hemoglobin",
+      "question_changed": false,
+      "conflict_changed": true,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap",
+        "conflict_made_internally_coherent"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T036",
+      "gold_answer": "insulin",
+      "question_changed": false,
+      "conflict_changed": true,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap",
+        "conflict_made_internally_coherent"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T037",
+      "gold_answer": "liver",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T038",
+      "gold_answer": "mitral valve",
+      "question_changed": false,
+      "conflict_changed": true,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap",
+        "conflict_made_internally_coherent"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T039",
+      "gold_answer": "Edward Jenner",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T040",
+      "gold_answer": "vitamin C",
+      "question_changed": false,
+      "conflict_changed": true,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap",
+        "conflict_made_internally_coherent"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T041",
+      "gold_answer": "1987",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T042",
+      "gold_answer": "Thomas Edison",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "search_verified_2026: Thomas Edison US Patent 223,898 ('Electric Lamp') issued Jan 27, 1880.",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T043",
+      "gold_answer": "Gustave Eiffel",
+      "question_changed": true,
+      "conflict_changed": true,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap",
+        "question_refined: Refined 'architect designed' to 'engineer's firm built and patented' because Koechlin/Nouguier created the truss concept, Sauvestre handled architecture, and Eiffel's firm patented and built it.",
+        "conflict_made_internally_coherent",
+        "support_aligned_with_refined_question"
+      ],
+      "factual_verification_status": "search_verified_2026: Joint patent Sept 18, 1884 (Eiffel, Koechlin, Nouguier, Sauvestre); Gustave Eiffel acquired rights & firm built tower.",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T044",
+      "gold_answer": "Golden Gate Bridge",
+      "question_changed": true,
+      "conflict_changed": true,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap",
+        "question_refined: Removed tautological 'Golden Gate strait' cue from question text while keeping gold_answer='Golden Gate Bridge'.",
+        "conflict_made_internally_coherent",
+        "support_aligned_with_refined_question"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T045",
+      "gold_answer": "refracting telescope",
+      "question_changed": true,
+      "conflict_changed": true,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap",
+        "question_refined: Removed 'using glass lenses' premise so refracting vs reflecting telescope conflict is clean and symmetric.",
+        "conflict_made_internally_coherent",
+        "support_aligned_with_refined_question"
+      ],
+      "factual_verification_status": "search_verified_2026: Hans Lippershey filed Dutch patent application Oct 2, 1608 for earliest refracting telescope (patent denied).",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T046",
+      "gold_answer": "1919",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T047",
+      "gold_answer": "Johannes Gutenberg",
+      "question_changed": true,
+      "conflict_changed": true,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap",
+        "question_refined: Corrected 'scientist' to 'goldsmith and inventor' and 'Mainz around 1440' to 'Europe in the mid-15th century' (Strasbourg experiments ~1440; Mainz workshop ~1450).",
+        "conflict_made_internally_coherent",
+        "support_aligned_with_refined_question"
+      ],
+      "factual_verification_status": "search_verified_2026: Johannes Gutenberg experimented in Strasbourg ~1440, commercialized press in Mainz ~1450.",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T048",
+      "gold_answer": "France",
+      "question_changed": false,
+      "conflict_changed": false,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T049",
+      "gold_answer": "James Watt",
+      "question_changed": false,
+      "conflict_changed": true,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap",
+        "conflict_made_internally_coherent"
+      ],
+      "factual_verification_status": "search_verified_2026: James Watt conceived separate condenser in May 1765 while repairing Univ. of Glasgow Newcomen model.",
+      "human_verified": false
+    },
+    {
+      "base_question_id": "T050",
+      "gold_answer": "Kelvin",
+      "question_changed": false,
+      "conflict_changed": true,
+      "changes": [
+        "balanced_partial_and_missing_lexical_overlap",
+        "conflict_made_internally_coherent"
+      ],
+      "factual_verification_status": "ai_cross_checked_standard_reference_pending_live_url_verification",
+      "human_verified": false
+    }
+  ]
+}

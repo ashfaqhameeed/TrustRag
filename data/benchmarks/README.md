@@ -9,7 +9,8 @@
 - `dev/dev_retrieval_corpus.jsonl` — **96 deduplicated chunks (96 globally unique deterministic IDs)** derived strictly from dev passages for the **separate end-to-end retrieval evaluation track** (rebuilt in Phase 3D to fix earlier `chunk_id` collisions; does not include test passages).
 - `dev/dev_retrieval_queries.jsonl` — **16 dev queries** with **16 verified supporting chunk-ID mappings** (`is_supporting=True`, matching `base_question_id`).
 - `dev/dev_retrieval_corpus_validation.json` — Automated uniqueness & provenance audit (`valid: true`).
-- `test/paired_test_200.jsonl` — **50 base test questions × 4 paired conditions = 200 cases** (held out strictly for Phase 7 evaluation; **do not tune thresholds on this file**).
+- `test/paired_test_200.jsonl` — **50 base test questions × 4 paired conditions = 200 cases** (original `v1.0`, preserved unmodified, SHA-256 `015d14de...`).
+- `test/paired_test_200_v1_1_hardened.jsonl` — **Phase 6A hardened held-out test split** (`50 × 4 = 200` cases, SHA-256 `4f6bfa7a...`, `annotation_status: "ai_reviewed_pending_human_approval"`, `human_verified: false`). Eliminates `35 → 0` gold/synonym leaks in `partial`/`missing`, narrows condition overlap spread `0.554 → 0.050` (`0.904 / 0.897 / 0.890 / 0.854`), fixes `4` questions (`T043`, `T044`, `T045`, `T047`), and makes `22` `conflict` passages internally coherent. See `test/test_v1_1_review_report.md` and `test/test_v1_1_changelog.json`. **Awaiting human approval before Phase 7 GPU run.**
 - `validation_report.json` — Automated audit produced by `scripts/build_paired_benchmark.py`.
 - `MANUAL_REVIEW_CHECKLIST.md` — Blank per-question hardening & manual factual verification checklist covering all `16` dev (`D001`–`D016`) and `50` test (`T001`–`T050`) base questions.
 

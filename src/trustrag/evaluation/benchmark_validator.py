@@ -264,6 +264,7 @@ def validate_paired_benchmarks(
         conflict_positions: Counter[int] = Counter()
         cue_hits: list[dict[str, str]] = []
         provisional_count = 0
+        ai_reviewed_count = 0
         reviewed_count = 0
 
         for ex in items:
@@ -276,6 +277,8 @@ def validate_paired_benchmarks(
             status = ex.cue_metadata.get("annotation_status")
             if status == "provisional_pending_manual_review":
                 provisional_count += 1
+            elif status == "ai_reviewed_pending_human_approval":
+                ai_reviewed_count += 1
             elif status == "manually_reviewed":
                 reviewed_count += 1
             else:
@@ -416,6 +419,7 @@ def validate_paired_benchmarks(
             "within_split_near_duplicates": near_dups,
             "annotation_status_counts": {
                 "provisional_pending_manual_review": provisional_count,
+                "ai_reviewed_pending_human_approval": ai_reviewed_count,
                 "manually_reviewed": reviewed_count,
             },
         }
