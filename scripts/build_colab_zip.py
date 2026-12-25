@@ -97,12 +97,40 @@ def _sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def _load_valid_embedded_build_info(repo_root: Path) -> dict[str, Any] | None:
+    """Return validated embedded ``build_info.json`` when present, else ``None``."""
+    info_path = repo_root / "build_info.json"
+    if not info_path.is_file():
+        return None
+    try:
+        data = json.loads(info_path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    if not isinstance(data, dict):
+        return None
+    if data.get("schema_version") != "trustrag_build_info_v1":
+        return None
+    commit = str(data.get("git_commit") or "").strip()
+    if not commit or commit == "unknown":
+        return None
+    return data
+
+
 def build_provenance_info(repo_root: Path) -> dict[str, Any]:
-    """Collect exact Git commit, source version, and key SHA-256 fingerprints."""
-    git_commit = "unknown"
-    git_commit_full = "unknown"
-    git_branch = "unknown"
-    git_dirty: bool | None = None
+    """Collect exact Git commit, source version, and key SHA-256 fingerprints.
+
+    When ``.git/`` is unavailable (e.g., inside an extracted Colab ZIP), reuses
+    validated embedded ``build_info.json`` provenance without falsely claiming a
+    newly verified clean Git checkout (``git_dirty=None``,
+    ``provenance_source="embedded_build_info_reexport"``).
+    """
+    fingerprints: dict[str, str] = {}
+    for rel in FINGERPRINT_REL_PATHS:
+        target = repo_root / rel
+        if target.is_file():
+            fingerprints[rel] = _sha256_file(target)
+
+    built_utc = datetime.now(timezone.utc).isoformat()
     try:
         git_commit = (
             subprocess.check_output(
@@ -140,24 +168,52 @@ def build_provenance_info(repo_root: Path) -> dict[str, Any]:
             .decode("utf-8")
             .strip()
         )
-        git_dirty = bool(dirty_out)
+        return {
+            "schema_version": "trustrag_build_info_v1",
+            "source_version": "phase6d_frozen_v1_2",
+            "provenance_source": "git_checkout",
+            "repackaged_from_build_info": False,
+            "built_utc": built_utc,
+            "git_commit": git_commit,
+            "git_commit_full": git_commit_full,
+            "git_branch": git_branch,
+            "git_dirty": bool(dirty_out),
+            "fingerprints_sha256": fingerprints,
+        }
     except Exception:
         pass
 
-    fingerprints: dict[str, str] = {}
-    for rel in FINGERPRINT_REL_PATHS:
-        target = repo_root / rel
-        if target.is_file():
-            fingerprints[rel] = _sha256_file(target)
+    prior = _load_valid_embedded_build_info(repo_root)
+    if prior is not None:
+        prior_fps = prior.get("fingerprints_sha256")
+        fps_match = isinstance(prior_fps, dict) and prior_fps == fingerprints
+        return {
+            "schema_version": "trustrag_build_info_v1",
+            "source_version": str(prior.get("source_version") or "phase6d_frozen_v1_2"),
+            "provenance_source": "embedded_build_info_reexport",
+            "repackaged_from_build_info": True,
+            "built_utc": built_utc,
+            "original_built_utc": prior.get("built_utc"),
+            "git_commit": str(prior["git_commit"]),
+            "git_commit_full": str(prior.get("git_commit_full") or "unknown"),
+            "git_branch": str(prior.get("git_branch") or "unknown"),
+            # Cannot verify working-tree cleanliness without .git/; never claim clean
+            "git_dirty": None,
+            "original_git_dirty": prior.get("git_dirty"),
+            "fingerprints_match_original_build": fps_match,
+            "fingerprints_sha256": fingerprints,
+        }
 
     return {
         "schema_version": "trustrag_build_info_v1",
         "source_version": "phase6d_frozen_v1_2",
-        "built_utc": datetime.now(timezone.utc).isoformat(),
-        "git_commit": git_commit,
-        "git_commit_full": git_commit_full,
-        "git_branch": git_branch,
-        "git_dirty": git_dirty,
+        "provenance_source": "unavailable",
+        "repackaged_from_build_info": False,
+        "built_utc": built_utc,
+        "git_commit": "unknown",
+        "git_commit_full": "unknown",
+        "git_branch": "unknown",
+        "git_dirty": None,
         "fingerprints_sha256": fingerprints,
     }
 

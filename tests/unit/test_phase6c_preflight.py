@@ -72,6 +72,59 @@ def test_build_colab_zip_embeds_build_info(tmp_path: Path) -> None:
     assert "data/benchmarks/test/paired_test_200_v1_1_hardened.jsonl" in info["fingerprints_sha256"]
 
 
+def test_build_colab_zip_local_git_and_portable_reexport_without_git(tmp_path: Path) -> None:
+    """Test both live Git export and re-export from an extracted Colab-like directory (no .git)."""
+    sys.path.insert(0, str(REPO_ROOT / "scripts"))
+    from build_colab_zip import build_colab_zip
+
+    # 1. Local Git export records live checkout provenance
+    first_zip = tmp_path / "first_export.zip"
+    build_colab_zip(REPO_ROOT, first_zip)
+    with zipfile.ZipFile(first_zip, "r") as zf:
+        first_info = json.loads(zf.read("TrustRAG/build_info.json").decode("utf-8"))
+    if (REPO_ROOT / ".git").exists():
+        assert first_info["provenance_source"] == "git_checkout"
+        assert first_info["repackaged_from_build_info"] is False
+    assert first_info["git_commit"] != "unknown"
+
+    # 2. Extract into isolated directory without .git and re-export
+    extracted_root = tmp_path / "extracted"
+    with zipfile.ZipFile(first_zip, "r") as zf:
+        zf.extractall(extracted_root)
+    sim_repo = extracted_root / "TrustRAG"
+    assert not (sim_repo / ".git").exists()
+    assert (sim_repo / "build_info.json").is_file()
+
+    reexport_zip = tmp_path / "reexport.zip"
+    _, included = build_colab_zip(sim_repo, reexport_zip)
+    assert "TrustRAG/build_info.json" in included
+    with zipfile.ZipFile(reexport_zip, "r") as zf:
+        re_info = json.loads(zf.read("TrustRAG/build_info.json").decode("utf-8"))
+
+    # Preserves original commit without falsely claiming a fresh clean Git checkout
+    assert re_info["git_commit"] == first_info["git_commit"]
+    assert re_info["git_commit_full"] == first_info["git_commit_full"]
+    assert re_info["git_branch"] == first_info["git_branch"]
+    assert re_info["provenance_source"] == "embedded_build_info_reexport"
+    assert re_info["repackaged_from_build_info"] is True
+    assert re_info["git_dirty"] is None
+    assert re_info["original_git_dirty"] == first_info["git_dirty"]
+    assert re_info["original_built_utc"] == first_info["built_utc"]
+    assert re_info["fingerprints_match_original_build"] is True
+
+    # 3. Modifying a fingerprinted file flips fingerprints_match_original_build to False
+    cfg_file = sim_repo / "configs/default.yaml"
+    cfg_file.write_text(cfg_file.read_text(encoding="utf-8") + "\n# modified\n", encoding="utf-8")
+    mod_zip = tmp_path / "reexport_modified.zip"
+    build_colab_zip(sim_repo, mod_zip)
+    with zipfile.ZipFile(mod_zip, "r") as zf:
+        mod_info = json.loads(zf.read("TrustRAG/build_info.json").decode("utf-8"))
+    assert mod_info["git_commit"] == first_info["git_commit"]
+    assert mod_info["provenance_source"] == "embedded_build_info_reexport"
+    assert mod_info["git_dirty"] is None
+    assert mod_info["fingerprints_match_original_build"] is False
+
+
 def test_resumable_batch_execution_and_resume_artifact(tmp_path: Path) -> None:
     base_cfg = load_config(FROZEN_CFG_PATH, enforce_cache_env=False)
     llm = MockLLMClient(default_response="Supported answer [c1].")
