@@ -253,6 +253,19 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 
 ---
 
+## Phase 5E — Exploratory Policy Integration, Parity Validation & Freezing (Completed)
+**Goal:** Integrate the selected exploratory candidate policy (`min` + `conflict_override` `0.55` + `temperature` `0.30`) into runtime code, resolve the `citation_validity` weight discrepancy without overwriting historical configs, verify exact offline-to-live parity, fit calibrators on all eligible AI-reviewed dev targets, and freeze a machine-readable manifest.
+
+**Completed Work (2026-12-25):**
+- [x] **Weight discrepancy resolved & historical configs preserved:** Preserved untouched `configs/default.yaml` & `configs/colab.yaml`; created `configs/frozen_policy_phase5e.yaml` & `experiments/configs/phase5e_frozen_exploratory_policy.json` with explicit weights `0.25 / 0.35 / 0.25 / 0.15` (`human_verified: false`, `confirmatory: false`).
+- [x] **Runtime integration & exact parity (`config.py`, `estimator.py`, `pipeline.py`, `scripts/freeze_phase5e_policy.py`):** Delegated `CompositeUncertaintyEstimator.estimate_from_signals()` directly to `compute_aggregated_risk()` + `TemperatureScaler`. Verified **`max_raw_risk_diff = 4.6e-7`**, **`max_cal_conf_diff = 5.0e-7`**, **`0/256` decision mismatches**, **`0/256` served-answer leaks**, and **`13/13` native prompt abstentions preserved**.
+- [x] **Independent `C3`–`C6` calibrators fitted (`n=50` eligible `ai_reviewed_exploratory` targets):** `C3` `T=0.3715` (`OOF Brier=0.0598, F1=0.970, FRR=0.000`; `full-dev Brier=0.0561`), `C4` `T=0.6310`, `C5` `T=0.6310`, `C6` `T=3.1623` (documented fixed-threshold fairness nuance on `C6`).
+- [x] **64-case served-decision audit & report:** [experiments/artifacts/phase5e_policy_freeze_report.md](experiments/artifacts/phase5e_policy_freeze_report.md) (`complete`: `14` `ANSWER`, `2` `CAUTION`, `0` refused; `partial`: `16/16` refused; `missing`: `15/16` refused; `contradictory`: `15/16` refused, `1` FN `D014` illustrating `T=0.3715` sharpening risk). Added `tests/unit/test_phase5e_frozen_policy.py`.
+
+**Exit criteria:** Frozen exploratory manifest, parity validation, report, tests, lint, protected hashes, and rebuilt ZIP all green. **Stopped before Phase 6 benchmark hardening & GPU execution.**
+
+---
+
 ## Phase 6 — Pilot Benchmark & Full TrustRAG Orchestration
 **Goal:** Validate actual hardware feasibility, latency, RAM, and output quality on a dev-set pilot **before** running the 1,200-evaluation test suite.
 

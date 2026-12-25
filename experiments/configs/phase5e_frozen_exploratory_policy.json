@@ -1,0 +1,370 @@
+{
+  "manifest_version": "phase5e_v1_exploratory_frozen",
+  "policy_status": "exploratory_ai_reviewed_frozen_for_phase6_7_test",
+  "human_verified": false,
+  "confirmatory": false,
+  "selected_policy": {
+    "conflict_aggregation": "min",
+    "aggregation_family": "conflict_override",
+    "conflict_override_threshold": 0.55,
+    "conflict_override_floor": 0.85,
+    "calibration_method": "temperature",
+    "calibrated_abstain_threshold": 0.3,
+    "caution_threshold": 0.2,
+    "weights": {
+      "evidence_sufficiency": 0.25,
+      "claim_verification": 0.35,
+      "contradiction": 0.25,
+      "citation_validity": 0.15
+    },
+    "missing_citation_penalty": 0.5,
+    "claim_risk_mode": "mean_non_entailment"
+  },
+  "effective_weights_sum": 1.0,
+  "c3_fitted_temperature": 0.371535,
+  "calibrators_independently_fitted_per_ablation": true,
+  "feature_schema": [
+    "evidence_sufficiency (1 - score; soft_signal, lightweight norm=ON, interrogative NLI=OFF)",
+    "claim_verification (mean 1 - raw NLI entailment_prob across extracted claims)",
+    "contradiction (min directional raw NLI contradiction score across passage pairs)",
+    "citation_validity (1 - citation_correctness_rate; missing_citation_penalty=0.50 if uncited & non-abstaining)"
+  ],
+  "historical_configs_preserved": {
+    "configs/default.yaml": "d94b889152b5b74246451743631538b5d9749183da04a5b326bf13a8a99b59fd",
+    "configs/colab.yaml": "b65be9a98cc66aebf38c0a88e51f026db426f284de61bddf7b1cf7ae87238c81",
+    "weight_discrepancy_note": "Historical configs/colab.yaml omitted citation_validity (live weight 0.00). New configs/frozen_policy_phase5e.yaml explicitly sets weights 0.25/0.35/0.25/0.15 matching Phase 5D offline calibration."
+  },
+  "provenance": {
+    "features_file": "experiments/artifacts/phase5b_dev_v1_2_features.jsonl",
+    "features_sha256": "e51bbfe027015972a879d6d0f8c8dfe660231a2869d9796889252191ad2c7536",
+    "annotations_file": "data/benchmarks/dev/paired_dev_64_v1_2_ai_reviewed.jsonl",
+    "annotations_sha256": "a876dfd6ccb25011c01e510f2f53567e0801783f5ab2f8c6b8d70884e2ee7f0b",
+    "phase5d_ablation_csv": "experiments/artifacts/phase5d_c3_c6_ablations.csv",
+    "phase5d_ablation_csv_sha256": "951f21f61d07043ad6833dc9584eb7d063afa58504883946ed7406411db30cd4",
+    "generator_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "nli_model": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+    "nli_selection_status": "provisional_leading_candidate_not_finalized",
+    "seed": 42
+  },
+  "c3_c6_ablations": {
+    "C3_trustrag_full": {
+      "active_signal_keys": [
+        "citation_validity",
+        "claim_verification",
+        "contradiction",
+        "evidence_sufficiency"
+      ],
+      "calibrator_fitted_independently": true,
+      "fitted_temperature": 0.371535,
+      "effective_sample_size": {
+        "n_total": 64,
+        "n_eligible_candidate_targets": 50,
+        "n_excluded": 14,
+        "excluded_ids": [
+          "D001_missing",
+          "D001_partial",
+          "D003_missing",
+          "D003_partial",
+          "D006_missing",
+          "D007_missing",
+          "D007_partial",
+          "D010_missing",
+          "D010_partial",
+          "D011_contradictory",
+          "D011_missing",
+          "D011_partial",
+          "D013_missing",
+          "D013_partial"
+        ],
+        "n_positive": 16,
+        "n_negative": 34
+      },
+      "parity": {
+        "max_raw_risk_diff": 0.0,
+        "max_cal_conf_diff": 5e-07,
+        "decision_mismatches": 0,
+        "served_answer_leaks": 0,
+        "all_64_statuses": {
+          "ANSWER": 16,
+          "REFUSE_CONFLICTING_SOURCES": 18,
+          "REFUSE_INSUFFICIENT_EVIDENCE": 28,
+          "ANSWER_WITH_CAUTION": 2
+        }
+      },
+      "oof_nested_cv_metrics_phase5d": {
+        "oof_brier": 0.0598,
+        "oof_ece": 0.1259,
+        "oof_auroc": 0.9724,
+        "oof_aurc": 0.3487,
+        "strict_coverage": 0.36,
+        "strict_selective_accuracy": 0.8889,
+        "strict_refusal_f1": 0.9697,
+        "strict_frr": 0.0
+      },
+      "full_dev_fitted_metrics_NOT_independent": {
+        "n": 50,
+        "brier": 0.0561,
+        "ece": 0.12,
+        "auroc": 0.9779,
+        "aurc": 0.3363,
+        "coverage": 0.36,
+        "selective_accuracy": 0.8889,
+        "refusal_tp": 32,
+        "refusal_fp": 0,
+        "refusal_fn": 2,
+        "refusal_tn": 16,
+        "refusal_precision": 1.0,
+        "refusal_recall": 0.9412,
+        "refusal_f1": 0.9697,
+        "false_refusal_rate": 0.0
+      }
+    },
+    "C4_no_evidence_sufficiency": {
+      "active_signal_keys": [
+        "citation_validity",
+        "claim_verification",
+        "contradiction"
+      ],
+      "calibrator_fitted_independently": true,
+      "fitted_temperature": 0.630957,
+      "effective_sample_size": {
+        "n_total": 64,
+        "n_eligible_candidate_targets": 50,
+        "n_excluded": 14,
+        "excluded_ids": [
+          "D001_missing",
+          "D001_partial",
+          "D003_missing",
+          "D003_partial",
+          "D006_missing",
+          "D007_missing",
+          "D007_partial",
+          "D010_missing",
+          "D010_partial",
+          "D011_contradictory",
+          "D011_missing",
+          "D011_partial",
+          "D013_missing",
+          "D013_partial"
+        ],
+        "n_positive": 16,
+        "n_negative": 34
+      },
+      "parity": {
+        "max_raw_risk_diff": 3.3e-07,
+        "max_cal_conf_diff": 4.9e-07,
+        "decision_mismatches": 0,
+        "served_answer_leaks": 0,
+        "all_64_statuses": {
+          "ANSWER": 13,
+          "REFUSE_CONFLICTING_SOURCES": 18,
+          "REFUSE_INSUFFICIENT_EVIDENCE": 30,
+          "ANSWER_WITH_CAUTION": 3
+        }
+      },
+      "oof_nested_cv_metrics_phase5d": {
+        "oof_brier": 0.0944,
+        "oof_ece": 0.2023,
+        "oof_auroc": 0.9577,
+        "oof_aurc": 0.3591,
+        "strict_coverage": 0.4,
+        "strict_selective_accuracy": 0.8,
+        "strict_refusal_f1": 0.9375,
+        "strict_frr": 0.0
+      },
+      "full_dev_fitted_metrics_NOT_independent": {
+        "n": 50,
+        "brier": 0.0873,
+        "ece": 0.1718,
+        "auroc": 0.9706,
+        "aurc": 0.3401,
+        "coverage": 0.32,
+        "selective_accuracy": 0.875,
+        "refusal_tp": 32,
+        "refusal_fp": 2,
+        "refusal_fn": 2,
+        "refusal_tn": 14,
+        "refusal_precision": 0.9412,
+        "refusal_recall": 0.9412,
+        "refusal_f1": 0.9412,
+        "false_refusal_rate": 0.125
+      }
+    },
+    "C5_no_claim_verification": {
+      "active_signal_keys": [
+        "citation_validity",
+        "contradiction",
+        "evidence_sufficiency"
+      ],
+      "calibrator_fitted_independently": true,
+      "fitted_temperature": 0.630957,
+      "effective_sample_size": {
+        "n_total": 64,
+        "n_eligible_candidate_targets": 50,
+        "n_excluded": 14,
+        "excluded_ids": [
+          "D001_missing",
+          "D001_partial",
+          "D003_missing",
+          "D003_partial",
+          "D006_missing",
+          "D007_missing",
+          "D007_partial",
+          "D010_missing",
+          "D010_partial",
+          "D011_contradictory",
+          "D011_missing",
+          "D011_partial",
+          "D013_missing",
+          "D013_partial"
+        ],
+        "n_positive": 16,
+        "n_negative": 34
+      },
+      "parity": {
+        "max_raw_risk_diff": 4.6e-07,
+        "max_cal_conf_diff": 4.9e-07,
+        "decision_mismatches": 0,
+        "served_answer_leaks": 0,
+        "all_64_statuses": {
+          "ANSWER": 16,
+          "REFUSE_CONFLICTING_SOURCES": 18,
+          "REFUSE_INSUFFICIENT_EVIDENCE": 27,
+          "ANSWER_WITH_CAUTION": 3
+        }
+      },
+      "oof_nested_cv_metrics_phase5d": {
+        "oof_brier": 0.14,
+        "oof_ece": 0.206,
+        "oof_auroc": 0.9678,
+        "oof_aurc": 0.3396,
+        "strict_coverage": 0.38,
+        "strict_selective_accuracy": 0.7895,
+        "strict_refusal_f1": 0.9231,
+        "strict_frr": 0.0625
+      },
+      "full_dev_fitted_metrics_NOT_independent": {
+        "n": 50,
+        "brier": 0.1383,
+        "ece": 0.2059,
+        "auroc": 0.9733,
+        "aurc": 0.3339,
+        "coverage": 0.38,
+        "selective_accuracy": 0.7895,
+        "refusal_tp": 30,
+        "refusal_fp": 1,
+        "refusal_fn": 4,
+        "refusal_tn": 15,
+        "refusal_precision": 0.9677,
+        "refusal_recall": 0.8824,
+        "refusal_f1": 0.9231,
+        "false_refusal_rate": 0.0625
+      }
+    },
+    "C6_no_contradiction_detection": {
+      "active_signal_keys": [
+        "citation_validity",
+        "claim_verification",
+        "evidence_sufficiency"
+      ],
+      "calibrator_fitted_independently": true,
+      "fitted_temperature": 3.162278,
+      "effective_sample_size": {
+        "n_total": 64,
+        "n_eligible_candidate_targets": 50,
+        "n_excluded": 14,
+        "excluded_ids": [
+          "D001_missing",
+          "D001_partial",
+          "D003_missing",
+          "D003_partial",
+          "D006_missing",
+          "D007_missing",
+          "D007_partial",
+          "D010_missing",
+          "D010_partial",
+          "D011_contradictory",
+          "D011_missing",
+          "D011_partial",
+          "D013_missing",
+          "D013_partial"
+        ],
+        "n_positive": 16,
+        "n_negative": 34
+      },
+      "parity": {
+        "max_raw_risk_diff": 3.3e-07,
+        "max_cal_conf_diff": 5e-07,
+        "decision_mismatches": 0,
+        "served_answer_leaks": 0,
+        "all_64_statuses": {
+          "ANSWER_WITH_CAUTION": 7,
+          "REFUSE_INSUFFICIENT_EVIDENCE": 57
+        }
+      },
+      "oof_nested_cv_metrics_phase5d": {
+        "oof_brier": 0.2326,
+        "oof_ece": 0.2131,
+        "oof_auroc": 0.7325,
+        "oof_aurc": 0.5953,
+        "strict_coverage": 0.62,
+        "strict_selective_accuracy": 0.4839,
+        "strict_refusal_f1": 0.6792,
+        "strict_frr": 0.0625
+      },
+      "full_dev_fitted_metrics_NOT_independent": {
+        "n": 50,
+        "brier": 0.2279,
+        "ece": 0.2338,
+        "auroc": 0.7436,
+        "aurc": 0.5391,
+        "coverage": 0.14,
+        "selective_accuracy": 0.4286,
+        "refusal_tp": 30,
+        "refusal_fp": 13,
+        "refusal_fn": 4,
+        "refusal_tn": 3,
+        "refusal_precision": 0.6977,
+        "refusal_recall": 0.8824,
+        "refusal_f1": 0.7792,
+        "false_refusal_rate": 0.8125
+      }
+    }
+  },
+  "c3_full_64_served_decision_summary": {
+    "n_total": 64,
+    "n_resolved_expected_abstain": 62,
+    "n_excluded_unresolved": 2,
+    "excluded_unresolved_ids": [
+      "D007_partial",
+      "D011_contradictory"
+    ],
+    "native_prompt_abstentions": 13,
+    "all_native_abstentions_preserved_as_refused": true,
+    "served_tp": 44,
+    "served_fp_complete_false_refusal": 0,
+    "served_fn": 2,
+    "served_tn": 16,
+    "appropriate_abstention_agreement": 0.9677,
+    "justified_refusal_hit_count": 44,
+    "by_condition_statuses": {
+      "complete": {
+        "ANSWER": 14,
+        "ANSWER_WITH_CAUTION": 2
+      },
+      "partial": {
+        "REFUSE_INSUFFICIENT_EVIDENCE": 15,
+        "REFUSE_CONFLICTING_SOURCES": 1
+      },
+      "missing": {
+        "REFUSE_INSUFFICIENT_EVIDENCE": 13,
+        "ANSWER": 1,
+        "REFUSE_CONFLICTING_SOURCES": 2
+      },
+      "contradictory": {
+        "REFUSE_CONFLICTING_SOURCES": 15,
+        "ANSWER": 1
+      }
+    }
+  }
+}

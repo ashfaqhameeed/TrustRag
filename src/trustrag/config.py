@@ -169,6 +169,13 @@ class UncertaintyConfig(BaseModel):
     claim_risk_mode: Literal["mean_non_entailment", "unsupported_rate"] = (
         "mean_non_entailment"
     )
+    aggregation_family: Literal[
+        "linear", "conflict_override", "nonlinear_interaction"
+    ] = "linear"
+    conflict_override_threshold: float = 0.65
+    conflict_override_floor: float = 0.85
+    calibrated_temperature: float | None = None
+    calibration_source_status: str | None = None
     policy_mode: Literal["uncertainty_tiered", "legacy_rule_based"] = (
         "uncertainty_tiered"
     )

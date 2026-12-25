@@ -1,13 +1,14 @@
-"""Transparent composite uncertainty estimator over active verification signals (Phase 5).
+"""Transparent composite uncertainty estimator over active verification signals (Phase 5/5E).
 
-Combines ONLY signals enabled and observed for a given configuration,
-automatically renormalizing active weights to sum to ``1.0`` so ablations
-(``C4``/``C5``/``C6``) never retain dead weight.
+Single source of truth for offline-to-live mathematical parity: delegates
+aggregation directly to :func:`trustrag.uncertainty.calibration_suite.compute_aggregated_risk`
+and applies optional temperature scaling via :class:`TemperatureScaler` so the
+runtime pipeline reproduces offline nested-CV scores identically.
 
-IMPORTANT: ``raw_uncertainty`` is an **uncalibrated heuristic risk score** in
-``[0, 1]`` (higher = riskier / more uncertain). It is NOT a calibrated
-probability until transformed by a fitted dev-only calibrator from
-:mod:`trustrag.uncertainty.calibration`.
+IMPORTANT: ``raw_uncertainty`` is always an **uncalibrated heuristic risk score**
+in ``[0, 1]``. ``calibrated_confidence`` is populated ONLY when a fitted
+calibrator temperature is explicitly supplied; ``calibration_source_status``
+preserves provenance (e.g., ``exploratory_ai_reviewed_not_confirmatory``).
 """
 
 from __future__ import annotations
@@ -22,6 +23,7 @@ from trustrag.schemas import (
     EvidenceSufficiencyResult,
     UncertaintyEstimate,
 )
+from trustrag.uncertainty.calibration import TemperatureScaler
 
 DEFAULT_SIGNAL_WEIGHTS: dict[str, float] = {
     "evidence_sufficiency": 0.25,
@@ -30,9 +32,25 @@ DEFAULT_SIGNAL_WEIGHTS: dict[str, float] = {
     "citation_validity": 0.15,
 }
 
+AggregationFamily = Literal["linear", "conflict_override", "nonlinear_interaction"]
+
 
 def _clamp01(value: float) -> float:
     return max(0.0, min(1.0, float(value)))
+
+
+def _compute_normalized_weights(
+    active_signals: dict[str, float],
+    base_weights: dict[str, float],
+) -> dict[str, float]:
+    raw_w = {k: max(0.0, float(base_weights.get(k, 0.0))) for k in active_signals}
+    total_w = sum(raw_w.values())
+    if total_w <= 0.0:
+        if not active_signals:
+            return {}
+        eq = 1.0 / len(active_signals)
+        return {k: round(eq, 6) for k in active_signals}
+    return {k: round(v / total_w, 6) for k, v in raw_w.items()}
 
 
 class CompositeUncertaintyEstimator:
@@ -44,12 +62,68 @@ class CompositeUncertaintyEstimator:
         weights: dict[str, float] | None = None,
         claim_risk_mode: Literal["mean_non_entailment", "unsupported_rate"] = "mean_non_entailment",
         missing_citation_penalty: float = 0.50,
+        aggregation_family: AggregationFamily = "linear",
+        conflict_override_threshold: float = 0.65,
+        conflict_override_floor: float = 0.85,
+        calibrated_temperature: float | None = None,
     ) -> None:
         self.weights = dict(weights or DEFAULT_SIGNAL_WEIGHTS)
         if claim_risk_mode not in {"mean_non_entailment", "unsupported_rate"}:
             raise ValueError(f"Unsupported claim_risk_mode: {claim_risk_mode!r}")
+        if aggregation_family not in {"linear", "conflict_override", "nonlinear_interaction"}:
+            raise ValueError(f"Unsupported aggregation_family: {aggregation_family!r}")
+        if calibrated_temperature is not None and calibrated_temperature <= 0.0:
+            raise ValueError(f"calibrated_temperature must be > 0, got {calibrated_temperature!r}")
         self.claim_risk_mode = claim_risk_mode
         self.missing_citation_penalty = _clamp01(missing_citation_penalty)
+        self.aggregation_family: AggregationFamily = aggregation_family
+        self.conflict_override_threshold = float(conflict_override_threshold)
+        self.conflict_override_floor = float(conflict_override_floor)
+        self.calibrated_temperature = (
+            float(calibrated_temperature) if calibrated_temperature is not None else None
+        )
+
+    def estimate_from_signals(
+        self,
+        active_signals: dict[str, float],
+        *,
+        prompt_abstained: bool = False,
+        reasons: Sequence[str] = (),
+    ) -> UncertaintyEstimate:
+        """Compute risk + optional temperature-calibrated confidence directly from active signals.
+
+        Shared identically by live pipeline execution and Phase 5E offline-to-live
+        parity checks.
+        """
+        from trustrag.uncertainty.calibration_suite import compute_aggregated_risk
+
+        rounded_signals = {k: round(_clamp01(v), 4) for k, v in active_signals.items()}
+        norm_weights = _compute_normalized_weights(rounded_signals, self.weights)
+        raw_risk = compute_aggregated_risk(
+            rounded_signals,
+            weights=self.weights,
+            family=self.aggregation_family,
+            conflict_override_threshold=self.conflict_override_threshold,
+            conflict_override_floor=self.conflict_override_floor,
+            prompt_abstained=prompt_abstained,
+        )
+
+        calibrated_conf: float | None = None
+        is_cal = False
+        if self.calibrated_temperature is not None:
+            scaler = TemperatureScaler()
+            scaler.temperature = self.calibrated_temperature
+            calibrated_conf = round(float(scaler.predict([1.0 - raw_risk])[0]), 6)
+            is_cal = True
+
+        return UncertaintyEstimate(
+            active_signals=rounded_signals,
+            active_weights=norm_weights,
+            raw_uncertainty=round(raw_risk, 6),
+            calibrated_confidence=calibrated_conf,
+            scores_are_calibrated=is_cal,
+            trigger_reasons=list(reasons),
+        )
 
     def estimate(
         self,
@@ -64,7 +138,7 @@ class CompositeUncertaintyEstimator:
         prompt_abstained: bool = False,
         retrieval_uncertainty: float | None = None,
     ) -> UncertaintyEstimate:
-        """Compute composite uncalibrated risk across active signals."""
+        """Compute composite risk (and optional calibrated confidence) from module outputs."""
         active_signals: dict[str, float] = {}
         reasons: list[str] = []
 
@@ -104,7 +178,7 @@ class CompositeUncertaintyEstimator:
         if contradiction_detection_enabled and max_conflict_score is not None:
             conflict_risk = _clamp01(max_conflict_score)
             active_signals["contradiction"] = round(conflict_risk, 4)
-            if conflict_risk >= 0.50:
+            if conflict_risk >= self.conflict_override_threshold:
                 reasons.append(f"Elevated inter-source contradiction score ({conflict_risk:.3f}).")
 
         # 4. Citation validity risk (1 - citation correctness rate)
@@ -123,7 +197,7 @@ class CompositeUncertaintyEstimator:
                     f"No citations extracted on non-abstaining response (penalty={self.missing_citation_penalty:.2f})."
                 )
 
-        # 5. Optional retrieval uncertainty (kept separate from fixed-context runs unless provided)
+        # 5. Optional retrieval uncertainty (separate from fixed-context runs unless provided)
         if retrieval_uncertainty is not None:
             ret_risk = _clamp01(retrieval_uncertainty)
             active_signals["retrieval"] = round(ret_risk, 4)
@@ -131,35 +205,8 @@ class CompositeUncertaintyEstimator:
         if prompt_abstained:
             reasons.append("Generator emitted explicit prompt abstention.")
 
-        # Renormalize weights strictly over active signals present in active_signals
-        raw_weights = {
-            k: max(0.0, float(self.weights.get(k, 0.0)))
-            for k in active_signals.keys()
-        }
-        total_w = sum(raw_weights.values())
-        if total_w <= 0.0:
-            if active_signals:
-                equal = 1.0 / len(active_signals)
-                norm_weights = {k: round(equal, 6) for k in active_signals}
-            else:
-                norm_weights = {}
-        else:
-            norm_weights = {k: round(v / total_w, 6) for k, v in raw_weights.items()}
-
-        if not active_signals:
-            raw_uncertainty = 1.0 if prompt_abstained else 0.0
-        else:
-            raw_uncertainty = sum(
-                active_signals[k] * norm_weights[k] for k in active_signals
-            )
-            if prompt_abstained:
-                raw_uncertainty = max(raw_uncertainty, 0.75)
-
-        return UncertaintyEstimate(
-            active_signals=active_signals,
-            active_weights=norm_weights,
-            raw_uncertainty=round(_clamp01(raw_uncertainty), 4),
-            calibrated_confidence=None,
-            scores_are_calibrated=False,
-            trigger_reasons=reasons,
+        return self.estimate_from_signals(
+            active_signals,
+            prompt_abstained=prompt_abstained,
+            reasons=reasons,
         )

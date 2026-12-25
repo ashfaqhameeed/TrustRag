@@ -282,12 +282,16 @@ class TrustRAGPipeline:
             weights=unc.weights,
             claim_risk_mode=unc.claim_risk_mode,
             missing_citation_penalty=unc.missing_citation_penalty,
+            aggregation_family=unc.aggregation_family,
+            conflict_override_threshold=unc.conflict_override_threshold,
+            conflict_override_floor=unc.conflict_override_floor,
+            calibrated_temperature=unc.calibrated_temperature,
         )
         self.decision_policy = DecisionPolicy(
             caution_threshold=unc.caution_threshold,
             abstain_threshold=unc.abstain_threshold,
             hard_conflict_abstain=unc.hard_conflict_abstain,
-            conflict_abstain_threshold=ver.contradiction_detection.contradiction_threshold,
+            conflict_abstain_threshold=unc.conflict_override_threshold,
         )
 
     def run_on_chunks(
