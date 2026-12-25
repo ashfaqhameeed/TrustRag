@@ -320,13 +320,17 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 
 ---
 
-## Phase 8 — Interactive Research UI & Final Reporting
-**Goal:** Provide transparent inspection of results and code hygiene.
+## Phase 8 — Interactive Research UI & Final Reporting (Completed)
+**Goal:** Provide transparent, offline-first inspection of genuine Phase 7 experimental results, verification signals, ablations, failures, and reproducibility hashes.
 
-**Tasks:**
-1. Implement `ui/app.py` (Streamlit) displaying side-by-side outputs, evidence condition, claim verification badges, conflict alerts, uncertainty breakdown, and refusal rationale.
-2. Polish final `README.md`, limitations, replication instructions, and optional Colab notebook.
-3. Run `ruff` and `pytest` across repository.
+**Completed Work (2026-12-25):**
+- [x] **Installed lightweight UI deps in `D:\TrustRAG\venv` (D-drive pip cache):** `streamlit==1.69.0` and `plotly==6.9.0` (`C: 29.9 GB`, `D: 58.4 GB` free).
+- [x] **Modular dashboard (`ui/data_loader.py`, `ui/theme.py`, `ui/views.py`, `ui/app.py`):** 8 responsive pages with colorblind-safe Okabe–Ito scientific theme, `@st.cache_data` loading, missing-file error handling, live SHA-256 checks, downloadable CSV/JSON tables, and strict replay-vs-live badges (optional local Ollama probe only — zero automatic downloads):
+  1. Research Overview · 2. TrustRAG Playground · 3. Evidence Inspector · 4. Experimental Analytics (filters, matched coverage, 10k bootstrap forest plot) · 5. Calibration Explorer (reliability diagrams, risk–coverage, dev-vs-test shift) · 6. Ablation Analysis (`C3`–`C6`, per-ablation `T`, honest mixed `C3` vs. `C4`) · 7. Failure Explorer (`30` stratified cases) · 8. Methodology & Reproducibility (hashes, track separation, disclosures).
+- [x] **Automated tests & live smoke check (`tests/unit/test_dashboard.py`):** Loader, missing-file handling, filter/metric parity vs. `phase7_metrics_summary.json`, SHA-256 verification, CSV export, headless `AppTest` rendering all `8` pages with `0` exceptions, and live local Streamlit HTTP probe (`/_stcore/health` & `/`).
+- [ ] **Remaining optional future work:** Human verification of QA proxy labels & 30 failure cases; separate end-to-end/adaptive retrieval benchmark track.
+
+**Exit criteria:** Met — 8-page dashboard validated, all `41` protected hashes unchanged, lint/pytest clean, committed locally. **Not pushed to GitHub.**
 
 ---
 

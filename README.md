@@ -1,6 +1,15 @@
 # TrustRAG: A Controlled Evaluation of Evidence Verification and Uncertainty-Aware Abstention in Retrieval-Augmented Generation
 
-> **Status:** Phase 1–7C complete. All **`1,200`** controlled Tesla T4 evaluations audited (`0` leaks, `0.00e+00` parity diff, `0` VRAM drift, `10,000`-resample grouped bootstrap CIs, tie-aware matched coverage, and `30`-case failure analysis) in [experiments/artifacts/phase7_final_experimental_report.md](experiments/artifacts/phase7_final_experimental_report.md). All `41` protected artifact/benchmark hashes preserved; metrics remain exploratory (`human_verified: false`, `confirmatory: false`, automated rubric proxies). Stopped before Phase 8 UI / end-to-end retrieval.
+> **Status:** Phase 1–8 complete. Interactive 8-page offline-first Streamlit + Plotly research dashboard built in [ui/app.py](ui/app.py) over the genuine **`1,200`** Phase 7 Tesla T4 evaluations (`phase7_final_experimental_report.md`). All `41` protected artifact/benchmark hashes preserved; metrics remain exploratory (`human_verified: false`, `confirmatory: false`, automated rubric proxies).
+
+### Launch the Research Dashboard (Offline · No GPU or API Keys Required)
+
+```powershell
+cd D:\TrustRAG
+D:\TrustRAG\venv\Scripts\streamlit.exe run ui\app.py
+```
+
+Default local URL: `http://localhost:8501` (supports offline replay of all 1,200 Phase 7 runs across 8 pages, Plotly visualizations, CSV/JSON downloads, and live SHA-256 verification).
 
 TrustRAG is a modular, research-oriented, local-first framework for the **controlled empirical evaluation** of evidence verification, contradiction detection, and uncertainty-aware abstention in Retrieval-Augmented Generation (RAG).
 
