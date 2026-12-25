@@ -337,6 +337,14 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 
 **Exit criteria:** Met — refined 8-page dashboard validated, all `41` protected hashes unchanged, lint/pytest clean, committed locally. **Not pushed to GitHub.**
 
+**Completed Phase 8C Dual-Audience Interface & Explainable AI Experience (2026-12-26):**
+- [x] **Dual viewing modes (`ui/app.py`):** Prominent sidebar toggle between **Simple Mode (default)** and **Research Mode (advanced)** sharing the exact same `DashboardData` artifacts, `st.session_state` scenario selection (`pg_base`, `pg_cond`), and scientific disclosures.
+- [x] **8 plain-English Simple Mode pages (`ui/simple_views.py`, `ui/theme.py`, `ui/data_loader.py`):** `About TrustRAG` (*"AI that knows when not to answer."*, 4-step evidence-check flow, **`Try TrustRAG`** button, real counts/denominators), `Try TrustRAG` (4 scenarios covering both successes & failures, offline replay badge), `Why This Answer?` (plain-English status labels: *Answer available*, *Answer with caution*, *Not enough information*, *Conflicting information detected*; confidence-vs-truth warning; expandable technical details), `How Well Does It Work?` (`49 / 50` vs `0 / 50` conflicts, `30 / 50` partial/missing, `6 / 50` complete false refusals, dynamically computed matched-coverage delta), `How Confident Is the AI?` (`35 of 64` in 90–100% bin, raw→calibrated Brier `0.2102 → 0.2406`), `What Makes It Work?`, `Where Does AI Make Mistakes?` (`30` cases), and `How We Tested It`.
+- [x] **Research Mode enhancements (`ui/views.py`, `ui/app.py`):** All 8 existing research pages preserved intact; added `help=` tooltips on key controls and an expandable **Technical Glossary** (`16` terms covering NLI, cross-passage maxima, conflict override, temperature scaling, Brier, ECE, AUROC, tie-aware AURC, cluster bootstrap CIs, FRR, opaque IDs, and proxy labels) in the Research Mode sidebar and Methodology page.
+- [x] **Automated dual-mode validation (`tests/unit/test_dashboard.py`):** Verified exact `SIMPLE_STATUS_DISPLAY` labels, `explain_decision_plain()` across success/failure edge cases, all **`16`** pages (`8` Simple + `8` Research) via `AppTest`, mode switching, `Try TrustRAG` navigation, scenario preset state persistence across mode switches, and numerical consistency against `phase7_metrics_summary.json`.
+
+**Exit criteria:** Met — dual-mode dashboard validated across all `16` pages, all `41` protected hashes unchanged, lint/pytest clean, committed locally. **Not pushed to GitHub.**
+
 ---
 
 ## Risk Register & Mitigations

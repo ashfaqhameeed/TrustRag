@@ -25,6 +25,14 @@ STATUS_STYLE: dict[str, tuple[str, str, str]] = {
     "REFUSE_CONFLICTING_SOURCES": ("#FEE2E2", "#991B1B", "Refuse · Conflict"),
 }
 
+SIMPLE_STATUS_STYLE: dict[str, tuple[str, str, str, str]] = {
+    # status: (bg_hex, text_hex, icon, plain_english_label)
+    "ANSWER": ("#DCFCE7", "#166534", "✅", "Answer available"),
+    "ANSWER_WITH_CAUTION": ("#FEF3C7", "#92400E", "⚠️", "Answer with caution"),
+    "REFUSE_INSUFFICIENT_EVIDENCE": ("#E0E7FF", "#3730A3", "❓", "Not enough information"),
+    "REFUSE_CONFLICTING_SOURCES": ("#FEE2E2", "#991B1B", "⚔️", "Conflicting information detected"),
+}
+
 CONDITION_COLORS: dict[str, str] = {
     "complete": "#0F766E",
     "partial": "#D97706",
@@ -229,6 +237,142 @@ RESEARCH_CSS = """
     font-size: 0.95rem;
     user-select: none;
   }
+  /* Simple Mode friendly components (shares typography & accessible palette) */
+  .tr-simple-hero {
+    background: linear-gradient(135deg, #0F766E 0%, #0F172A 100%);
+    color: #FFFFFF;
+    padding: 2.1rem 2.2rem;
+    border-radius: 14px;
+    margin-bottom: 1.15rem;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  }
+  .tr-simple-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #99F6E4;
+    margin-bottom: 0.5rem;
+  }
+  .tr-simple-hero h1 {
+    color: #FFFFFF !important;
+    font-size: 2.15rem !important;
+    font-weight: 700 !important;
+    margin: 0 0 0.65rem 0 !important;
+    line-height: 1.18 !important;
+  }
+  .tr-simple-hero p {
+    color: #E2E8F0;
+    font-size: 1.03rem;
+    line-height: 1.55;
+    max-width: 780px;
+    margin: 0;
+  }
+  .tr-simple-step {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0.65rem;
+    justify-content: center;
+    margin: 0.6rem 0 1.0rem 0;
+  }
+  .tr-simple-step-box {
+    flex: 1 1 160px;
+    max-width: 220px;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-top: 4px solid #0F766E;
+    border-radius: 12px;
+    padding: 0.9rem 0.95rem;
+    text-align: center;
+  }
+  .tr-simple-step-box .tr-step-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.3rem;
+  }
+  .tr-simple-step-box strong {
+    display: block;
+    font-size: 0.94rem;
+    color: #0F172A;
+    margin-bottom: 0.25rem;
+  }
+  .tr-simple-step-box span {
+    font-size: 0.82rem;
+    color: #475569;
+    line-height: 1.4;
+  }
+  .tr-simple-stat {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 1.05rem 1.15rem;
+    min-height: 126px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+  .tr-simple-stat-num {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: #0F766E;
+    line-height: 1.15;
+  }
+  .tr-simple-stat-num.warn { color: #D97706; }
+  .tr-simple-stat-num.muted { color: #475569; }
+  .tr-simple-stat-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #0F172A;
+    margin-top: 0.25rem;
+  }
+  .tr-simple-stat-desc {
+    font-size: 0.80rem;
+    color: #475569;
+    line-height: 1.4;
+    margin-top: 0.2rem;
+  }
+  .tr-mode-pill {
+    display: inline-block;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    background: #CCFBF1;
+    color: #115E59;
+    margin-bottom: 0.45rem;
+  }
+  .tr-mode-pill.research {
+    background: #E0E7FF;
+    color: #3730A3;
+  }
+  .tr-simple-badge {
+    display: inline-block;
+    padding: 0.28rem 0.72rem;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .tr-glossary-item {
+    border-bottom: 1px solid #E2E8F0;
+    padding: 0.42rem 0;
+    font-size: 0.80rem;
+    line-height: 1.42;
+  }
+  .tr-glossary-item strong {
+    color: #0F172A;
+  }
+  .tr-scenario-tag {
+    display: inline-block;
+    padding: 0.14rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    margin-left: 0.35rem;
+  }
+  .tr-scenario-tag.ok { background: #DCFCE7; color: #166534; }
+  .tr-scenario-tag.mistake { background: #FEE2E2; color: #991B1B; }
 </style>
 """
 
@@ -238,6 +382,53 @@ def status_badge_html(status: str) -> str:
     return (
         f'<span class="tr-badge" title="Raw status: {html.escape(status)}" '
         f'style="background:{bg};color:{fg};">{html.escape(label)}</span>'
+    )
+
+
+def simple_status_badge_html(status: str) -> str:
+    bg, fg, icon, label = SIMPLE_STATUS_STYLE.get(status, ("#F1F5F9", "#334155", "ℹ️", status))
+    return (
+        f'<span class="tr-simple-badge" style="background:{bg};color:{fg};">'
+        f"{icon} {html.escape(label)}</span>"
+    )
+
+
+def simple_stat_card_html(number: str, label: str, description: str, tone: str = "teal") -> str:
+    cls = "tr-simple-stat-num" + (f" {tone}" if tone in {"warn", "muted"} else "")
+    return (
+        f'<div class="tr-simple-stat">'
+        f'<div class="{cls}">{html.escape(number)}</div>'
+        f'<div class="tr-simple-stat-label">{html.escape(label)}</div>'
+        f'<div class="tr-simple-stat-desc">{html.escape(description)}</div>'
+        f"</div>"
+    )
+
+
+def simple_flow_diagram_html() -> str:
+    """Friendly 4-step diagram explaining how TrustRAG checks evidence before answering."""
+    return (
+        '<div class="tr-simple-step" role="img" aria-label="How TrustRAG checks evidence in four steps">'
+        '<div class="tr-simple-step-box" style="border-top-color:#64748B;">'
+        '<div class="tr-step-icon">📄</div>'
+        '<strong>1. Read the sources</strong>'
+        '<span>Looks only at the provided notes — without peeking at test labels.</span>'
+        '</div>'
+        '<div class="tr-simple-step-box" style="border-top-color:#DC2626;">'
+        '<div class="tr-step-icon">⚖️</div>'
+        '<strong>2. Check for disagreements</strong>'
+        '<span>Compares sources against each other to spot conflicting claims.</span>'
+        '</div>'
+        '<div class="tr-simple-step-box" style="border-top-color:#2563EB;">'
+        '<div class="tr-step-icon">🔎</div>'
+        '<strong>3. Verify the draft answer</strong>'
+        '<span>Drafts an answer and checks if every sentence and reference actually matches.</span>'
+        '</div>'
+        '<div class="tr-simple-step-box" style="border-top-color:#0F766E;">'
+        '<div class="tr-step-icon">🚦</div>'
+        '<strong>4. Answer or hold back</strong>'
+        '<span>Shares supported answers, adds a caution, or admits when info is missing or conflicted.</span>'
+        '</div>'
+        '</div>'
     )
 
 

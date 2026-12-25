@@ -7,9 +7,13 @@ from pathlib import Path
 import pytest
 from ui.data_loader import (
     CONFIG_ORDER,
+    GLOSSARY_TERMS,
+    SCENARIO_PRESETS,
+    SIMPLE_STATUS_DISPLAY,
     ArtifactLoadError,
     compute_filtered_kpis,
     dataframe_to_csv_bytes,
+    explain_decision_plain,
     filter_records_df,
     load_dashboard_data,
     verify_artifact_integrity,
@@ -112,7 +116,56 @@ def test_phase8b_addendum_tie_handling_and_nli_honesty() -> None:
     assert "ui/requirements-dashboard.txt" in views_src
 
 
-def test_streamlit_all_8_pages_render_without_exceptions() -> None:
+def test_simple_status_labels_explanations_and_scenarios() -> None:
+    assert SIMPLE_STATUS_DISPLAY == {
+        "ANSWER": "Answer available",
+        "ANSWER_WITH_CAUTION": "Answer with caution",
+        "REFUSE_INSUFFICIENT_EVIDENCE": "Not enough information",
+        "REFUSE_CONFLICTING_SOURCES": "Conflicting information detected",
+    }
+    assert len(SCENARIO_PRESETS) >= 4
+    groups = {p["group"] for p in SCENARIO_PRESETS}
+    assert groups == {"complete", "partial", "missing", "contradictory"}
+    outcomes = {p["outcome"] for p in SCENARIO_PRESETS}
+    assert outcomes == {"Success", "Mistake"}
+    assert len(GLOSSARY_TERMS) >= 12
+
+    data = load_dashboard_data()
+    # Conflict caught
+    e1 = explain_decision_plain(
+        data.by_key["C3_trustrag_full::T001_contradictory"],
+        data.benchmark_by_example["T001_contradictory"],
+    )
+    assert e1["friendly_status"] == "Conflicting information detected"
+    assert e1["agreed_with_target"] is True
+
+    # False refusal on complete
+    e2 = explain_decision_plain(
+        data.by_key["C3_trustrag_full::T018_complete"],
+        data.benchmark_by_example["T018_complete"],
+    )
+    assert e2["friendly_status"] == "Not enough information"
+    assert e2["agreed_with_target"] is False
+    assert any("false refusal" in r.lower() for r in e2["reasons"])
+
+    # Missed conflict (T044_contradictory)
+    e3 = explain_decision_plain(
+        data.by_key["C3_trustrag_full::T044_contradictory"],
+        data.benchmark_by_example["T044_contradictory"],
+    )
+    assert e3["friendly_status"] == "Answer available"
+    assert e3["agreed_with_target"] is False
+    assert any("missed conflict" in r.lower() for r in e3["reasons"])
+
+    # Bracketed abstention parser slip (T033_partial)
+    e4 = explain_decision_plain(
+        data.by_key["C3_trustrag_full::T033_partial"],
+        data.benchmark_by_example["T033_partial"],
+    )
+    assert any("square brackets" in r.lower() for r in e4["reasons"])
+
+
+def test_streamlit_dual_mode_all_16_pages_and_state_persistence() -> None:
     from streamlit.testing.v1 import AppTest
 
     app_path = str(REPO_ROOT / "ui/app.py")
@@ -120,10 +173,62 @@ def test_streamlit_all_8_pages_render_without_exceptions() -> None:
     at.run()
     assert not at.exception, f"Initial load exception: {at.exception}"
 
-    nav_radio = at.sidebar.radio[0]
-    page_options = list(nav_radio.options)
-    assert len(page_options) == 8
+    # Default mode must be Simple Mode with exact homepage headline & key counts
+    mode_radio = at.sidebar.radio(key="view_mode")
+    assert mode_radio.value == "Simple Mode"
+    home_html = "\n".join(m.value for m in at.markdown)
+    assert "AI that knows when not to answer." in home_html
+    assert "49 of 50" in home_html
+    assert "0 of 50" in home_html
+    assert "6 of 50" in home_html
 
-    for page in page_options:
-        nav_radio.set_value(page).run()
-        assert not at.exception, f"Exception on page {page!r}: {at.exception}"
+    # Prominent 'Try TrustRAG' CTA navigates to page 2
+    at.button(key="home_try_btn").click().run()
+    assert not at.exception
+    assert at.sidebar.radio(key="simple_nav").value == "2 · Try TrustRAG"
+
+    # Clicking a scenario preset updates shared state
+    at.button(key="simple_preset_T018_complete").click().run()
+    assert not at.exception
+    assert at.session_state["pg_base"] == "T018"
+    assert at.session_state["pg_cond"] == "complete"
+
+    # Render ALL 8 Simple Mode pages with zero exceptions
+    simple_options = list(at.sidebar.radio(key="simple_nav").options)
+    assert len(simple_options) == 8
+    simple_texts: dict[str, str] = {}
+    for page in simple_options:
+        at.sidebar.radio(key="simple_nav").set_value(page).run()
+        assert not at.exception, f"Exception on Simple Mode page {page!r}: {at.exception}"
+        simple_texts[page] = "\n".join(m.value for m in at.markdown)
+
+    # Verify numerical consistency with genuine Phase 7 summary
+    assert "49 / 50 (98%)" in simple_texts["4 · How Well Does It Work?"]
+    assert "0 / 50 (0%)" in simple_texts["4 · How Well Does It Work?"]
+    assert "6 / 50 (12%)" in simple_texts["4 · How Well Does It Work?"]
+    assert "35 of 64" in simple_texts["5 · How Confident Is the AI?"]
+    assert "0.2102" in simple_texts["5 · How Confident Is the AI?"]
+    assert "0.2406" in simple_texts["5 · How Confident Is the AI?"]
+
+    # Switch to Research Mode — scenario selection MUST be preserved!
+    at.sidebar.radio(key="view_mode").set_value("Research Mode").run()
+    assert not at.exception
+    assert at.session_state["pg_base"] == "T018"
+    assert at.session_state["pg_cond"] == "complete"
+
+    # Render ALL 8 Research Mode pages with zero exceptions
+    research_options = list(at.sidebar.radio(key="research_nav").options)
+    assert len(research_options) == 8
+    for page in research_options:
+        at.sidebar.radio(key="research_nav").set_value(page).run()
+        assert not at.exception, f"Exception on Research Mode page {page!r}: {at.exception}"
+
+    # Verify Technical Glossary renders on Research Mode sidebar/Methodology page
+    research_html = "\n".join(m.value for m in at.markdown)
+    assert "Technical Glossary" in research_html or "Brier Score" in research_html
+
+    # Switch back to Simple Mode — state stays preserved
+    at.sidebar.radio(key="view_mode").set_value("Simple Mode").run()
+    assert not at.exception
+    assert at.session_state["pg_base"] == "T018"
+    assert at.session_state["pg_cond"] == "complete"

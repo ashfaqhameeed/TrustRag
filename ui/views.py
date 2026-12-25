@@ -16,6 +16,8 @@ from ui.data_loader import (
     CONFIG_LABELS,
     CONFIG_ORDER,
     CONFIG_SHORT,
+    GLOSSARY_TERMS,
+    SCENARIO_PRESETS,
     STATUS_DISPLAY,
     STATUS_ORDER,
     DashboardData,
@@ -249,13 +251,9 @@ def render_playground(data: DashboardData) -> None:
         unsafe_allow_html=True,
     )
 
-    # Curated demonstration examples covering all 4 conditions + success & failure
+    # Curated demonstration examples covering all 4 conditions + success & failure (shared with Simple Mode)
     demos = (data.phase8b_addendum or {}).get("demo_examples") or [
-        {"label": "Complete · C3 Success (T005_complete)", "base_id": "T005", "condition": "complete"},
-        {"label": "Complete · C3 False Refusal (T018_complete)", "base_id": "T018", "condition": "complete"},
-        {"label": "Partial · C3 Proper Refusal (T001_partial)", "base_id": "T001", "condition": "partial"},
-        {"label": "Contradictory · C3 Conflict Caught (T001_contradictory)", "base_id": "T001", "condition": "contradictory"},
-        {"label": "Contradictory · C3 Missed Conflict (T044_contradictory)", "base_id": "T044", "condition": "contradictory"},
+        {"label": p["title"], "base_id": p["base_id"], "condition": p["condition"]} for p in SCENARIO_PRESETS
     ]
     st.caption("Quick Demonstration Presets (Successes & Failures Across All 4 Conditions):")
     preset_cols = st.columns(min(4, len(demos)))
@@ -380,12 +378,33 @@ def render_evidence_inspector(data: DashboardData) -> None:
     st.caption("Per-run audit of passages, independent NLI claim signals, citation verification, bidirectional conflicts, and conflict-override risk.")
 
     c1, c2, c3 = st.columns([1.25, 1.5, 1.0])
+    base_ids = sorted({str(v["base_question_id"]) for v in data.benchmark_by_example.values()})
+    default_base = st.session_state.get("pg_base", base_ids[0])
+    default_cond = st.session_state.get("pg_cond", "contradictory")
     with c1:
-        sel_cfg = st.selectbox("Configuration", list(CONFIG_ORDER), index=2, format_func=lambda c: CONFIG_LABELS[c])
+        sel_cfg = st.selectbox(
+            "Configuration",
+            list(CONFIG_ORDER),
+            index=2,
+            format_func=lambda c: CONFIG_LABELS[c],
+            help="Compare full TrustRAG (C3) against baselines (C1–C2) or single-component ablations (C4–C6).",
+        )
     with c2:
-        sel_base = st.selectbox("Base Question", sorted({str(v["base_question_id"]) for v in data.benchmark_by_example.values()}))
+        sel_base = st.selectbox(
+            "Base Question",
+            base_ids,
+            index=base_ids.index(default_base) if default_base in base_ids else 0,
+            help="Synchronized with Try TrustRAG across both Simple Mode and Research Mode.",
+        )
     with c3:
-        sel_cond = st.selectbox("Condition", list(CONDITION_ORDER), index=3)
+        sel_cond = st.selectbox(
+            "Condition",
+            list(CONDITION_ORDER),
+            index=list(CONDITION_ORDER).index(default_cond) if default_cond in CONDITION_ORDER else 3,
+            help="Evidence-quality manipulation condition for the selected base question.",
+        )
+    st.session_state["pg_base"] = sel_base
+    st.session_state["pg_cond"] = sel_cond
 
     eid = f"{sel_base}_{sel_cond}"
     rec = data.by_key.get(f"{sel_cfg}::{eid}")
@@ -706,6 +725,7 @@ def render_experimental_analytics(data: DashboardData) -> None:
     diff_metric = st.selectbox(
         "Difference Metric",
         ["appropriate_abstention", "refusal_f1", "proxy_selective_accuracy", "false_refusal_rate", "contradiction_f1", "candidate_brier", "candidate_aurc"],
+        help="Paired cluster bootstrap (10,000 resamples grouped by base_question_id) for C3 minus each comparison configuration. See sidebar Glossary for metric definitions.",
     )
     pdiffs = data.bootstrap_cis["paired_diff_95_cis"]
     labels = list(pdiffs.keys())
@@ -771,6 +791,7 @@ def render_calibration_explorer(data: DashboardData) -> None:
         "Inspect Reliability & Confidence Distribution",
         ["C3_trustrag_full", "C4_no_evidence_sufficiency", "C5_no_claim_verification", "C6_no_contradiction_detection"],
         format_func=lambda c: CONFIG_LABELS[c],
+        help="Brier and ECE measure probability calibration (lower is better); AUROC and tie-aware AURC measure ranking quality. Definitions are in the Research Glossary.",
     )
     cm = data.metrics_summary["metrics_by_config"][sel_cfg]
     cal = cm["candidate_proxy_calibration"]
@@ -1157,6 +1178,14 @@ def render_methodology_reproducibility(data: DashboardData) -> None:
         "  - Setiawan, Yohanes Andre. *Prompt-Based Abstention Fails Under Misleading Context: A Controlled Study of Small Frozen RAG Models.* `arXiv:2608.22228` (`cs.IR`, GRAB-RAG).\n"
         "  - Chen, Suting, Hua, Peichun, & Xiao, Yunming. *Relevance Is Not Sufficient Evidence: Detecting Evidence Gaps Before Generation in RAG.* `arXiv:2609.37469` (RINSE)."
     )
+
+    st.subheader("Technical Glossary (Research Mode)")
+    with st.expander("Open definitions of metrics, NLI terms & statistical methods", expanded=False):
+        for term, definition in GLOSSARY_TERMS.items():
+            st.markdown(
+                f'<div class="tr-glossary-item"><strong>{html.escape(term)}:</strong> {html.escape(definition)}</div>',
+                unsafe_allow_html=True,
+            )
 
     st.download_button(
         "Download Frozen Policy Manifest (JSON)",

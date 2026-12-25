@@ -1,8 +1,8 @@
 # TrustRAG: A Controlled Evaluation of Evidence Verification and Uncertainty-Aware Abstention in Retrieval-Augmented Generation
 
-> **Status:** Phase 1–8B complete. Refined, publication-ready 8-page offline-first Streamlit + Plotly research dashboard built in [ui/app.py](ui/app.py) over the genuine **`1,200`** Phase 7 Tesla T4 evaluations (`phase7_final_experimental_report.md` + `phase8b_statistical_addendum.md`). All `41` protected artifact/benchmark hashes preserved; metrics remain exploratory (`human_verified: false`, `confirmatory: false`, automated rubric proxies).
+> **Status:** Phase 1–8C complete. Dual-audience offline-first Streamlit + Plotly dashboard built in [ui/app.py](ui/app.py) with **Simple Mode** (default, plain-English 8-page experience) and **Research Mode** (full 8-page scientific evaluation interface with glossary & tooltips) over the genuine **`1,200`** Phase 7 Tesla T4 evaluations (`phase7_final_experimental_report.md` + `phase8b_statistical_addendum.md`). All `41` protected artifact/benchmark hashes preserved; metrics remain exploratory (`human_verified: false`, `confirmatory: false`, automated rubric proxies).
 
-### Launch the Research Dashboard (Offline · No GPU or API Keys Required)
+### Launch the Dual-Mode Dashboard (Offline · No GPU or API Keys Required)
 
 ```powershell
 cd D:\TrustRAG
@@ -11,7 +11,7 @@ pip install -r ui\requirements-dashboard.txt
 D:\TrustRAG\venv\Scripts\streamlit.exe run ui\app.py
 ```
 
-Default local URL: `http://localhost:8501` (supports offline replay of all 1,200 Phase 7 runs across 8 pages, Plotly visualizations, CSV/JSON downloads, and live SHA-256 verification).
+Default local URL: `http://localhost:8501` — opens in **Simple Mode** (*"AI that knows when not to answer."*) with a prominent sidebar switch to **Research Mode**. Both modes share the exact same underlying artifacts, saved-example replay, scenario selection, Plotly visualizations, CSV/JSON downloads, and live SHA-256 verification.
 
 TrustRAG is a modular, research-oriented, local-first framework for the **controlled empirical evaluation** of evidence verification, contradiction detection, and uncertainty-aware abstention in Retrieval-Augmented Generation (RAG).
 
