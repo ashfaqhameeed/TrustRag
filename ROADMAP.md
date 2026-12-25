@@ -243,9 +243,13 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 - [x] **Offline runner, manifest & regression tests:** Added `configs/calibration_phase5c.yaml`, `scripts/run_phase5c_calibration.py` (**runs 100% offline on CPU — zero GPU, zero model downloads!**), and `tests/unit/test_phase5c_calibration_prep.py`.
 
 **Pending Execution:**
-- [ ] Run `scripts/run_phase5c_calibration.py --config configs/calibration_phase5c.yaml` after user approval (and still require actual human verification before any confirmatory claims).
+- [x] **Phase 5D — Offline Exploratory Calibration & Audit (2026-12-25):** Executed `scripts/run_phase5c_calibration.py --config configs/calibration_phase5c.yaml` (`24` nested grouped-CV runs, `100%` offline CPU, zero test access, `human_verified: false`). Preserved `phase5c_exploratory_calibration_results.json` + CSV tables + [experiments/artifacts/phase5d_calibration_report.md](experiments/artifacts/phase5d_calibration_report.md).
+  - Structural fix (`max→min/mean` + `linear→conflict_override`) drove ranking/reliability gains (`AUROC 0.9412→0.9779`, `SelAcc 0.457→0.889`, `AURC 0.3363` vs oracle `0.3153`); `temperature`/`platt` improved probability calibration (`Brier 0.0961→0.0598/0.0527`, `ECE 0.2149→0.1259/0.0994`).
+  - `C3`–`C6` ablation (`mean|conflict_override|temperature`): contradiction detection (`C3` vs `C6`) dominated (`ΔBrier=+0.175`, `ΔAUROC=-0.240`, `ΔSelAcc=-39.9 pp`).
+  - Recommended exploratory candidate (NOT frozen): **`min | conflict_override (ov=0.55) | temperature (abs=0.30)`** (`sFRR=0.000`, `sF1=0.970`, `4/4` fold stability). Noted `configs/colab.yaml` `citation_validity` weight mismatch (`0.00` live vs `0.15` offline) to align prior to Phase 7 freeze.
+- [ ] Complete actual human verification of dev annotations before confirmatory claims, align `citation_validity` YAML weight, and freeze candidate policy before Phase 6/7.
 
-**Exit criteria:** AI-reviewed dataset, offline nested CV framework, tests, lint, and protected hashes all green. **Stopped before calibration execution.**
+**Exit criteria:** Phase 5D offline calibration audited, report & CSVs committed, tests/lint/hashes green. **Stopped before final policy freezing.**
 
 ---
 

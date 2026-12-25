@@ -1,6 +1,6 @@
 # TrustRAG: A Controlled Evaluation of Evidence Verification and Uncertainty-Aware Abstention in Retrieval-Augmented Generation
 
-> **Status:** Phase 1–5B audited; **Phase 5C (AI-Assisted Annotation Finalization & Offline Calibration Prep)** complete locally. Created `paired_dev_64_v1_2_ai_reviewed.jsonl` (`ai_reviewed_exploratory`, `human_verified: false`, `D007_partial` & `D011_contradictory` preserved `unresolved`) plus reproducible **100% offline** nested grouped-CV calibration runner (`scripts/run_phase5c_calibration.py`). Stopped before calibration execution.
+> **Status:** Phase 1–5D (**Exploratory Offline Uncertainty Calibration & Audit**) complete. Across `24` nested grouped-CV runs (`100%` offline CPU, `ai_reviewed_exploratory`, `human_verified: false`), **`min` + `conflict_override` + `temperature`** achieved `Brier=0.0598`, `ECE=0.1259`, `AUROC=0.9724`, `sF1=0.970`, `sFRR=0.000` with `4/4` fold threshold stability (`C3` vs `C6` contradiction ablation dominated: `ΔAUROC=-0.240`). Stopped before final policy freezing & Phase 6/7.
 
 TrustRAG is a modular, research-oriented, local-first framework for the **controlled empirical evaluation** of evidence verification, contradiction detection, and uncertainty-aware abstention in Retrieval-Augmented Generation (RAG).
 
