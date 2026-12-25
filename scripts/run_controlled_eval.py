@@ -25,6 +25,7 @@ from trustrag.evaluation.controlled_runner import (  # noqa: E402
     ABLATION_CONFIGS,
     ALL_SIX_CONFIGS,
     run_controlled_evaluation,
+    write_resume_verification_artifact,
 )
 from trustrag.generation.llm_client import create_llm_client  # noqa: E402
 from trustrag.verification.nli_backend import HuggingFaceNLIBackend, MockNLIBackend  # noqa: E402
@@ -58,6 +59,17 @@ def main() -> None:
         choices=list(ALL_SIX_CONFIGS),
     )
     parser.add_argument("--max-examples", type=int, default=None)
+    parser.add_argument(
+        "--max-new-evaluations",
+        type=int,
+        default=None,
+        help="Optional batch cap (e.g., 200) for resumable batch execution.",
+    )
+    parser.add_argument(
+        "--resume-check-out",
+        default=None,
+        help="Optional JSON path to persist machine-readable resume verification stats.",
+    )
     parser.add_argument("--allow-mock", action="store_true")
     parser.add_argument("--pilot-forbid-test-split", action="store_true")
     parser.add_argument("--continue-on-error", action="store_true")
@@ -101,12 +113,20 @@ def main() -> None:
             nli_backend=nli,
             configs=args.configs,
             max_examples=args.max_examples,
+            max_new_evaluations=args.max_new_evaluations,
             allow_mock=args.allow_mock,
             pilot_forbid_test_split=args.pilot_forbid_test_split,
             continue_on_error=args.continue_on_error,
             sync_fn=sync_fn,
             repo_root=REPO_ROOT,
         )
+        if args.resume_check_out:
+            write_resume_verification_artifact(
+                args.resume_check_out,
+                run_result=result,
+                completed_before=int(result["completed_before"]),
+                checkpoint_path=args.checkpoint,
+            )
         print(json.dumps(result, indent=2))
     finally:
         if nli is not None and hasattr(nli, "unload"):

@@ -284,12 +284,19 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 - [x] **GPU memory & 1,200-run runtime estimate (Tesla T4):** Steady `3,783.2 MB` allocated (`+0.0 MB` drift), peak `3,807.6 MB` (`25.5%` VRAM), RSS `4,466.6 MB`; estimated `~23.3 min` (`~30.3 min` w/ `+30%` buffer) for all `1,200` runs.
 - [x] **Report & hash protection:** Created [experiments/artifacts/phase6b_pilot_report.md](experiments/artifacts/phase6b_pilot_report.md); added the `3` pilot artifacts to protected SHA-256 verification (`35 → 38` protected hashes). Documented `4` non-critical pre-Phase 7 hygiene items (`build_info.json` git commit fallback in ZIP, standalone mid-run export cell, resume-check JSON artifact, outer `[...]` bracket note on `D001_complete`).
 
-**Pending Before Phase 7 Execution:**
-- [ ] Human spot-check & approval of `data/benchmarks/test/paired_test_200_v1_1_hardened.jsonl` (especially `T043`, `T044`, `T045`, `T047`, and `42` textbook questions flagged `pending_live_url_verification`).
-- [ ] Optionally apply non-critical pre-Phase 7 ZIP `build_info.json` & mid-run export cell improvements before rebuilding `TrustRAG_colab_src.zip`.
-- [ ] Only after explicit approval, flip `USER_APPROVED_FINAL_TEST_RUN = True` in [notebooks/TrustRAG_Phase7_Final_Colab.ipynb](notebooks/TrustRAG_Phase7_Final_Colab.ipynb).
+**Completed Phase 6C Pre-Flight Reliability & Reproducibility Improvements (2026-12-25):**
+- [x] **`build_info.json` provenance (`scripts/build_colab_zip.py`, `controlled_runner.py`):** Embeds exact Git commit, branch, dirty flag, UTC build timestamp, source version, and key SHA-256 fingerprints into Colab ZIP; `get_git_state()` falls back to `build_info.json` when `.git/` is absent. Final ZIP rebuilt **after** local commit so `git_dirty: false`.
+- [x] **Resumable batch execution & between-batch downloads (`controlled_runner.py`, `scripts/run_controlled_eval.py`, `TrustRAG_Phase7_Final_Colab.ipynb`):** Added `max_new_evaluations` (`BATCH_SIZE = 200` default = `6` batches of `200`), automatic between-batch downloads when Drive is unavailable (never blocking), and strict `restore_checkpoint_files()` with SHA-256, `config_hash`, `manifest_sha256`, `benchmark_sha256`, and duplicate-key validation.
+- [x] **Machine-readable resume verification (`write_resume_verification_artifact()`):** Persists `*_resume_check.json` confirming `executed_this_call == 0`, `skipped_existing == completed_before`, and `duplicate_keys_detected == 0`.
+- [x] **EM/F1 scoring normalization (`src/trustrag/evaluation/study_analysis.py`):** `strip_citations_and_outer_brackets()` strips inline citation tags (`[c1]`, `[chunk_id:c2]`, `[cb]`, `[p3]`) and balanced outer `[...]` wrappers during EM/F1 scoring while preserving raw stored generation text unmodified.
+- [x] **50-question reference-review worksheet (`scripts/build_test_reference_review_csv.py`):** Saved `data/benchmarks/test/test_v1_1_reference_review_worksheet.csv` (`50` base questions, `8` search-verified authoritative notes, `42` `pending_live_url_verification_and_human_signoff` with blank URLs — zero fabricated URLs — and blank human-review columns).
+- [x] **Safety gate preserved:** `USER_APPROVED_FINAL_TEST_RUN = False` in [notebooks/TrustRAG_Phase7_Final_Colab.ipynb](notebooks/TrustRAG_Phase7_Final_Colab.ipynb); all `38` protected hashes preserved.
 
-**Exit criteria:** Phase 6A & 6B complete & committed. **Stopped before Phase 7 GPU execution and final test-benchmark approval.**
+**Pending Before Phase 7 Execution:**
+- [ ] Human review & approval via `data/benchmarks/test/test_v1_1_reference_review_worksheet.csv` for `data/benchmarks/test/paired_test_200_v1_1_hardened.jsonl`.
+- [ ] Only after explicit approval, upload the post-commit `D:\TrustRAG_exports\TrustRAG_colab_src.zip`, verify Cell 5 SHA-256 & `build_info.json`, and flip `USER_APPROVED_FINAL_TEST_RUN = True` in Cell 7.
+
+**Exit criteria:** Phase 6A, 6B & 6C complete & committed locally; final ZIP rebuilt after commit. **Stopped before Phase 7 GPU execution.**
 
 ---
 

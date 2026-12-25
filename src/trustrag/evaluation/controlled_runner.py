@@ -17,6 +17,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import shutil
 import subprocess
 import time
 import uuid
@@ -63,12 +65,13 @@ def sha256_file(path: str | Path) -> str:
 
 
 def get_git_state(repo_root: str | Path | None = None) -> tuple[str, bool | None]:
-    cwd = str(repo_root) if repo_root else None
+    """Return ``(short_commit, is_dirty)`` from Git, falling back to ``build_info.json``."""
+    cwd = Path(repo_root) if repo_root else Path.cwd()
     try:
         commit = (
             subprocess.check_output(
                 ["git", "rev-parse", "--short", "HEAD"],
-                cwd=cwd,
+                cwd=str(cwd),
                 stderr=subprocess.DEVNULL,
             )
             .decode("utf-8")
@@ -77,7 +80,7 @@ def get_git_state(repo_root: str | Path | None = None) -> tuple[str, bool | None
         dirty_out = (
             subprocess.check_output(
                 ["git", "status", "--porcelain"],
-                cwd=cwd,
+                cwd=str(cwd),
                 stderr=subprocess.DEVNULL,
             )
             .decode("utf-8")
@@ -85,7 +88,175 @@ def get_git_state(repo_root: str | Path | None = None) -> tuple[str, bool | None
         )
         return commit, bool(dirty_out)
     except Exception:
+        # Colab ZIP excludes .git/; read embedded build_info.json if present
+        info_path = cwd / "build_info.json"
+        if info_path.is_file():
+            try:
+                info = json.loads(info_path.read_text(encoding="utf-8"))
+                commit = str(info.get("git_commit") or "unknown")
+                dirty = info.get("git_dirty")
+                return commit, bool(dirty) if dirty is not None else None
+            except Exception:
+                pass
         return "unknown", None
+
+
+def load_build_info(repo_root: str | Path | None = None) -> dict[str, Any] | None:
+    """Load embedded ``build_info.json`` provenance if present."""
+    root = Path(repo_root) if repo_root else Path.cwd()
+    info_path = root / "build_info.json"
+    if not info_path.is_file():
+        return None
+    return json.loads(info_path.read_text(encoding="utf-8"))
+
+
+def write_resume_verification_artifact(
+    output_path: str | Path,
+    *,
+    run_result: dict[str, Any],
+    completed_before: int,
+    checkpoint_path: str | Path,
+) -> dict[str, Any]:
+    """Persist machine-readable checkpoint resume verification stats as JSON."""
+    ckpt = Path(checkpoint_path)
+    seen_keys: set[str] = set()
+    dup_keys = 0
+    if ckpt.is_file():
+        for raw_line in ckpt.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line:
+                continue
+            try:
+                obj = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            key = str(obj.get("key") or "")
+            if not key:
+                continue
+            if key in seen_keys:
+                dup_keys += 1
+            seen_keys.add(key)
+
+    artifact = {
+        "schema_version": "trustrag_resume_check_v1",
+        "verified_utc": datetime.now(timezone.utc).isoformat(),
+        "run_id": run_result.get("run_id"),
+        "config_hash": run_result.get("config_hash"),
+        "checkpoint_path": str(ckpt),
+        "checkpoint_sha256": sha256_file(ckpt) if ckpt.is_file() else None,
+        "completed_before": int(completed_before),
+        "executed_this_call": int(run_result.get("executed_this_call", 0)),
+        "skipped_existing": int(run_result.get("skipped_existing", 0)),
+        "completed_after": int(run_result.get("total_completed", 0)),
+        "total_planned": int(run_result.get("total_planned", 0)),
+        "duplicate_keys_detected": dup_keys,
+        "resume_idempotent": (
+            int(run_result.get("executed_this_call", 0)) == 0
+            and int(run_result.get("skipped_existing", 0)) == int(completed_before)
+            and dup_keys == 0
+        ),
+    }
+    out = Path(output_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(artifact, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return artifact
+
+
+def restore_checkpoint_files(
+    *,
+    source_jsonl: str | Path,
+    source_meta: str | Path,
+    dest_checkpoint_path: str | Path,
+    expected_config_hash: str,
+    expected_manifest_sha256: str,
+    expected_benchmark_sha256: str,
+    expected_jsonl_sha256: str | None = None,
+) -> dict[str, Any]:
+    """Validate and atomically restore a downloaded checkpoint into a fresh runtime.
+
+    Enforces:
+    - Exact ``expected_jsonl_sha256`` match (if supplied)
+    - Exact ``config_hash``, ``manifest_sha256``, and ``benchmark_sha256`` match
+      inside ``.meta.json``
+    - Zero duplicate keys inside the JSONL checkpoint
+    - Valid JSON on every line (skips only a single trailing truncated line if present)
+    - Atomic replacement of destination checkpoint + metadata
+    """
+    src_j = Path(source_jsonl)
+    src_m = Path(source_meta)
+    dst_j = Path(dest_checkpoint_path)
+    dst_m = dst_j.with_suffix(dst_j.suffix + ".meta.json")
+
+    if not src_j.is_file():
+        raise FileNotFoundError(f"Source checkpoint JSONL not found: {src_j}")
+    if not src_m.is_file():
+        raise FileNotFoundError(f"Source checkpoint metadata not found: {src_m}")
+
+    actual_jsonl_sha = sha256_file(src_j)
+    if expected_jsonl_sha256 and actual_jsonl_sha != expected_jsonl_sha256:
+        raise ValueError(
+            f"Checkpoint JSONL SHA-256 mismatch: expected={expected_jsonl_sha256}, actual={actual_jsonl_sha}"
+        )
+
+    meta = json.loads(src_m.read_text(encoding="utf-8"))
+    for field, expected_val in (
+        ("config_hash", expected_config_hash),
+        ("manifest_sha256", expected_manifest_sha256),
+        ("benchmark_sha256", expected_benchmark_sha256),
+    ):
+        stored = meta.get(field)
+        if stored != expected_val:
+            raise ValueError(
+                f"Checkpoint compatibility mismatch on {field!r}: stored={stored!r}, expected={expected_val!r}"
+            )
+
+    raw_lines = src_j.read_text(encoding="utf-8").splitlines()
+    seen_keys: set[str] = set()
+    valid_lines: list[str] = []
+    skipped_truncated_tail = False
+    for idx, raw_line in enumerate(raw_lines):
+        line = raw_line.strip()
+        if not line:
+            continue
+        try:
+            rec = json.loads(line)
+        except json.JSONDecodeError as exc:
+            if idx == len(raw_lines) - 1:
+                skipped_truncated_tail = True
+                continue
+            raise ValueError(f"Corrupt non-trailing line {idx + 1} in checkpoint JSONL: {exc}") from exc
+        key = rec.get("key")
+        if not key:
+            raise ValueError(f"Missing 'key' at line {idx + 1} in checkpoint JSONL.")
+        key_str = str(key)
+        if key_str in seen_keys:
+            raise ValueError(f"Duplicate checkpoint key detected during restore: {key_str!r}")
+        seen_keys.add(key_str)
+        valid_lines.append(line)
+
+    dst_j.parent.mkdir(parents=True, exist_ok=True)
+    tmp_j = dst_j.with_suffix(dst_j.suffix + ".tmp")
+    tmp_m = dst_m.with_suffix(dst_m.suffix + ".tmp")
+    with tmp_j.open("w", encoding="utf-8") as fh:
+        for line in valid_lines:
+            fh.write(line + "\n")
+        fh.flush()
+        os.fsync(fh.fileno())
+    shutil.copy2(src_m, tmp_m)
+    os.replace(tmp_j, dst_j)
+    os.replace(tmp_m, dst_m)
+
+    return {
+        "restored_checkpoint_path": str(dst_j),
+        "restored_meta_path": str(dst_m),
+        "restored_records": len(valid_lines),
+        "source_jsonl_sha256": actual_jsonl_sha,
+        "restored_jsonl_sha256": sha256_file(dst_j),
+        "skipped_truncated_tail": skipped_truncated_tail,
+        "config_hash": expected_config_hash,
+        "manifest_sha256": expected_manifest_sha256,
+        "benchmark_sha256": expected_benchmark_sha256,
+    }
 
 
 def load_frozen_policy_manifest(path: str | Path) -> dict[str, Any]:
@@ -260,6 +431,7 @@ def run_controlled_evaluation(
     nli_backend: NLIBackend | None = None,
     configs: Sequence[ConfigId] = ALL_SIX_CONFIGS,
     max_examples: int | None = None,
+    max_new_evaluations: int | None = None,
     allow_mock: bool = False,
     pilot_forbid_test_split: bool = False,
     continue_on_error: bool = False,
@@ -314,8 +486,10 @@ def run_controlled_evaluation(
     )
 
     store = JSONLCheckpointStore(checkpoint_path, expected_config_hash=fingerprint)
+    completed_before = len(store)
     resolved_run_id = run_id or f"ctrl_{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}_{uuid.uuid4().hex[:8]}"
     git_commit, git_dirty = get_git_state(repo_root)
+    build_info = load_build_info(repo_root)
     is_mock_run = bool(
         getattr(llm_client, "is_mock", False)
         or (nli_backend is not None and getattr(nli_backend, "is_mock", False))
@@ -327,6 +501,8 @@ def run_controlled_evaluation(
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "git_commit": git_commit,
         "git_dirty": git_dirty,
+        "build_source_version": build_info.get("source_version") if build_info else None,
+        "build_info_present": build_info is not None,
         "benchmark_file": str(benchmark_path),
         "benchmark_sha256": benchmark_sha,
         "num_examples": len(examples),
@@ -354,11 +530,14 @@ def run_controlled_evaluation(
     executed = 0
     skipped = 0
     failed = 0
+    batch_limit_reached = False
     policy_status = str(manifest.get("policy_status", "exploratory_ai_reviewed_frozen"))
 
     from trustrag.pipeline import TrustRAGPipeline
 
     for cid in configs:
+        if batch_limit_reached:
+            break
         rc = resolved_configs[cid]
         pipe = TrustRAGPipeline(
             rc,
@@ -371,6 +550,9 @@ def run_controlled_evaluation(
             if store.has(cid, ex.example_id):
                 skipped += 1
                 continue
+            if max_new_evaluations is not None and executed >= int(max_new_evaluations):
+                batch_limit_reached = True
+                break
             try:
                 if sync_fn is not None:
                     sync_fn()
@@ -406,18 +588,26 @@ def run_controlled_evaluation(
                 if not continue_on_error:
                     raise
 
+    total_planned = len(configs) * len(examples)
+    total_completed = len(store)
     return {
         "run_id": resolved_run_id,
         "checkpoint_path": str(checkpoint_path),
         "meta_path": str(store.meta_path),
         "failures_path": str(failures_path) if failed else None,
         "config_hash": fingerprint,
-        "total_planned": len(configs) * len(examples),
-        "total_completed": len(store),
+        "git_commit": git_commit,
+        "git_dirty": git_dirty,
+        "total_planned": total_planned,
+        "completed_before": completed_before,
+        "total_completed": total_completed,
+        "remaining": max(0, total_planned - total_completed),
+        "batch_limit_reached": batch_limit_reached,
+        "max_new_evaluations": max_new_evaluations,
         "executed_this_call": executed,
         "skipped_existing": skipped,
         "failed_this_call": failed,
         "is_mock": is_mock_run,
         "per_config_temperatures": per_config_temps,
-        "complete": len(store) == len(configs) * len(examples),
+        "complete": total_completed == total_planned,
     }

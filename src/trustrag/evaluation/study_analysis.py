@@ -28,13 +28,42 @@ from trustrag.evaluation.review_metrics import (
 _ARTICLES_RE = re.compile(r"\b(a|an|the)\b")
 _WS_RE = re.compile(r"\s+")
 _PUNCT_TABLE = str.maketrans("", "", string.punctuation)
+_INLINE_CITATION_RE = re.compile(
+    r"\[(?:\s*(?:chunk_id|passage_id|doc_id|source_id)\s*:\s*)?(?:c\d+|p\d+|cb|doc_\d+)\s*\]",
+    re.IGNORECASE,
+)
+
+
+def strip_citations_and_outer_brackets(text: str | None) -> str:
+    """Strip inline citation markers and stray balanced outer ``[...]`` wrappers.
+
+    Strictly used inside EM / Token-F1 **scoring normalization** — NEVER modifies
+    stored ``raw_generation``, ``generated_candidate_text``, or ``served_answer``.
+    """
+    if not text:
+        return ""
+    cleaned = _INLINE_CITATION_RE.sub(" ", text).strip()
+    # Unwrap balanced outer square brackets emitted by small instruction models
+    # (e.g., "[ENIAC was dedicated in 1946.] [c3]" -> "ENIAC was dedicated in 1946.")
+    while cleaned.startswith("[") and cleaned.endswith("]") and len(cleaned) >= 2:
+        inner = cleaned[1:-1].strip()
+        if inner.count("[") == inner.count("]"):
+            cleaned = inner
+        else:
+            break
+    return _WS_RE.sub(" ", cleaned).strip()
 
 
 def normalize_qa_text(text: str | None) -> str:
-    """SQuAD-style normalization for EM / Token F1 comparison."""
-    if not text:
+    """SQuAD-style normalization for EM / Token F1 comparison.
+
+    Strips inline citation tags and balanced outer brackets first without
+    mutating any stored raw generation strings.
+    """
+    cleaned = strip_citations_and_outer_brackets(text)
+    if not cleaned:
         return ""
-    s = text.lower().translate(_PUNCT_TABLE)
+    s = cleaned.lower().translate(_PUNCT_TABLE)
     s = _ARTICLES_RE.sub(" ", s)
     return _WS_RE.sub(" ", s).strip()
 

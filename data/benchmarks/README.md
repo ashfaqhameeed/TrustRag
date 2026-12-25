@@ -11,6 +11,7 @@
 - `dev/dev_retrieval_corpus_validation.json` — Automated uniqueness & provenance audit (`valid: true`).
 - `test/paired_test_200.jsonl` — **50 base test questions × 4 paired conditions = 200 cases** (original `v1.0`, preserved unmodified, SHA-256 `015d14de...`).
 - `test/paired_test_200_v1_1_hardened.jsonl` — **Phase 6A hardened held-out test split** (`50 × 4 = 200` cases, SHA-256 `4f6bfa7a...`, `annotation_status: "ai_reviewed_pending_human_approval"`, `human_verified: false`). Eliminates `35 → 0` gold/synonym leaks in `partial`/`missing`, narrows condition overlap spread `0.554 → 0.050` (`0.904 / 0.897 / 0.890 / 0.854`), fixes `4` questions (`T043`, `T044`, `T045`, `T047`), and makes `22` `conflict` passages internally coherent. See `test/test_v1_1_review_report.md` and `test/test_v1_1_changelog.json`. **Awaiting human approval before Phase 7 GPU run.**
+- `test/test_v1_1_reference_review_worksheet.csv` — **Compact 50-question reference-review worksheet** (`T001`–`T050`, gold answers, all passages, `8` search-verified authoritative notes, `42` `pending_live_url_verification_and_human_signoff`, blank human-review columns).
 - `validation_report.json` — Automated audit produced by `scripts/build_paired_benchmark.py`.
 - `MANUAL_REVIEW_CHECKLIST.md` — Blank per-question hardening & manual factual verification checklist covering all `16` dev (`D001`–`D016`) and `50` test (`T001`–`T050`) base questions.
 
