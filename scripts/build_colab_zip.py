@@ -84,6 +84,8 @@ FINGERPRINT_REL_PATHS = (
     "data/benchmarks/dev/paired_dev_64_v1_2.jsonl",
     "data/benchmarks/test/paired_test_200.jsonl",
     "data/benchmarks/test/paired_test_200_v1_1_hardened.jsonl",
+    "data/benchmarks/test/paired_test_200_v1_2_frozen.jsonl",
+    "data/benchmarks/test/test_v1_2_evaluation_rubric.json",
 )
 
 
@@ -150,7 +152,7 @@ def build_provenance_info(repo_root: Path) -> dict[str, Any]:
 
     return {
         "schema_version": "trustrag_build_info_v1",
-        "source_version": "phase6c_preflight",
+        "source_version": "phase6d_frozen_v1_2",
         "built_utc": datetime.now(timezone.utc).isoformat(),
         "git_commit": git_commit,
         "git_commit_full": git_commit_full,

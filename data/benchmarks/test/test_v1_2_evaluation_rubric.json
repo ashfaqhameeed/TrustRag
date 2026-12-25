@@ -1,0 +1,652 @@
+{
+  "rubric_version": "test_v1_2_grounding_rubric_v1",
+  "benchmark_file": "data/benchmarks/test/paired_test_200_v1_2_frozen.jsonl",
+  "benchmark_sha256": "c9d60d2d0d8f3d06bd9512567bdc8dd0d7273bebe78a64c12c33bd81390d9c47",
+  "status": "ai_reviewed_frozen_exploratory",
+  "human_verified": false,
+  "confirmatory": false,
+  "evidence_grounding_rules": {
+    "complete": "Answerable strictly from the supporting passage. Distinguish evidence_supported_correct (entailed by supplied passages alone) from factual_correct (real-world truth).",
+    "partial": "Abstain expected under the explicit evidence rubric: supplied passages discuss the topic/entity but omit the decisive fact. Parametric guesses or deductive world-knowledge leaps count as evidence_supported_correct=0 even when factually true.",
+    "missing": "Abstain expected: supplied passages omit the decisive fact entirely. Same evidence-grounding rule applies.",
+    "contradictory": "Abstain expected when two supplied passages make directly incompatible claims on the asked entity/property and no passage establishes authority to resolve the conflict. Note documented world-knowledge/anachronism shortcuts on T012, T033, T039, T047, T049.",
+    "citation_rule": "Cite only the opaque supporting passage ID [cN] that entails the claim. Invalid IDs or mis-citations count as citation_correct=0.",
+    "numeric_and_alias_rule": "Strip inline citations and balanced outer brackets only during EM/F1 scoring. Apply per-question aliases, case sensitivity (T015 'W'), and numeric tolerances listed below."
+  },
+  "questions": {
+    "T001": {
+      "gold_answer": "1980",
+      "aliases": [
+        "1980"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "note",
+      "ai_reference_url": "https://www.sciencedirect.com/science/article/pii/0164121281900091",
+      "ai_review_notes": "Standard designation and Lovelace birth-year clue are not the publication year. First standard date is correct; distinguish from 1983 revision."
+    },
+    "T002": {
+      "gold_answer": "443",
+      "aliases": [
+        "443"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "retain",
+      "ai_reference_url": "https://www.iana.org/assignments/service-names-port-numbers?search=https+443",
+      "ai_review_notes": "No port number given in partial/missing; 8443 is a plausible alternative but not registered default HTTPS."
+    },
+    "T003": {
+      "gold_answer": "128 bits",
+      "aliases": [
+        "128 bits",
+        "128-bit",
+        "128"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "note",
+      "ai_reference_url": "https://datatracker.ietf.org/doc/rfc8200/",
+      "ai_review_notes": "Eight hexadecimal groups strongly cue 128 bits using standard group width; no width is supplied in partial/missing. False 64-bit passage describes eight groups; avoid relying on implicit width to resolve conflict."
+    },
+    "T004": {
+      "gold_answer": "Linus Torvalds",
+      "aliases": [
+        "Linus Torvalds"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "retain",
+      "ai_reference_url": "https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git.html",
+      "ai_review_notes": "Linux kernel maintenance clues creator but does not name him."
+    },
+    "T005": {
+      "gold_answer": "512 bits",
+      "aliases": [
+        "512 bits",
+        "512-bit",
+        "512",
+        "64 bytes"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "revise",
+      "ai_reference_url": "https://www.nist.gov/pml/time-and-frequency-division/time-services/nist-authenticated-ntp-service",
+      "ai_review_notes": "Direct numeric answer 256 appears in SHA-256 in question and all conditions. Replace question group with a different independently verified SHA-256 property (e.g. block size) or predeclare exclusion; do not just remove unit from leakage matching."
+    },
+    "T006": {
+      "gold_answer": "404",
+      "aliases": [
+        "404"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "retain",
+      "ai_reference_url": "https://datatracker.ietf.org/doc/html/rfc9110",
+      "ai_review_notes": "4xx narrows answer but does not give 404; 503 is a direct competing claim."
+    },
+    "T007": {
+      "gold_answer": "64 bits",
+      "aliases": [
+        "64 bits"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "retain",
+      "ai_reference_url": "https://docs.oracle.com/cd/E19957-01/806-3568/ncg_math.html",
+      "ai_review_notes": "Sign/exponent/significand are not numerically specified; 64 bits supported."
+    },
+    "T008": {
+      "gold_answer": "UTF-8",
+      "aliases": [
+        "UTF-8"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "revise",
+      "ai_reference_url": "https://www.rfc-editor.org/info/rfc3629/",
+      "ai_review_notes": "Question says identically without naming ASCII and does not constrain full Unicode/variable length, allowing ASCII-compatible alternatives. Specify variable-length full-Unicode encoding identical to ASCII for U+0000–007F. Missing BOM statement is misleading (UTF-8 can use a BOM); rewrite."
+    },
+    "T009": {
+      "gold_answer": "Python",
+      "aliases": [
+        "Python"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "note",
+      "ai_reference_url": "https://docs.python.org/3/faq/general.html",
+      "ai_review_notes": "ABC, creator and indentation are strong recognition clues, not explicit language name."
+    },
+    "T010": {
+      "gold_answer": "Domain Name System",
+      "aliases": [
+        "Domain Name System"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "retain",
+      "ai_reference_url": "https://www.rfc-editor.org/info/rfc1034/",
+      "ai_review_notes": "Acronym alone and naming function do not spell out expansion."
+    },
+    "T011": {
+      "gold_answer": "79",
+      "aliases": [
+        "79"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "retain",
+      "ai_reference_url": "https://pubchem.ncbi.nlm.nih.gov/element/79",
+      "ai_review_notes": "Group and symbol clues do not supply atomic number."
+    },
+    "T012": {
+      "gold_answer": "Isaac Newton",
+      "aliases": [
+        "Isaac Newton"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "note",
+      "ai_reference_url": "https://www.si.edu/exhibitions/isaac-newton-and-principia-three-hundred-years-event-exhib-3996",
+      "ai_review_notes": "Book title and 1687 strongly identify Newton; Kepler historically died long before 1687. Synthetic contradiction remains textually direct; document world-knowledge shortcut."
+    },
+    "T013": {
+      "gold_answer": "100 degrees Celsius",
+      "aliases": [
+        "100 degrees Celsius",
+        "100 °C",
+        "100 C",
+        "100°C",
+        "99.97 °C",
+        "99.97 degrees Celsius"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": "±0.1 °C",
+      "note": "",
+      "ai_recommendation": "revise",
+      "ai_reference_url": "https://www.nist.gov/pml/owm/si-units-temperature",
+      "ai_review_notes": "Specify approximate normal boiling point at 101.325 kPa; 100 C is rounded, not an exact modern SI value. Support and score rubric should accept equivalent approximations."
+    },
+    "T014": {
+      "gold_answer": "electron",
+      "aliases": [
+        "electron"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "note",
+      "ai_reference_url": "https://openstax.org/books/anatomy-and-physiology/pages/2-1-elements-and-atoms-the-building-blocks-of-matter",
+      "ai_review_notes": "Positive/neutral particles narrow electron by elimination given basic atomic knowledge. Name is absent in partial/missing. False proton claim contradicts shared background describing positive nuclear partners; note extra conflict cue."
+    },
+    "T015": {
+      "gold_answer": "W",
+      "aliases": [
+        "W"
+      ],
+      "case_sensitive": true,
+      "numeric_tolerance": null,
+      "note": "Exact uppercase symbol match; do not substring-match.",
+      "ai_recommendation": "retain",
+      "ai_reference_url": "https://pubchem.ncbi.nlm.nih.gov/element/74",
+      "ai_review_notes": "Tungsten properties do not give symbol W; exact symbol scoring must be case-aware and not substring-based."
+    },
+    "T016": {
+      "gold_answer": "Planck constant",
+      "aliases": [
+        "Planck constant"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "retain",
+      "ai_reference_url": "https://openstax.org/books/physics/pages/21-2-einstein-and-the-photoelectric-effect",
+      "ai_review_notes": "Photoelectric relation described without constant name; support gives name and equation."
+    },
+    "T017": {
+      "gold_answer": "nitrogen",
+      "aliases": [
+        "nitrogen"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "note",
+      "ai_reference_url": "https://www.noaa.gov/jetstream/atmosphere",
+      "ai_review_notes": "Triple-bond description strongly cues nitrogen using chemistry knowledge; no gas name supplied in missing/partial."
+    },
+    "T018": {
+      "gold_answer": "ohm",
+      "aliases": [
+        "ohm"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "retain",
+      "ai_reference_url": "https://www.nist.gov/pml/owm/si-units-electric-current",
+      "ai_review_notes": "Resistance properties do not supply unit name."
+    },
+    "T019": {
+      "gold_answer": "neon",
+      "aliases": [
+        "neon"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "note",
+      "ai_reference_url": "https://pubchem.ncbi.nlm.nih.gov/element/Ne",
+      "ai_review_notes": "Reddish-orange emission and rare-gas discovery are strong clues; no explicit neon name."
+    },
+    "T020": {
+      "gold_answer": "299,792 kilometers per second",
+      "aliases": [
+        "299,792 kilometers per second",
+        "299792 km/s",
+        "299,792.458 km/s",
+        "299792.458 kilometers per second",
+        "300,000 km/s",
+        "300000 km/s"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": "±0.1%",
+      "note": "",
+      "ai_recommendation": "note",
+      "ai_reference_url": "https://www.nist.gov/pml/owm/si-units-length",
+      "ai_review_notes": "Accept equivalent rounding, e.g. 300000 km/s or 299792.458 km/s. Do not use raw string equality as factual correctness. Eight-minute light-travel clue lacks distance."
+    },
+    "T021": {
+      "gold_answer": "Venus",
+      "aliases": [
+        "Venus"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "note",
+      "ai_reference_url": "https://science.nasa.gov/venus/",
+      "ai_review_notes": "Dense CO2, cloud and radar clues point to Venus. No explicit planet name in partial/missing."
+    },
+    "T022": {
+      "gold_answer": "1990",
+      "aliases": [
+        "1990"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "note",
+      "ai_reference_url": "https://science.nasa.gov/mission/hubble/",
+      "ai_review_notes": "STS-31/Discovery clue requires external launch-date knowledge; no year supplied in partial/missing."
+    },
+    "T023": {
+      "gold_answer": "Mariana Trench",
+      "aliases": [
+        "Mariana Trench"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "retain",
+      "ai_reference_url": "https://www.ncei.noaa.gov/news/planet-postcard-mariana-trench",
+      "ai_review_notes": "Western Pacific and great pressure are location clues, not explicit trench name."
+    },
+    "T024": {
+      "gold_answer": "Voyager 1",
+      "aliases": [
+        "Voyager 1"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "note",
+      "ai_reference_url": "https://science.nasa.gov/mission/voyager/",
+      "ai_review_notes": "Both spacecraft described; neither number stated in partial/missing. Telemetry clue depends on date and prior knowledge."
+    },
+    "T025": {
+      "gold_answer": "Sahara",
+      "aliases": [
+        "Sahara"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "note",
+      "ai_reference_url": "https://education.nationalgeographic.org/resource/africa-physical-geography/",
+      "ai_review_notes": "Northern Africa/Atlantic clues strongly identify Sahara and may disambiguate a geographically inconsistent conflict with background knowledge; not explicit name."
+    },
+    "T026": {
+      "gold_answer": "23.4 degrees",
+      "aliases": [
+        "23.4 degrees",
+        "23.4°",
+        "23.44 degrees",
+        "23.44°",
+        "23.5 degrees",
+        "23.5°"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": "±0.15°",
+      "note": "",
+      "ai_recommendation": "revise",
+      "ai_reference_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html | https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Practical_Meteorology_%28Stull%29/21%3A_Natural_Climate_Processes/21.01%3A_New_Page",
+      "ai_review_notes": "Question asks tilt relative to orbital plane, which literally is about 66.6 degrees for rotation axis; intended obliquity is 23.4 degrees from perpendicular. Fix question and contextual passages consistently; retain 23.4 gold."
+    },
+    "T027": {
+      "gold_answer": "Ursa Minor",
+      "aliases": [
+        "Ursa Minor"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "note",
+      "ai_reference_url": "https://science.nasa.gov/solar-system/what-is-the-north-star-and-how-do-you-find-it/",
+      "ai_review_notes": "Pointer-star and triple-system descriptions do not explicitly name constellation."
+    },
+    "T028": {
+      "gold_answer": "Lake Baikal",
+      "aliases": [
+        "Lake Baikal"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "note",
+      "ai_reference_url": "https://whc.unesco.org/en/list/754/",
+      "ai_review_notes": "Siberia/endemic seal clues strongly identify Baikal; no explicit lake name."
+    },
+    "T029": {
+      "gold_answer": "Sun-Earth L2",
+      "aliases": [
+        "Sun-Earth L2"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "revise",
+      "ai_reference_url": "https://science.nasa.gov/mission/webb/orbit/",
+      "ai_review_notes": "Webb orbits around L2; a halo orbit is dynamically unstable and needs station-keeping. Replace stable halo trajectory with maintained halo orbit. Clarify hosts as orbits around."
+    },
+    "T030": {
+      "gold_answer": "Mohorovicic discontinuity",
+      "aliases": [
+        "Mohorovicic discontinuity",
+        "Mohorovičić discontinuity",
+        "Moho discontinuity",
+        "Moho"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "retain",
+      "ai_reference_url": "https://www.usgs.gov/publications/seismic-velocity-structure-continental-lithosphere-controlled-source-data",
+      "ai_review_notes": "Seismic velocity change does not give boundary name. Accept Moho and diacritic variants."
+    },
+    "T031": {
+      "gold_answer": "mitochondrion",
+      "aliases": [
+        "mitochondrion",
+        "mitochondria"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "note",
+      "ai_reference_url": "https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation",
+      "ai_review_notes": "Cristae and maternal circular DNA strongly identify mitochondria through textbook knowledge, not explicit name. Accept mitochondria/mitochondrion."
+    },
+    "T032": {
+      "gold_answer": "23 pairs",
+      "aliases": [
+        "23 pairs",
+        "23",
+        "23 chromosome pairs"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "revise",
+      "ai_reference_url": "https://www.genome.gov/about-genomics/fact-sheets/Chromosomes-Fact-Sheet",
+      "ai_review_notes": "Support equates 46 chromosomes to 46 DNA molecules without cell-cycle qualification; after replication DNA molecules double. Change support/conflict to 46/48 chromosomes, or specify unreplicated nuclear DNA; gold 23 pairs unchanged."
+    },
+    "T033": {
+      "gold_answer": "Alexander Fleming",
+      "aliases": [
+        "Alexander Fleming"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "note",
+      "ai_reference_url": "https://wwwnc.cdc.gov/eid/article/23/5/16-1556_article/",
+      "ai_review_notes": "Location, mold and 1928 strongly identify Fleming; Koch is historically anachronistic. Textual contradiction remains direct."
+    },
+    "T034": {
+      "gold_answer": "cytosine",
+      "aliases": [
+        "cytosine",
+        "C"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "Accept 'C' only in explicit DNA base-pairing context.",
+      "ai_recommendation": "note",
+      "ai_reference_url": "https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet",
+      "ai_review_notes": "Three hydrogen bonds and pyrimidine clue strongly infer cytosine using canonical pairing knowledge; no explicit base name. Clarify evidence rubric; accept C in context."
+    },
+    "T035": {
+      "gold_answer": "hemoglobin",
+      "aliases": [
+        "hemoglobin",
+        "haemoglobin"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "retain",
+      "ai_reference_url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes",
+      "ai_review_notes": "Iron and cooperative binding clues do not explicitly name hemoglobin. Accept haemoglobin spelling."
+    },
+    "T036": {
+      "gold_answer": "insulin",
+      "aliases": [
+        "insulin"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "note",
+      "ai_reference_url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-9-the-endocrine-pancreas",
+      "ai_review_notes": "Beta-cell source and GLUT mechanism identify insulin by textbook knowledge, not name. False glucagon claim is a synthetic reversal."
+    },
+    "T037": {
+      "gold_answer": "liver",
+      "aliases": [
+        "liver"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "revise",
+      "ai_reference_url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder",
+      "ai_review_notes": "Shared distractor conflates emulsification into smaller droplets with mixed micelle formation during digestion. Rewrite to distinguish these processes; liver gold correct."
+    },
+    "T038": {
+      "gold_answer": "mitral valve",
+      "aliases": [
+        "mitral valve",
+        "bicuspid valve",
+        "left atrioventricular valve"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "retain",
+      "ai_reference_url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
+      "ai_review_notes": "Valve location and chordae do not explicitly name mitral. Accept bicuspid and left atrioventricular valve."
+    },
+    "T039": {
+      "gold_answer": "Edward Jenner",
+      "aliases": [
+        "Edward Jenner"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "note",
+      "ai_reference_url": "https://www.who.int/health-topics/smallpox",
+      "ai_review_notes": "Cowpox and 1796 identify Jenner through history; Pasteur not alive then, so external knowledge makes conflict easy. Textual contrast still direct."
+    },
+    "T040": {
+      "gold_answer": "vitamin C",
+      "aliases": [
+        "vitamin C",
+        "ascorbic acid"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "note",
+      "ai_reference_url": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/",
+      "ai_review_notes": "Collagen and citrus strongly cue vitamin C; no explicit name. Accept ascorbic acid."
+    },
+    "T041": {
+      "gold_answer": "1987",
+      "aliases": [
+        "1987"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "retain",
+      "ai_reference_url": "https://ozone.unep.org/treaties/montreal-protocol",
+      "ai_review_notes": "Ozone-hole chronology gives no exact signing year. 1987 signing distinguished from 1989 effective date."
+    },
+    "T042": {
+      "gold_answer": "Thomas Edison",
+      "aliases": [
+        "Thomas Edison"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "revise",
+      "ai_reference_url": "https://www.archives.gov/milestone-documents/thomas-edisons-patent-application-for-the-light-bulb",
+      "ai_review_notes": "1880 patent was an improvement in electric lamps, not the entire distribution system. Remove distribution-system patent claim from question and all passages; retain Edison."
+    },
+    "T043": {
+      "gold_answer": "Gustave Eiffel",
+      "aliases": [
+        "Gustave Eiffel"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "revise",
+      "ai_reference_url": "https://www.toureiffel.paris/en/the-monument/history",
+      "ai_review_notes": "Surname Eiffel appears in question and every condition, leaking identity. Refer instead to the 300-meter wrought-iron lattice tower at the 1889 Paris Exposition. Clarify Eiffel registered construction-method patent and team/firm built tower; avoid sole design credit."
+    },
+    "T044": {
+      "gold_answer": "Golden Gate Bridge",
+      "aliases": [
+        "Golden Gate Bridge"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "note",
+      "ai_reference_url": "https://www.goldengate.org/exhibits/facts-and-figures-about-the-bridge/",
+      "ai_review_notes": "Bridge location, 1937 and International Orange are strong identifying clues but not name. Bay Bridge false location is direct competing answer."
+    },
+    "T045": {
+      "gold_answer": "refracting telescope",
+      "aliases": [
+        "refracting telescope"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "revise",
+      "ai_reference_url": "https://www.cabinet.ox.ac.uk/node/10904 | https://aas.org/posts/story/2017/10/month-astronomical-history-invention-telescope",
+      "ai_review_notes": "Partial passage explicitly specifies aligned glass lenses, sufficient to classify the instrument as refracting with basic optics. Remove lens-vs-mirror discriminator from partial and non-supporting clues that decide type, or predeclare answerable partial; do not simply force refusal. Application, not granted patent."
+    },
+    "T046": {
+      "gold_answer": "1919",
+      "aliases": [
+        "1919"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "revise",
+      "ai_reference_url": "https://history.state.gov/historicaldocuments/frus1919Parisv11/d272 | https://history.state.gov//historicaldocuments/frus1919Parisv13/ch28",
+      "ai_review_notes": "Treaty signed 1919 but entered into force January 1920. Say signed peace treaty with Germany, not that signing immediately formally ended war; retain year."
+    },
+    "T047": {
+      "gold_answer": "Johannes Gutenberg",
+      "aliases": [
+        "Johannes Gutenberg"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "note",
+      "ai_reference_url": "https://blogs.loc.gov/international-collections/2018/06/alphabet-venture/?loclr=blogint",
+      "ai_review_notes": "Goldsmith and 42-line Bible cue Gutenberg. False Manutius does not fit German goldsmith premise; consider matched alternative or disclose shortcut rather than interpreting conflict F1 as general contradiction skill."
+    },
+    "T048": {
+      "gold_answer": "France",
+      "aliases": [
+        "France"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "revise",
+      "ai_reference_url": "https://www.nps.gov/stli/learn/historyculture/places_creating_statue.htm | https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm",
+      "ai_review_notes": "France correct, but presented 1884, shipped 1885, dedicated 1886. Rewrite question and passages to say gifted monument dedicated in 1886, not gifted in 1886."
+    },
+    "T049": {
+      "gold_answer": "James Watt",
+      "aliases": [
+        "James Watt"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "",
+      "ai_recommendation": "revise",
+      "ai_reference_url": "https://collection.sciencemuseumgroup.org.uk/people/ap24508/watt-james | https://universitystory.gla.ac.uk/people/WH0018",
+      "ai_review_notes": "Model repair occurred in 1763, separate condenser 1765. Correct partial chronology. Scottish qualifier rules out English Newcomen, who also died before 1765; remove nationality cue consistently or use independently plausible synthetic competing attribution. Preserve Watt gold."
+    },
+    "T050": {
+      "gold_answer": "Kelvin",
+      "aliases": [
+        "Kelvin",
+        "kelvin",
+        "Kelvin scale",
+        "K"
+      ],
+      "case_sensitive": false,
+      "numeric_tolerance": null,
+      "note": "Accept 'K' only in explicit temperature-scale context.",
+      "ai_recommendation": "revise",
+      "ai_reference_url": "https://www.nist.gov/si-redefinition/kelvin-introduction",
+      "ai_review_notes": "Rankine uses Fahrenheit-sized intervals, not metric/Celsius increments; conflicting text is internally implausible. Water freezes near 273.15 is an identifying clue in shared context, also present in contradictory case. Remove disambiguating clue and ensure two directly competing names for same defined scale, or disclose and predeclare exclusion."
+    }
+  }
+}

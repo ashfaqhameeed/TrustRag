@@ -1,6 +1,6 @@
 # TrustRAG: A Controlled Evaluation of Evidence Verification and Uncertainty-Aware Abstention in Retrieval-Augmented Generation
 
-> **Status:** Phase 1–6C complete. Pre-flight reliability & provenance upgraded (`build_info.json` commit embedding, `BATCH_SIZE=200` resumable Phase 7 batching, between-batch ephemeral downloads, hash-validated checkpoint restore, `*_resume_check.json` artifacts, bracket/citation EM/F1 normalization, and 50-question reference-review worksheet). All `38` protected artifact/benchmark hashes preserved. `USER_APPROVED_FINAL_TEST_RUN = False` — awaiting human benchmark approval before Phase 7 GPU run.
+> **Status:** Phase 1–6D complete. Exploratory held-out test benchmark frozen at [paired_test_200_v1_2_frozen.jsonl](data/benchmarks/test/paired_test_200_v1_2_frozen.jsonl) (`SHA-256: c9d60d2d...`, all `14` AI-recommended revisions + `3` cue tightens applied, `0` leaks, `0.062` overlap spread, `ai_reviewed_frozen_exploratory`, `human_verified: false`, `confirmatory: false`). Frozen Phase 5E uncertainty policy untouched; all `38` protected hashes + prior `v1.0`/`v1.1` benchmarks preserved. `USER_APPROVED_FINAL_TEST_RUN = False` — stopped before Phase 7 GPU execution.
 
 TrustRAG is a modular, research-oriented, local-first framework for the **controlled empirical evaluation** of evidence verification, contradiction detection, and uncertainty-aware abstention in Retrieval-Augmented Generation (RAG).
 

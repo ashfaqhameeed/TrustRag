@@ -277,7 +277,10 @@ def validate_paired_benchmarks(
             status = ex.cue_metadata.get("annotation_status")
             if status == "provisional_pending_manual_review":
                 provisional_count += 1
-            elif status == "ai_reviewed_pending_human_approval":
+            elif status in {
+                "ai_reviewed_pending_human_approval",
+                "ai_reviewed_frozen_exploratory",
+            }:
                 ai_reviewed_count += 1
             elif status == "manually_reviewed":
                 reviewed_count += 1

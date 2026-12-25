@@ -45,7 +45,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--benchmark",
-        default=str(REPO_ROOT / "data/benchmarks/test/paired_test_200_v1_1_hardened.jsonl"),
+        default=str(REPO_ROOT / "data/benchmarks/test/paired_test_200_v1_2_frozen.jsonl"),
     )
     parser.add_argument(
         "--checkpoint",

@@ -292,11 +292,16 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 - [x] **50-question reference-review worksheet (`scripts/build_test_reference_review_csv.py`):** Saved `data/benchmarks/test/test_v1_1_reference_review_worksheet.csv` (`50` base questions, `8` search-verified authoritative notes, `42` `pending_live_url_verification_and_human_signoff` with blank URLs — zero fabricated URLs — and blank human-review columns).
 - [x] **Safety gate preserved:** `USER_APPROVED_FINAL_TEST_RUN = False` in [notebooks/TrustRAG_Phase7_Final_Colab.ipynb](notebooks/TrustRAG_Phase7_Final_Colab.ipynb); all `38` protected hashes preserved.
 
-**Pending Before Phase 7 Execution:**
-- [ ] Human review & approval via `data/benchmarks/test/test_v1_1_reference_review_worksheet.csv` for `data/benchmarks/test/paired_test_200_v1_1_hardened.jsonl`.
-- [ ] Only after explicit approval, upload the post-commit `D:\TrustRAG_exports\TrustRAG_colab_src.zip`, verify Cell 5 SHA-256 & `build_info.json`, and flip `USER_APPROVED_FINAL_TEST_RUN = True` in Cell 7.
+**Completed Phase 6D Reference Reconciliation & Benchmark Freeze (2026-12-25):**
+- [x] **Reconciled all `50` base questions (`scripts/create_test_benchmark_v1_2.py`):** Validated `data/benchmarks/test/test_v1_1_AI_reference_review.csv` (`50/50` exact ID match, `14` `revise`, `22` `note`, `14` `retain`, `human_verified: false`). Created **`data/benchmarks/test/paired_test_200_v1_2_frozen.jsonl`** (`SHA-256: c9d60d2d0d8f3d06bd9512567bdc8dd0d7273bebe78a64c12c33bd81390d9c47`), **`test_v1_2_evaluation_rubric.json`**, `test_v1_2_changelog.json`, `test_v1_2_validation.json`, and `test_v1_2_freeze_report.md` (preserving `v1.0`, `v1.1`, and all `38` protected hashes untouched).
+- [x] **All `14` revisions + `3` cue tightens applied:** Fixed `T005` (`SHA-256` leak → block size `512 bits`), `T008` (US-ASCII/UTF-8 BOM), `T013` (`101.325 kPa`), `T026` (perpendicular to orbital plane), `T029` (unstable L2 maintained halo orbit), `T032` (chromosomes vs. DNA molecules), `T037` (emulsification vs. micelles), `T042` (Edison 1880 lamp patent scope), `T043` (`Eiffel` surname leak removed), `T045` (`glass lenses` removed from `partial`), `T046` (1919 signing vs. 1920 force), `T048` (1884/1885/1886 Statue of Liberty dates), `T049` (1763 repair vs. 1765 condenser, removed `Scottish`), `T050` (removed `273.15` clue), plus `T003`, `T014`, `T047`.
+- [x] **Validated integrity & balance:** `valid: True`, `errors: []`, `warnings: []`, `0` gold/synonym leaks, `0` artificial cue hits, `0/0/0/0` dev–test leakage, overlap spread `0.062` (`0.913 / 0.903 / 0.883 / 0.851`).
+- [x] **Phase 7 configured & gated:** Updated `TrustRAG_Phase7_Final_Colab.ipynb`, `scripts/run_controlled_eval.py`, and `scripts/build_colab_zip.py` to target `paired_test_200_v1_2_frozen.jsonl` while keeping `USER_APPROVED_FINAL_TEST_RUN = False`.
 
-**Exit criteria:** Phase 6A, 6B & 6C complete & committed locally; final ZIP rebuilt after commit. **Stopped before Phase 7 GPU execution.**
+**Pending Before Phase 7 Execution:**
+- [ ] Explicit approval to flip `USER_APPROVED_FINAL_TEST_RUN = True` in [notebooks/TrustRAG_Phase7_Final_Colab.ipynb](notebooks/TrustRAG_Phase7_Final_Colab.ipynb) and run the `1,200`-evaluation study on Colab T4 using the post-commit `D:\TrustRAG_exports\TrustRAG_colab_src.zip`.
+
+**Exit criteria:** Phase 6A–6D complete & committed locally; post-commit ZIP rebuilt with exact `build_info.json`. **Stopped before Phase 7 GPU execution.**
 
 ---
 
