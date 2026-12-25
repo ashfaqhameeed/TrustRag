@@ -1,0 +1,51 @@
+{
+  "adaptive_retrieval_enabled": false,
+  "benchmark_file": "/content/TrustRAG/data/benchmarks/dev/paired_dev_64_v1_2.jsonl",
+  "benchmark_mode": "fixed_context",
+  "benchmark_sha256": "dfe0b0f2c06fe8ffb9cb8ce31eeb20e657f0373c7c5b8f6e1697f34c2e294c9f",
+  "config_hash": "ebcf7fa8f3466e7edd95fd158379e46d46b6a2c05a25b35819b7ec65f50b8dde",
+  "configs": [
+    "C1_conventional_rag",
+    "C2_prompt_abstention_rag",
+    "C3_trustrag_full",
+    "C4_no_evidence_sufficiency",
+    "C5_no_claim_verification",
+    "C6_no_contradiction_detection"
+  ],
+  "confirmatory": false,
+  "created_utc": "2026-12-25T06:29:56.530345+00:00",
+  "generator_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "git_commit": "unknown",
+  "git_dirty": null,
+  "hardware": {
+    "available_ram_gb": 7.54,
+    "cpu_count_logical": 2,
+    "cuda_available": true,
+    "gpu_name": "Tesla T4",
+    "gpu_vram_total_gb": 14.56,
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "python_version": "3.13.18",
+    "torch_version": "2.14.1+cu130",
+    "total_ram_gb": 12.67
+  },
+  "human_verified": false,
+  "is_mock": false,
+  "manifest_file": "/content/TrustRAG/experiments/configs/phase5e_frozen_exploratory_policy.json",
+  "manifest_sha256": "a055631d6a2c4227add3e0bf9417e7846f5c6633ccedae3afa53205e8f7dc1a0",
+  "manifest_version": "phase5e_v1_exploratory_frozen",
+  "nli_model": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+  "num_examples": 8,
+  "per_config_temperatures": {
+    "C1_conventional_rag": null,
+    "C2_prompt_abstention_rag": null,
+    "C3_trustrag_full": 0.371535,
+    "C4_no_evidence_sufficiency": 0.630957,
+    "C5_no_claim_verification": 0.630957,
+    "C6_no_contradiction_detection": 3.162278
+  },
+  "policy_status": "exploratory_ai_reviewed_frozen_for_phase6_7_test",
+  "run_id": "ctrl_20261225T062956Z_504c6a0d",
+  "seed": 42,
+  "total_planned_evaluations": 48
+}

@@ -1,6 +1,6 @@
 # TrustRAG: A Controlled Evaluation of Evidence Verification and Uncertainty-Aware Abstention in Retrieval-Augmented Generation
 
-> **Status:** Phase 1–6A complete. Hardened held-out test benchmark `data/benchmarks/test/paired_test_200_v1_1_hardened.jsonl` prepared (`0` leaks, `0.050` overlap spread, `ai_reviewed_pending_human_approval`, `human_verified: false`; original `paired_test_200.jsonl` preserved). Frozen exploratory Phase 5E policy integrated into resumable `C1`–`C6` controlled evaluation runner, paired cluster bootstrap CIs, matched-coverage comparisons, dev-only pilot notebook, and gated Phase 7 final notebook. All `35` historical/frozen artifact hashes preserved. Stopped before GPU execution & human benchmark approval.
+> **Status:** Phase 1–6B complete. Dev-only Tesla T4 pilot (`48` genuine runs across `C1`–`C6`, `0.00e+00` live parity diff, `0` leaks, `0` VRAM drift, `~23–30 min` est. for `1,200` runs) audited in [experiments/artifacts/phase6b_pilot_report.md](experiments/artifacts/phase6b_pilot_report.md). All `38` protected artifact/benchmark hashes preserved. Hardened test benchmark `paired_test_200_v1_1_hardened.jsonl` awaits human approval before Phase 7 execution (`USER_APPROVED_FINAL_TEST_RUN = False`).
 
 TrustRAG is a modular, research-oriented, local-first framework for the **controlled empirical evaluation** of evidence verification, contradiction detection, and uncertainty-aware abstention in Retrieval-Augmented Generation (RAG).
 

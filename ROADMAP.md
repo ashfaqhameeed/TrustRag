@@ -279,12 +279,17 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 - [x] **Colab notebooks & contract checks:** Added [notebooks/TrustRAG_Phase6_Pilot_Colab.ipynb](notebooks/TrustRAG_Phase6_Pilot_Colab.ipynb) (dev-only `8×6=48` pilot + resume verification, zero `paired_test_200` refs) and [notebooks/TrustRAG_Phase7_Final_Colab.ipynb](notebooks/TrustRAG_Phase7_Final_Colab.ipynb) (`1,200`-run runner with `USER_APPROVED_FINAL_TEST_RUN = False` safety gate & SHA-256 checks). Both registered in `tests/unit/test_notebook_contracts.py`.
 - [x] **Regression tests & protected hashes:** Added `tests/unit/test_phase6a_prep.py` verifying all `35` historical/Phase 5D/5E/benchmark SHA-256 hashes, hardened benchmark integrity, frozen per-ablation `T` loading, checkpoint/resume recovery, bootstrap CIs, matched coverage, and notebook safety guards.
 
+**Completed Phase 6B Real-Model T4 Pilot Audit (2026-12-25):**
+- [x] **Audited `48` genuine dev-only runs (`experiments/artifacts/phase6_pilot_dev_48.jsonl`, `.meta.json`, `_summary.json`):** `0` duplicates, `0` failures, `0` mock records, `0` opaque-ID/served-answer leaks, `0` interrogative NLI calls; exact frozen-policy parity (`max raw_uncertainty diff = 0.00e+00`, `max calibrated_confidence diff = 0.00e+00`, `0/32` status mismatches, `0` summary diffs, `72/72` `min` conflict pairs, `8/8` deterministic generations across `C3`–`C6`).
+- [x] **GPU memory & 1,200-run runtime estimate (Tesla T4):** Steady `3,783.2 MB` allocated (`+0.0 MB` drift), peak `3,807.6 MB` (`25.5%` VRAM), RSS `4,466.6 MB`; estimated `~23.3 min` (`~30.3 min` w/ `+30%` buffer) for all `1,200` runs.
+- [x] **Report & hash protection:** Created [experiments/artifacts/phase6b_pilot_report.md](experiments/artifacts/phase6b_pilot_report.md); added the `3` pilot artifacts to protected SHA-256 verification (`35 → 38` protected hashes). Documented `4` non-critical pre-Phase 7 hygiene items (`build_info.json` git commit fallback in ZIP, standalone mid-run export cell, resume-check JSON artifact, outer `[...]` bracket note on `D001_complete`).
+
 **Pending Before Phase 7 Execution:**
 - [ ] Human spot-check & approval of `data/benchmarks/test/paired_test_200_v1_1_hardened.jsonl` (especially `T043`, `T044`, `T045`, `T047`, and `42` textbook questions flagged `pending_live_url_verification`).
-- [ ] Execute [notebooks/TrustRAG_Phase6_Pilot_Colab.ipynb](notebooks/TrustRAG_Phase6_Pilot_Colab.ipynb) on Colab T4 (dev-only, verifies speed/VRAM/resume before full study).
+- [ ] Optionally apply non-critical pre-Phase 7 ZIP `build_info.json` & mid-run export cell improvements before rebuilding `TrustRAG_colab_src.zip`.
 - [ ] Only after explicit approval, flip `USER_APPROVED_FINAL_TEST_RUN = True` in [notebooks/TrustRAG_Phase7_Final_Colab.ipynb](notebooks/TrustRAG_Phase7_Final_Colab.ipynb).
 
-**Exit criteria:** Phase 6A local prep complete & committed. **Stopped before GPU execution and final test-benchmark approval.**
+**Exit criteria:** Phase 6A & 6B complete & committed. **Stopped before Phase 7 GPU execution and final test-benchmark approval.**
 
 ---
 
