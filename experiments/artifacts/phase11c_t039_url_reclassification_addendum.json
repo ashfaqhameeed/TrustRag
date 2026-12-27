@@ -1,0 +1,26 @@
+{
+  "schema_version": "phase11c_t039_url_reclassification_addendum_v1",
+  "supersedes_entry_for_display_only": {
+    "source_artifact": "experiments/artifacts/phase11b_reference_url_check.json",
+    "base_question_id": "T039",
+    "url": "https://www.who.int/health-topics/smallpox",
+    "original_phase11b_status": "blocked_or_bot_gated"
+  },
+  "original_artifact_preserved_unmodified": true,
+  "recheck_evidence": {
+    "http_status": 200,
+    "content_length_chars": 245240,
+    "page_title": "Smallpox",
+    "matched_substring": "cloudflare",
+    "matched_context": "<link rel=\"dns-prefetch\" href=\"https://cdnjs.cloudflare.com\" />",
+    "diagnosis": "Benign CDN dns-prefetch HTML tag triggered the conservative substring rule in verify_reference_urls.py; NOT a bot gate or access block."
+  },
+  "reclassified_automated_status": "reachable_http_200",
+  "updated_42_pending_summary": {
+    "all_reachable_200": 34,
+    "blocked_or_bot_gated": 7,
+    "http_202": 1
+  },
+  "human_fact_verified": false,
+  "verification_scope": "Automated HTTP reachability check ONLY — does NOT constitute human factual verification of the T039 gold answer."
+}
