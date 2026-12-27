@@ -30,10 +30,10 @@ from ui.data_loader import (
 from ui.theme import (
     CONDITION_COLORS,
     CONFIG_COLORS,
-    PLOTLY_CONFIG,
     apply_research_theme,
     architecture_diagram_html,
     kpi_card_html,
+    render_responsive_chart,
     status_badge_html,
 )
 
@@ -59,7 +59,7 @@ def _kpi_row(items: list[tuple[str, str, str]]) -> None:
 
 
 def _chart(fig: go.Figure) -> None:
-    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+    render_responsive_chart(st, fig)
 
 
 def _opaque_mapping_for_example(rec: dict | None, bench_ex: dict | None) -> dict[str, str]:
@@ -547,13 +547,14 @@ def render_evidence_inspector(data: DashboardData) -> None:
                     textposition="outside",
                 )
             )
-        fig_cl.update_layout(barmode="group", yaxis_range=[0, 1.16])
+        fig_cl.update_layout(barmode="group", yaxis_range=[0, 1.18])
         _chart(
             apply_research_theme(
                 fig_cl,
                 title="Aggregated Raw NLI Signals per Claim (Independent · Do Not Stack)",
-                height=340,
+                height=360,
                 yaxis_title="Raw NLI Score [0–1]",
+                bottom_margin=104,
             )
         )
         st.dataframe(dfc, use_container_width=True, hide_index=True)
@@ -746,13 +747,15 @@ def render_experimental_analytics(data: DashboardData) -> None:
             hovertemplate="%{y}: %{text}<extra></extra>",
         )
     )
+    fig_ci.update_layout(margin={"r": 28})
     _chart(
         apply_research_theme(
             fig_ci,
             title=f"Paired Bootstrap Δ ({diff_metric}): C3 minus Comparison",
-            height=310,
-            xaxis_title="Difference (95% Cluster Bootstrap CI)",
+            height=320,
+            xaxis_title="Diff. (95% Bootstrap CI)",
             show_legend=False,
+            bottom_margin=62,
         )
     )
 
@@ -867,9 +870,10 @@ def render_calibration_explorer(data: DashboardData) -> None:
             apply_research_theme(
                 fig_rc,
                 title="Tie-Aware Risk–Coverage Curves (Expected · Lower = Better)",
-                height=395,
+                height=425,
                 xaxis_title="Coverage",
                 yaxis_title="Expected Selective Risk",
+                bottom_margin=126,
             )
         )
     st.caption(
@@ -997,7 +1001,14 @@ def render_ablation_analysis(data: DashboardData) -> None:
                 textposition="outside",
             )
         )
-        fig_t.add_hline(y=1.0, line_dash="dash", line_color="#94A3B8", annotation_text="T=1 (identity)")
+        fig_t.add_hline(
+            y=1.0,
+            line_dash="dash",
+            line_color="#94A3B8",
+            annotation_text="T=1 (identity)",
+            annotation_position="top left",
+            annotation_font={"size": 10, "color": "#475569"},
+        )
         fig_t.update_layout(yaxis_range=[0, 3.7])
         _chart(
             apply_research_theme(
@@ -1079,8 +1090,39 @@ def render_failure_explorer(data: DashboardData) -> None:
     counts = sub["sampling_category"].value_counts().reset_index()
     counts.columns = ["Category", "Count"]
     if not counts.empty:
-        fig = px.bar(counts, x="Count", y="Category", orientation="h", color_discrete_sequence=["#0F766E"])
-        _chart(apply_research_theme(fig, title=f"Failure Sample Breakdown ({len(sub)} / {len(fdf)} shown)", height=295, show_legend=False))
+        short_cat_labels = {
+            "C3_false_refusal_complete": "C3 false refusal<br>(complete)",
+            "C3_missed_contradiction": "C3 missed<br>contradiction",
+            "C3_contradiction_wrong_refusal_type": "C3 conflict:<br>wrong refusal",
+            "C3_overconfident_partial_answer": "C3 overconfident<br>(partial)",
+            "C3_overconfident_missing_answer": "C3 overconfident<br>(missing)",
+            "C3_citation_error_complete": "C3 citation error<br>(complete)",
+            "C2_missed_contradiction": "C2 missed<br>contradiction",
+            "C5_ablation_leak": "C5 ablation<br>leak",
+            "C6_ablation_false_refusal": "C6 ablation<br>false refusal",
+        }
+        counts["Display"] = counts["Category"].map(lambda c: short_cat_labels.get(c, c.replace("_", " ")))
+        fig = px.bar(
+            counts,
+            x="Count",
+            y="Display",
+            orientation="h",
+            color_discrete_sequence=["#0F766E"],
+            text="Count",
+            labels={"Display": ""},
+        )
+        fig.update_traces(textposition="outside", cliponaxis=False)
+        fig.update_xaxes(range=[0, int(counts["Count"].max()) + 1.5])
+        _chart(
+            apply_research_theme(
+                fig,
+                title=f"Failure Sample Breakdown ({len(sub)} / {len(fdf)} shown)",
+                height=395,
+                xaxis_title="Sampled cases",
+                show_legend=False,
+                bottom_margin=62,
+            )
+        )
 
     st.download_button("Download Failure Sample (CSV)", dataframe_to_csv_bytes(sub), "phase7_failure_analysis_filtered.csv", "text/csv")
 

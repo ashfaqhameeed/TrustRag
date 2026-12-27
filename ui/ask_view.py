@@ -13,8 +13,8 @@ import streamlit as st
 
 from ui.data_loader import DashboardData, dataframe_to_csv_bytes, to_repo_relative_path
 from ui.theme import (
-    PLOTLY_CONFIG,
     apply_research_theme,
+    render_responsive_chart,
     simple_stat_card_html,
     simple_status_badge_html,
     status_badge_html,
@@ -186,16 +186,17 @@ def _render_saved_17_runs(data: DashboardData, *, research_mode: bool) -> None:
                     marker_color="#D97706",
                 )
             )
-            fig.update_layout(barmode="stack", yaxis_range=[0, 4.6])
-            st.plotly_chart(
+            fig.update_layout(barmode="stack", yaxis_range=[0, 4.7])
+            fig.update_xaxes(tickangle=-15)
+            render_responsive_chart(
+                st,
                 apply_research_theme(
                     fig,
                     title="End-to-End Northport Demo Outcomes (n = 16 · Small Qualitative Run)",
-                    height=330,
+                    height=360,
                     yaxis_title="Count (of 4 per scenario)",
+                    bottom_margin=104,
                 ),
-                use_container_width=True,
-                config=PLOTLY_CONFIG,
             )
         st.caption(
             "**Systemic finding:** `7 of 12` non-contradictory queries (`DEMO01`, `DEMO03`, `DEMO06`, "

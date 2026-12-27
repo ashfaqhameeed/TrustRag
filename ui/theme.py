@@ -43,7 +43,14 @@ CONDITION_COLORS: dict[str, str] = {
 PLOTLY_CONFIG: dict[str, Any] = {
     "displaylogo": False,
     "responsive": True,
-    "modeBarButtonsToRemove": ["lasso2d", "select2d", "autoScale2d"],
+    "modeBarButtonsToRemove": [
+        "lasso2d",
+        "select2d",
+        "autoScale2d",
+        "toggleSpikelines",
+        "hoverClosestCartesian",
+        "hoverCompareCartesian",
+    ],
 }
 
 RESEARCH_CSS = """
@@ -373,6 +380,119 @@ RESEARCH_CSS = """
   }
   .tr-scenario-tag.ok { background: #DCFCE7; color: #166534; }
   .tr-scenario-tag.mistake { background: #FEE2E2; color: #991B1B; }
+  /* Responsive chart wrapper: HTML title never clips or collides with Plotly toolbar */
+  .tr-chart-title {
+    font-size: 0.90rem;
+    font-weight: 600;
+    color: #0F172A;
+    line-height: 1.32;
+    background: #FFFFFF;
+    padding: 0.72rem 0.9rem 0.15rem 0.9rem;
+    margin: 0.35rem 0 0 0;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border: 1px solid #E2E8F0;
+    border-bottom: none;
+    overflow-wrap: anywhere;
+  }
+  [data-testid="stPlotlyChart"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-top: none;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    padding: 0 0.2rem 0.2rem 0.2rem;
+    margin-bottom: 0.85rem;
+    overflow: hidden;
+  }
+  [data-testid="stPlotlyChart"] .js-plotly-plot,
+  [data-testid="stPlotlyChart"] .plotly,
+  [data-testid="stPlotlyChart"] .plot-container {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .stDataFrame {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+  }
+  @media (min-width: 769px) {
+    .js-plotly-plot .plotly .modebar-container {
+      top: -4px !important;
+      right: 4px !important;
+      opacity: 0.52;
+      transition: opacity 0.15s ease;
+    }
+    .js-plotly-plot:hover .plotly .modebar-container {
+      opacity: 1;
+    }
+  }
+  @media (max-width: 768px) {
+    html, body, .stApp {
+      overflow-x: hidden !important;
+      max-width: 100vw !important;
+    }
+    .block-container {
+      padding-left: 0.75rem !important;
+      padding-right: 0.75rem !important;
+      padding-top: 1.0rem !important;
+      padding-bottom: 1.8rem !important;
+    }
+    /* Hide floating Plotly toolbar on narrow/touch screens so it never obscures bars or labels */
+    .js-plotly-plot .plotly .modebar-container {
+      display: none !important;
+    }
+    .tr-chart-title {
+      font-size: 0.84rem;
+      padding: 0.62rem 0.65rem 0.12rem 0.65rem;
+    }
+    .tr-hero, .tr-simple-hero {
+      padding: 1.15rem 1.05rem;
+      border-radius: 10px;
+    }
+    .tr-hero h1 { font-size: 1.24rem !important; }
+    .tr-simple-hero h1 { font-size: 1.48rem !important; }
+    .tr-hero p, .tr-simple-hero p { font-size: 0.89rem; }
+    .tr-kpi, .tr-simple-stat {
+      min-height: auto;
+      padding: 0.75rem 0.85rem;
+      margin-bottom: 0.4rem;
+    }
+    .tr-kpi-val { font-size: 1.12rem; }
+    .tr-simple-stat-num { font-size: 1.48rem; }
+    .tr-card, .tr-passage, .tr-banner-info, .tr-banner-warn {
+      padding: 0.72rem 0.8rem;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .tr-badge, .tr-simple-badge {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .tr-mono {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .tr-flow {
+      padding: 0.6rem;
+    }
+    .tr-flow-arrow { display: none; }
+    .tr-flow-node, .tr-simple-step-box {
+      flex: 1 1 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+  }
+  @media (max-width: 480px) {
+    .block-container {
+      padding-left: 0.5rem !important;
+      padding-right: 0.5rem !important;
+    }
+    .tr-simple-hero h1 { font-size: 1.32rem !important; }
+    .tr-hero h1 { font-size: 1.14rem !important; }
+    .tr-chart-title { font-size: 0.80rem; }
+  }
 </style>
 """
 
@@ -470,48 +590,102 @@ def apply_research_theme(
     yaxis_title: str | None = None,
     xaxis_title: str | None = None,
     show_legend: bool = True,
-    bottom_margin: int = 78,
+    bottom_margin: int | None = None,
 ) -> go.Figure:
-    """Apply clean, overlap-free Plotly layout (title top-left, legend below chart)."""
+    """Apply responsive, overlap-free Plotly layout tuned for both mobile (360px+) and desktop.
+
+    When paired with ``render_responsive_chart(fig)``, the title is rendered as a
+    naturally wrapping HTML heading directly above the chart container so neither
+    narrow screens nor Plotly's hover toolbar can clip or overlap it.
+    """
+    has_x_title = bool(xaxis_title)
+    if bottom_margin is None:
+        if show_legend:
+            eff_bottom = 112 if has_x_title else 96
+        else:
+            eff_bottom = 60 if has_x_title else 44
+    else:
+        eff_bottom = max(bottom_margin, 96 if show_legend else 44)
+
+    # Reserve extra height when legend sits below so the plot area never squishes on mobile
+    eff_height = height + (30 if show_legend else 0)
+    legend_y = -0.36 if has_x_title else -0.26
+
     layout_kwargs: dict[str, Any] = {
         "template": "plotly_white",
         "autosize": True,
-        "height": height,
+        "height": eff_height,
         "margin": {
-            "l": 56,
-            "r": 24,
-            "t": 62 if title else 28,
-            "b": bottom_margin if show_legend else 52,
+            "l": 46,
+            "r": 16,
+            "t": 34,
+            "b": eff_bottom,
         },
-        "font": {"family": "Inter, -apple-system, Segoe UI, sans-serif", "size": 12, "color": "#0F172A"},
+        "font": {"family": "Inter, -apple-system, Segoe UI, sans-serif", "size": 11.5, "color": "#0F172A"},
         "paper_bgcolor": "#FFFFFF",
         "plot_bgcolor": "#FFFFFF",
         "showlegend": show_legend,
         "legend": {
             "orientation": "h",
             "yanchor": "top",
-            "y": -0.22,
+            "y": legend_y,
             "xanchor": "center",
             "x": 0.5,
-            "font": {"size": 11},
+            "font": {"size": 10.5},
+            "itemwidth": 30,
+            "tracegroupgap": 4,
             "bgcolor": "rgba(255,255,255,0)",
         },
-        "hoverlabel": {"bgcolor": "#0F172A", "font": {"color": "#FFFFFF", "size": 12}},
+        "hoverlabel": {"bgcolor": "#0F172A", "font": {"color": "#FFFFFF", "size": 11.5}},
     }
     if title:
+        # Stored in figure layout (also preserved in exports); render_responsive_chart
+        # promotes it into a crisp wrapping HTML header above the Plotly container.
         layout_kwargs["title"] = {
             "text": title,
-            "font": {"size": 13.5, "color": "#0F172A"},
+            "font": {"size": 13, "color": "#0F172A"},
             "x": 0.0,
             "xanchor": "left",
             "y": 0.96,
             "yanchor": "top",
         }
     if xaxis_title:
-        layout_kwargs["xaxis_title"] = xaxis_title
+        layout_kwargs["xaxis_title"] = {"text": xaxis_title, "standoff": 10}
     if yaxis_title:
-        layout_kwargs["yaxis_title"] = yaxis_title
+        layout_kwargs["yaxis_title"] = {"text": yaxis_title, "standoff": 8}
     fig.update_layout(**layout_kwargs)
-    fig.update_xaxes(showgrid=False, linecolor="#CBD5E1", zerolinecolor="#E2E8F0", automargin=True)
-    fig.update_yaxes(gridcolor="#F1F5F9", linecolor="#CBD5E1", zerolinecolor="#CBD5E1", automargin=True)
+    fig.update_xaxes(
+        showgrid=False,
+        linecolor="#CBD5E1",
+        zerolinecolor="#E2E8F0",
+        automargin=True,
+        tickfont={"size": 10.5},
+    )
+    fig.update_yaxes(
+        gridcolor="#F1F5F9",
+        linecolor="#CBD5E1",
+        zerolinecolor="#CBD5E1",
+        automargin=True,
+        tickfont={"size": 10.5},
+    )
     return fig
+
+
+def render_responsive_chart(st_module: Any, fig: go.Figure) -> None:
+    """Render Plotly figure with a wrapping HTML title outside the SVG/toolbar box."""
+    raw_title = ""
+    if fig.layout.title and fig.layout.title.text:
+        raw_title = str(fig.layout.title.text).strip()
+
+    if raw_title:
+        st_module.markdown(
+            f'<div class="tr-chart-title">{html.escape(raw_title)}</div>',
+            unsafe_allow_html=True,
+        )
+        # Clear title on the rendered copy so Plotly never clips or collides with its modebar
+        display_fig = go.Figure(fig)
+        display_fig.update_layout(title=None, margin={**(fig.layout.margin.to_plotly_json() or {}), "t": 26})
+    else:
+        display_fig = fig
+
+    st_module.plotly_chart(display_fig, use_container_width=True, config=PLOTLY_CONFIG)

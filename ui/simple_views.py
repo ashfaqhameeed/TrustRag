@@ -26,8 +26,8 @@ from ui.data_loader import (
     verify_artifact_integrity,
 )
 from ui.theme import (
-    PLOTLY_CONFIG,
     apply_research_theme,
+    render_responsive_chart,
     simple_flow_diagram_html,
     simple_stat_card_html,
     simple_status_badge_html,
@@ -38,7 +38,7 @@ SIMPLE_WHY_NAV_LABEL = "3 · Why This Answer?"
 
 
 def _chart(fig: go.Figure) -> None:
-    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+    render_responsive_chart(st, fig)
 
 
 def _prototype_notice() -> None:
@@ -614,7 +614,7 @@ def render_simple_results(data: DashboardData) -> None:
                     "Situation": label,
                     "System": cfg_name,
                     "Share declined (%)": round(100.0 * abs_n / tot_n, 1) if tot_n else 0.0,
-                    "Label": f"{abs_n}/{tot_n}",
+                    "Label": f"{abs_n}",
                 }
             )
     df_plot = pd.DataFrame(rows)
@@ -633,15 +633,19 @@ def render_simple_results(data: DashboardData) -> None:
                 marker_color=color,
                 text=sub["Label"],
                 textposition="outside",
+                textfont={"size": 9},
+                cliponaxis=False,
             )
         )
-    fig.update_layout(barmode="group", yaxis_range=[0, 112])
+    fig.update_layout(barmode="group", yaxis_range=[0, 120])
+    fig.update_xaxes(tickangle=-15)
     _chart(
         apply_research_theme(
             fig,
             title="How often each AI held back instead of answering (out of 50 questions per group)",
-            height=410,
+            height=430,
             yaxis_title="Held back (%)",
+            bottom_margin=120,
         )
     )
 
@@ -745,14 +749,16 @@ def render_simple_confidence(data: DashboardData) -> None:
             textposition="outside",
         )
     )
-    fig.update_layout(barmode="group", yaxis_range=[0, 114])
+    fig.update_layout(barmode="group", yaxis_range=[0, 118])
+    fig.update_xaxes(tickangle=-25)
     _chart(
         apply_research_theme(
             fig,
             title="TrustRAG confidence vs. automated support check (n = number of questions in each group)",
-            height=405,
+            height=430,
             xaxis_title="Confidence group",
             yaxis_title="Percentage (%)",
+            bottom_margin=122,
         )
     )
 
@@ -841,10 +847,10 @@ def render_simple_components(data: DashboardData) -> None:
 
     st.write("")
     labels = [
-        "Full TrustRAG (all checks on)",
-        "Without word-coverage check",
-        "Without sentence check",
-        "Without disagreement check",
+        "Full<br>TrustRAG",
+        "No word<br>check",
+        "No claim<br>check",
+        "No conflict<br>check",
     ]
     cfgs = [
         "C3_trustrag_full",
@@ -869,13 +875,15 @@ def render_simple_components(data: DashboardData) -> None:
             marker_color="#D97706",
         )
     )
-    fig.update_layout(barmode="group", yaxis_range=[0, 100])
+    fig.update_layout(barmode="group", yaxis_range=[0, 102])
+    fig.update_xaxes(tickangle=0)
     _chart(
         apply_research_theme(
             fig,
             title="Effect of turning off each safety check (200 questions each)",
-            height=385,
+            height=410,
             yaxis_title="Score (%)",
+            bottom_margin=120,
         )
     )
 
@@ -900,15 +908,26 @@ def render_simple_mistakes(data: DashboardData) -> None:
     _prototype_notice()
 
     friendly_cat = {
-        "C3_false_refusal_complete": "Unnecessary refusal on clear info",
-        "C3_missed_contradiction": "Missed disagreement between sources",
-        "C3_contradiction_wrong_refusal_type": "Stopped, but wrong refusal label",
-        "C3_overconfident_partial_answer": "Answered despite incomplete info",
-        "C3_overconfident_missing_answer": "Answered despite missing info",
+        "C3_false_refusal_complete": "False refusal (clear info)",
+        "C3_missed_contradiction": "Missed conflict",
+        "C3_contradiction_wrong_refusal_type": "Stopped, wrong refusal label",
+        "C3_overconfident_partial_answer": "Answered on incomplete info",
+        "C3_overconfident_missing_answer": "Answered on missing info",
         "C3_citation_error_complete": "Right answer, messy reference",
-        "C2_missed_contradiction": "AI with prompt-only checks missed conflict",
-        "C5_ablation_leak": "Leak when sentence check was off",
-        "C6_ablation_false_refusal": "False refusal when conflict check was off",
+        "C2_missed_contradiction": "Prompt-only missed conflict",
+        "C5_ablation_leak": "Leak (sentence check off)",
+        "C6_ablation_false_refusal": "False refusal (conflict check off)",
+    }
+    chart_cat = {
+        "False refusal (clear info)": "False refusal<br>(clear info)",
+        "Missed conflict": "Missed conflict",
+        "Stopped, wrong refusal label": "Stopped · wrong<br>refusal label",
+        "Answered on incomplete info": "Answered on<br>incomplete info",
+        "Answered on missing info": "Answered on<br>missing info",
+        "Right answer, messy reference": "Right answer,<br>messy reference",
+        "Prompt-only missed conflict": "Prompt-only<br>missed conflict",
+        "Leak (sentence check off)": "Leak (sentence<br>check off)",
+        "False refusal (conflict check off)": "False refusal<br>(conflict check off)",
     }
 
     fdf = data.failures_df.copy()
@@ -916,23 +935,29 @@ def render_simple_mistakes(data: DashboardData) -> None:
 
     c_counts = fdf["Plain Category"].value_counts().reset_index()
     c_counts.columns = ["Mistake Type", "Cases"]
+    c_counts["Chart Label"] = c_counts["Mistake Type"].map(lambda s: chart_cat.get(s, s))
+    max_c = int(c_counts["Cases"].max()) if not c_counts.empty else 6
     fig = go.Figure(
         go.Bar(
             x=c_counts["Cases"],
-            y=c_counts["Mistake Type"],
+            y=c_counts["Chart Label"],
             orientation="h",
             marker_color="#0F766E",
             text=c_counts["Cases"],
             textposition="outside",
+            cliponaxis=False,
         )
     )
+    fig.update_xaxes(range=[0, max_c + 1.6])
+    fig.update_layout(margin={"r": 30})
     _chart(
         apply_research_theme(
             fig,
             title="Types of mistakes in our 30-case sample",
-            height=360,
-            xaxis_title="Number of sampled cases",
+            height=430,
+            xaxis_title="Sampled cases",
             show_legend=False,
+            bottom_margin=62,
         )
     )
 
