@@ -1,10 +1,16 @@
 # TrustRAG: A Controlled Evaluation of Evidence Verification and Uncertainty-Aware Abstention in Retrieval-Augmented Generation
 
+[![Launch Interactive Dashboard](https://img.shields.io/badge/Streamlit-Launch%20Interactive%20Dashboard-0F766E?logo=streamlit&logoColor=white)](https://trustrag-research.streamlit.app/)
+
+> **Launch Interactive Dashboard:** [https://trustrag-research.streamlit.app/](https://trustrag-research.streamlit.app/) — *18-view dual-audience dashboard (`Simple Mode` + `Research Mode`). The public cloud app supports **saved experimental replay** (`1,200` controlled T4 runs + `17` end-to-end/custom T4 runs) and a lightweight **keyword-only BM25 retrieval preview** — it does **not** run unrestricted live AI inference.*
+
 > **Independent Exploratory Research Prototype (`v1.0.0-exploratory`) · Not Peer-Reviewed · `human_verified=false` · `confirmatory=false`**  
 > AI assistants contributed to software implementation, benchmark drafting and reconciliation, automated rubric-proxy scoring, failure triage notes, figure generation, and manuscript editing under the author's direction. TrustRAG does **not** claim novelty, competitive superiority, zero hallucinations, guaranteed truth, or production readiness.
 
 ## Quick Links
 
+- **Public Dashboard:** [Launch Interactive Dashboard](https://trustrag-research.streamlit.app/) · [Deployment Guide](docs/streamlit_deployment.md)
+- **GitHub Repository:** [github.com/ashfaqhameeed/TrustRag](https://github.com/ashfaqhameeed/TrustRag) (`v1.0.0-exploratory` at `9e8144a`)
 - **Research Report:** [PDF (13 pages, camera-ready)](docs/research/TrustRAG_Research_Report.pdf) · [Markdown](docs/research/TrustRAG_Research_Report.md) · [Executive Summary](docs/research/Executive_Summary.md)
 - **Reproducibility & Citations:** [REPRODUCIBILITY.md](docs/research/REPRODUCIBILITY.md) · [references.bib](docs/research/references.bib) (`16` verified entries) · [CITATION.cff](CITATION.cff)
 - **Release Governance:** [CHANGELOG.md](CHANGELOG.md) · [LICENSE (MIT)](LICENSE) · [LICENSE-DATA.md (CC BY 4.0)](LICENSE-DATA.md) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) · [Integrity Manifest](experiments/manifests/protected_artifacts_integrity_manifest.json)

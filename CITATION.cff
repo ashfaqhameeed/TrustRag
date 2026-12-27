@@ -8,6 +8,8 @@ authors:
 version: "1.0.0-exploratory"
 license: "MIT"
 date-released: "2026-12-27"
+repository-code: "https://github.com/ashfaqhameeed/TrustRag"
+url: "https://trustrag-research.streamlit.app/"
 keywords:
   - "retrieval-augmented generation"
   - "evidence verification"
@@ -27,4 +29,4 @@ notes: >-
   Original source code is licensed under MIT (LICENSE); original documentation,
   figures, and eligible synthetic research artifacts are licensed under CC BY 4.0
   (LICENSE-DATA.md). Third-party models, packages, and datasets retain upstream
-  licenses (THIRD_PARTY_NOTICES.md). No public repository URL or DOI assigned yet.
+  licenses (THIRD_PARTY_NOTICES.md). No DOI has been assigned yet.

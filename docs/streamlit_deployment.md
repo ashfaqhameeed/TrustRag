@@ -1,17 +1,24 @@
 # TrustRAG v1.0 — Streamlit Community Cloud Deployment Guide
 
-This guide covers deploying the existing **18-view TrustRAG dual-audience dashboard** (`Simple Mode` + `Research Mode`) on **Streamlit Community Cloud** as a lightweight, CPU-only, offline artifact-replay app — with **zero GPU dependencies, zero model downloads, and zero API keys**.
+**Official Public Dashboard:** [https://trustrag-research.streamlit.app/](https://trustrag-research.streamlit.app/)  
+**GitHub Repository:** [https://github.com/ashfaqhameeed/TrustRag](https://github.com/ashfaqhameeed/TrustRag) *(frozen `v1.0.0-exploratory` tag: `9e8144a`)*
 
-## Exact Streamlit Community Cloud Settings
+This guide documents the deployed **18-view TrustRAG dual-audience dashboard** (`Simple Mode` + `Research Mode`) on **Streamlit Community Cloud** as a lightweight, CPU-only app — with **zero GPU dependencies, zero model downloads, and zero API keys**.
+
+> **Scope disclosure:** The public dashboard supports **saved experimental replay** (`1,200` controlled T4 runs + `17` end-to-end/custom T4 runs) and a lightweight **keyword-only BM25 retrieval preview** — it does **not** support unrestricted live AI inference (LLM/NLI generation is gated off on CPU-only cloud hosts).
+
+## Actual Streamlit Community Cloud Settings
 
 | Setting | Value |
 | --- | --- |
+| **Public URL** | `https://trustrag-research.streamlit.app/` |
 | **Repository** | `https://github.com/ashfaqhameeed/TrustRag` |
-| **Branch** | `main` (or the commit/branch containing Phase 12 deployment files) |
+| **Branch** | `main` |
 | **Main file path** | `ui/app.py` |
-| **Python version** *(Advanced settings)* | `3.12` |
+| **Cloud Python runtime** | **`3.14`** *(actual deployed Streamlit Community Cloud environment)* |
+| **Local dev / CI Python** | `3.12.6` *(see `docs/research/REPRODUCIBILITY.md`)* |
 | **Dependencies file** | `ui/requirements.txt` *(same directory as `ui/app.py`; lightweight only)* |
-| **Streamlit config** | `.streamlit/config.toml` *(headless, light theme, telemetry disabled)* |
+| **Streamlit config** | `.streamlit/config.toml` *(headless, XSRF protection, light theme, telemetry disabled)* |
 | **Secrets** | **None required** |
 
 > **Important dependency precedence note:** Root `requirements.txt` is intentionally preserved for full local/Colab ML experiments (`torch`, `transformers`, `sentence-transformers`, `faiss-cpu`). Official Streamlit Community Cloud docs support placing `requirements.txt` beside the main app file (`ui/requirements.txt`). If a particular build log appears to install root `requirements.txt` instead (slow builds / large memory usage), verify `ui/requirements.txt` is selected or deploy from a dedicated lightweight deployment branch with `ui/requirements.txt` promoted at root — **without** altering the frozen `v1.0.0-exploratory` tag (`9e8144a`).
