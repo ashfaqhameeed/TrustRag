@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "TrustRAG: A Controlled Evaluation of Evidence Verification and Uncertainty-Aware Abstention in Retrieval-Augmented Generation"
+message: "If you reference this exploratory research prototype or its benchmark artifacts, please cite it as below."
+type: software
+authors:
+  - family-names: "Ashfaq"
+    given-names: "Hameed"
+version: "1.0.0-exploratory"
+date-released: "2026-12-27"
+keywords:
+  - "retrieval-augmented generation"
+  - "evidence verification"
+  - "uncertainty-aware abstention"
+  - "contradiction detection"
+  - "natural language inference"
+  - "selective classification"
+  - "reproducibility"
+abstract: >-
+  Independent, exploratory, AI-assisted evaluation prototype measuring established
+  evidence verification, contradiction detection, and temperature-scaled abstention
+  mechanisms across 1,200 controlled Tesla T4 evaluations (50 unique questions × 4
+  paired evidence conditions × 6 configurations) plus 17 independent end-to-end and
+  custom live inference runs. All correctness metrics rely on automated rubric-alias
+  proxies (human_verified=false, confirmatory=false, not peer-reviewed).
+notes: >-
+  License selection pending author approval (see LICENSE_PROPOSAL.md and
+  THIRD_PARTY_NOTICES.md). No public repository URL or DOI has been assigned yet.

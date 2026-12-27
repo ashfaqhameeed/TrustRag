@@ -202,28 +202,28 @@ def fig04_condition_abstention(metrics: dict) -> None:
     m = metrics["metrics_by_config"]
     conds = ["complete", "partial", "missing", "contradictory"]
     labels = ["Complete\n(should answer)", "Partial\n(should abstain)", "Missing\n(should abstain)", "Contradictory\n(should abstain)"]
-    cfgs = ["C1_conventional_rag", "C2_prompt_abstention_rag", "C3_trustrag_full", "C5_no_claim_verification", "C6_no_contradiction_detection"]
+    cfgs = list(CFG_ORDER)  # Include all six configurations (C1–C6, incl. C4)
     x = np.arange(len(conds))
-    w = 0.16
-    fig, ax = plt.subplots(figsize=(9.6, 4.6))
+    w = 0.132
+    fig, ax = plt.subplots(figsize=(10.2, 4.7))
     for i, cid in enumerate(cfgs):
         vals = [100.0 * m[cid]["by_condition"][cd]["abstain_rate"] for cd in conds]
-        bars = ax.bar(x + (i - 2.0) * w, vals, width=w, label=CFG_SHORT[cid], color=CFG_COLORS[cid])
+        bars = ax.bar(x + (i - 2.5) * w, vals, width=w, label=CFG_SHORT[cid], color=CFG_COLORS[cid])
         for b in bars:
             h = b.get_height()
             if h >= 4:
-                ax.text(b.get_x() + b.get_width() / 2, h + 1.5, f"{h:.0f}%", ha="center", va="bottom", fontsize=6.5)
+                ax.text(b.get_x() + b.get_width() / 2, h + 1.5, f"{h:.0f}%", ha="center", va="bottom", fontsize=6.0)
 
     ax.set_xticks(x)
     ax.set_xticklabels(labels)
-    ax.set_ylim(0, 112)
+    ax.set_ylim(0, 114)
     ax.set_ylabel("Abstention Rate (%, n = 50 per condition)")
     ax.grid(axis="y")
     ax.set_axisbelow(True)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=5)
-    ax.set_title("Figure 4. Abstention Rate by Evidence Condition (Lower Better on Complete; Higher on Others)")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=6)
+    ax.set_title("Figure 4. Abstention Rate by Evidence Condition — All Six Configurations (C1–C6)")
     fig.tight_layout()
     fig.savefig(OUT / "fig04_condition_abstention.png", dpi=300, bbox_inches="tight")
     plt.close(fig)

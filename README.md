@@ -1,158 +1,91 @@
 # TrustRAG: A Controlled Evaluation of Evidence Verification and Uncertainty-Aware Abstention in Retrieval-Augmented Generation
 
-> **Status:** Phase 1–10B complete. Reviewed, publication-quality research report ([docs/research/TrustRAG_Research_Report.pdf](docs/research/TrustRAG_Research_Report.pdf) & [.md](docs/research/TrustRAG_Research_Report.md)), executive summary ([docs/research/Executive_Summary.md](docs/research/Executive_Summary.md)), reproducibility guide ([docs/research/REPRODUCIBILITY.md](docs/research/REPRODUCIBILITY.md)), verified BibTeX (`16` entries incl. model cards & DOIs: [docs/research/references.bib](docs/research/references.bib)), tie-aware bootstrap addendum ([phase10b_tie_aware_bootstrap_addendum.json](experiments/artifacts/phase10b_tie_aware_bootstrap_addendum.json)), and `10` publication-quality figures (`docs/research/figures/`) built from the genuine **`1,200`** Phase 7 Tesla T4 runs and **`17`** Phase 9A end-to-end runs (`10/16` native generator abstentions reconciled). All **`44`** protected SHA-256 hashes preserved; independent exploratory AI-assisted research (`human_verified: false`, `confirmatory: false`, not peer-reviewed).
+> **Independent Exploratory Research Prototype (`v1.0.0-exploratory`) · Not Peer-Reviewed · `human_verified=false` · `confirmatory=false`**  
+> AI assistants contributed to software implementation, benchmark drafting and reconciliation, automated rubric-proxy scoring, failure triage notes, figure generation, and manuscript editing under the author's direction. TrustRAG does **not** claim novelty, competitive superiority, zero hallucinations, guaranteed truth, or production readiness.
 
-### Launch the Dual-Mode Dashboard (Offline · No GPU or API Keys Required)
+## Quick Links
+
+- **Research Report:** [PDF (13 pages, camera-ready)](docs/research/TrustRAG_Research_Report.pdf) · [Markdown](docs/research/TrustRAG_Research_Report.md) · [Executive Summary](docs/research/Executive_Summary.md)
+- **Reproducibility & Citations:** [REPRODUCIBILITY.md](docs/research/REPRODUCIBILITY.md) · [references.bib](docs/research/references.bib) (`16` verified entries) · [CITATION.cff](CITATION.cff)
+- **Release Governance:** [CHANGELOG.md](CHANGELOG.md) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) · [LICENSE_PROPOSAL.md](LICENSE_PROPOSAL.md) *(pending author approval)*
+- **Design & Architecture:** [RESEARCH_DESIGN.md](RESEARCH_DESIGN.md) · [docs/architecture.md](docs/architecture.md) · [ROADMAP.md](ROADMAP.md)
+
+## What Was Evaluated
+
+1. **Controlled Fixed-Context Study (Phase 7):** **`1,200`** genuine non-mock Google Colab Tesla T4 runs (`Qwen/Qwen2.5-1.5B-Instruct` FP16 + `MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli`): **50 unique questions × 4 paired evidence conditions** (`complete`, `partial`, `missing`, `contradictory`) **× 6 configurations (`C1`–`C6`)**.
+2. **Independent End-to-End & Custom Runs (Phase 9A / 9C):** **`17`** genuine non-mock Tesla T4 runs (`16` queries on an unrelated 18-document synthetic *Northport* corpus using Hybrid RRF `BAAI/bge-small-en-v1.5` + `BM25`, plus `1` custom solar inverter warranty conflict query).
+3. **Integrity:** **`44`** SHA-256-protected artifacts enforced by `pytest`, `0` opaque-ID or served-answer refusal leaks detected by implemented checks, and `0.00e+00` offline-to-live policy parity diff across `800` `C3`–`C6` runs.
+
+## Headline Findings (Genuine, Balanced & Unfiltered)
+
+- **Controlled reliability gains over prompt-only checks (`C2`):** Full TrustRAG (`C3`) raised Refusal F1 from `0.125` to **`0.823`**, withheld **`49 of 50 (98%)`** contradictory-source answers vs. **`0 of 50 (0%)`** for `C2`, improved Conflict F1 (`0.970` case-level / `0.951` passage-pair-level), and reduced tie-aware AURC from `0.7372` (constructed binary `C2` score) to **`0.4775`** (`ΔAURC = -0.2597 [-0.2879, -0.2261]`, `10,000` paired question-group bootstrap draws) for **`+292.5 ms` (`+16.2%`)** mean Tesla T4 latency.
+- **Always Refuse baseline & Balanced Decision Accuracy (Phase 11A post-hoc addendum):** Because `150/200 (75%)` scenarios require abstention, an analytical **Always Refuse** baseline achieves **`Refusal F1 = 0.857143`** (`FRR = 100%`, `0` answers served, selective accuracy undefined, `Balanced Accuracy = 0.500`). Balanced decision accuracy (`0.5 × [(1−FRR) + Refusal Recall]`) places **`C3` highest at `0.803`** (`C4=0.743`, `C5=0.690`, `C6=0.670`, `C2=0.533`, `C1=0.500`).
+- **Coverage & absolute utility trade-off:** `C3` answered **`85/200 (42.5%)`** scenarios (vs. `190/200` / `95.0%` for `C2`), blocking `99` defective-context answers (`140 → 41`) while reducing served **automated evidence-supported proxy-correct** answers from **`50/190` to `44/85` (`−6`)** and served **factual-alias proxy-correct** answers from **`137/190` to `62/85` (`−75`)**, with **`6/50 (12.0%)`** complete-evidence false refusals.
+- **Calibration limitation (`H5` not supported on Brier / mixed on ECE):** Dev-fitted temperature sharpening (`T = 0.3715`, `n = 50` AI-reviewed dev targets) **worsened held-out `C3` Brier from `0.2102` (raw) to `0.2406` (`+0.0304`)**, while ECE improved marginally (`0.2949 → 0.2857`). Outputs are **model-derived risk scores**, not reliable probabilities of truth.
+- **Mixed ablations & confounding:** Lexical evidence sufficiency (`C3` vs. `C4`) showed null ranking gain (tie-aware `ΔAURC = +0.0046 [-0.0050, +0.0165]`) and worse Brier (`0.2406` vs. `0.1882`). Independently fitted temperatures (`C3–C6`) confound causal interpretations of threshold-dependent ablation differences.
+- **End-to-end reality check (`n = 16` independent queries):** Overall coverage collapsed to **`6.25%` (`1/16`)**, and **three of four supported end-to-end questions were wrongly refused (`75.0%` FRR)**: **two** (`DEMO01`, `DEMO03`) from off-topic conflicting pairs pulled into `top_k_context=4` (`7/12` non-contradictory queries retrieved an unrelated conflict), and **one** (`DEMO04`) from false native generator abstention. Overall, **`10 of 16`** demonstrations involved native generator abstention (`9` challenging + `DEMO04`).
+
+## Key Limitations (Must Read Before Interpreting Results)
+
+- **Small synthetic benchmarks** (`50` controlled base questions; `16` Northport demo queries) — exploratory scale, not broad domain validation.
+- **Automated correctness proxies (`human_verified=false`):** Raw Phase 7 JSONL retains `factual_correct: null` and `evidence_supported_correct: null`. Proxy metrics substantially combine answerability discrimination with rubric-alias matching — **not** independently human-verified factual accuracy or hallucination rates.
+- **No independent human validation or peer review:** Benchmark reviews, AI-assisted failure notes, and dev calibration targets have not been signed off by independent human annotators.
+- **Known unpatched software weaknesses:** Unconditional pairwise conflict checks lack question scoping (causing off-topic refusals in end-to-end retrieval); anchored abstention regex misses bracketed `[Insufficient Evidence]` (`T033_partial`); verbose meta-clauses (*"This can be inferred from [c2]"*) tripped `5/6` of `C3`'s complete-evidence false refusals (`F02–F06`).
+- **Unpinned cloud metadata:** Colab `transformers`/`sentence-transformers` wheel versions and Hugging Face model-commit SHAs were not captured in the historical run metadata JSON files.
+
+## Launch the Offline Dual-Mode Dashboard (No GPU or API Keys Required)
+
+Install lightweight dashboard-only dependencies (zero PyTorch/model downloads):
 
 ```powershell
-cd D:\TrustRAG
-# Lightweight dashboard-only install (optional if venv already exists; zero model downloads):
+# Windows PowerShell (from repository root)
 pip install -r ui\requirements-dashboard.txt
-D:\TrustRAG\venv\Scripts\streamlit.exe run ui\app.py
+.\venv\Scripts\python.exe -m pytest -v
+.\venv\Scripts\streamlit.exe run ui\app.py
 ```
 
-Default local URL: `http://localhost:8501` — opens in **Simple Mode** (*"AI that knows when not to answer."*) with a prominent sidebar switch to **Research Mode**. Both modes share the exact same underlying artifacts, saved-example replay, scenario selection, Plotly visualizations, CSV/JSON downloads, and live SHA-256 verification.
+```bash
+# Linux / macOS (from repository root)
+pip install -r ui/requirements-dashboard.txt
+pytest -v
+streamlit run ui/app.py
+```
 
-TrustRAG is a modular, research-oriented, local-first framework for the **controlled empirical evaluation** of evidence verification, contradiction detection, and uncertainty-aware abstention in Retrieval-Augmented Generation (RAG).
+Default URL: `http://localhost:8501`. The dashboard opens in **Simple Mode** (*"AI that knows when not to answer."*) with a sidebar switch to **Research Mode**. Page **9 · Ask Your Own Question** strictly separates: (1) **saved experimental replay** (`1,200` controlled runs + `17` genuine T4 end-to-end/custom runs), (2) a lightweight **keyword-only BM25 preview** (no LLM/NLI), and (3) **backend-gated live inference** (disabled unless a real compatible backend is available; never substitutes mocks or downloads heavy models locally).
 
-**Important Framing:** TrustRAG does **not** claim that evidence verification, NLI checking, hybrid retrieval, reranking, contradiction detection, or abstention are novel inventions. Its contribution is a controlled, reproducible, paired stress-test evaluation under hardware-constrained local deployment, measuring reliability improvements alongside accuracy, coverage, and computational trade-offs—and remaining open to negative or mixed findings.
+## Cloud GPU Reproduction (Google Colab Tesla T4)
 
-## Primary Research Question
+- Controlled 1,200-run evaluation: [notebooks/TrustRAG_Phase7_Final_Colab.ipynb](notebooks/TrustRAG_Phase7_Final_Colab.ipynb) (`USER_APPROVED_FINAL_TEST_RUN = False` safety gate).
+- Independent end-to-end live demo: [notebooks/TrustRAG_Phase9A_EndToEnd_Colab.ipynb](notebooks/TrustRAG_Phase9A_EndToEnd_Colab.ipynb).
+- Export portable source ZIP (excludes `.git`, `.env`, credentials, `venv`, caches, weights):
+  ```powershell
+  .\venv\Scripts\python.exe scripts\build_colab_zip.py
+  ```
 
-> **Which verification mechanisms improve RAG reliability under different evidence-quality conditions, and what are their trade-offs in answer accuracy, coverage, and computational cost?**
+Never mix Colab Tesla T4 latency with local CPU latency. See [docs/research/REPRODUCIBILITY.md](docs/research/REPRODUCIBILITY.md) for full cross-platform commands and SHA-256 digests.
 
-## Related Research
+## Related Research & Non-Novelty Statement
 
-- Setiawan, Yohanes Andre. *Prompt-Based Abstention Fails Under Misleading Context: A Controlled Study of Small Frozen RAG Models.* `arXiv:2608.22228` ([ABS](https://arxiv.org/abs/2608.22228), `cs.IR`). Introduces GRAB-RAG (paired supportive, degraded, missing, and misleading contexts) and shows that small frozen models (3.8B–8B) often abstain on missing evidence yet answer 41.6% of misleading questions (with 63% echoing the planted wrong entity).
-- Chen, Suting, Hua, Peichun, & Xiao, Yunming. *Relevance Is Not Sufficient Evidence: Detecting Evidence Gaps Before Generation in RAG.* `arXiv:2609.37469` ([ABS](https://arxiv.org/abs/2609.37469)). Introduces RINSE, a local pre-generation evidence-sufficiency scoring approach combining question-aspect coverage, answer-span presence, and collective passage sufficiency checks.
+TrustRAG does **not** claim to invent RAG, hybrid retrieval, RRF, NLI verification, contradiction detection, or selective abstention. Core related work:
 
-See [RESEARCH_DESIGN.md](RESEARCH_DESIGN.md) for verified summaries, design alignment, differences, and non-novelty disclosures.
+- Setiawan, Y. A. (2026). *Prompt-Based Abstention Fails Under Misleading Context: A Controlled Study of Small Frozen RAG Models.* `arXiv:2608.22228` ([ABS](https://arxiv.org/abs/2608.22228)).
+- Chen, S., Hua, P., & Xiao, Y. (2026). *Relevance Is Not Sufficient Evidence: Detecting Evidence Gaps Before Generation in RAG.* `arXiv:2609.37469` ([ABS](https://arxiv.org/abs/2609.37469)).
 
-## Study Design Snapshot
-
-- **Paired evidence stress testing:** **50 base test questions × 4 evidence conditions** (`complete`, `partial`, `missing`, `contradictory`) = **200 paired test cases**, preserving question wording and controlling superficial cues across conditions.
-- **Leakage prevention:** A separate **development set** is used for threshold tuning and confidence calibration, split strictly at the **base-question level**.
-- **Six experimental configurations (1,200 fixed-context test evaluations):**
-  1. Conventional RAG
-  2. Prompt-based abstention RAG
-  3. Full TrustRAG
-  4. TrustRAG without evidence sufficiency checking
-  5. TrustRAG without claim verification
-  6. TrustRAG without contradiction detection
-- **Separate adaptive retrieval track:** Evaluated independently from fixed-context ablations so evidence-manipulation effects and retrieval effects are not confounded.
-- **Rigorous evaluation:** Distinguishes **factual correctness** from **evidence-supported correctness**; reports answer accuracy, unsupported claim rate, refusal precision/recall, citation correctness, contradiction detection F1, Brier score, ECE, risk–coverage curves, AURC, latency, paired bootstrap CIs grouped by base question, and manual failure analysis (~30 failed cases).
-- **Falsifiable hypotheses:** Explicitly specifies outcomes that would disprove benefits of each verification mechanism.
-
-Full protocol: [RESEARCH_DESIGN.md](RESEARCH_DESIGN.md).
+Full bibliography: [docs/research/references.bib](docs/research/references.bib).
 
 ## Repository Layout
 
 ```text
 TrustRAG/
-├── configs/
-│   ├── default.yaml                 # Local Windows CPU-only defaults (untuned)
-│   └── colab.yaml                   # Google Colab T4 FP16 defaults (identical study matrix)
-├── data/
-│   ├── raw/                         # Large source corpora (gitignored)
-│   ├── processed/                   # Processed corpora/chunks (gitignored)
-│   ├── indices/                     # FAISS / BM25 binary indices (gitignored)
-│   └── benchmarks/                  # Lightweight dev/test annotations tracked; large blobs ignored
-├── docs/
-│   ├── architecture.md              # Pipeline, 6-config toggle design, memory & cache design
-│   ├── installation_plan.md         # CPU-only, cache-enforced dependency install plan
-│   └── pilot_plan.md                # Pre-benchmark pilot speed/RAM/quality plan
-├── experiments/
-│   ├── configs/                     # Versioned YAML run manifests (tracked)
-│   ├── scripts/                     # Evaluation & ablation runners (tracked; Phase 7)
-│   ├── templates/                   # Manual failure-analysis template (~30 cases, tracked)
-│   ├── artifacts/                   # Lightweight reproducible run metadata/summaries (tracked)
-│   └── results/                     # Checkpoints, bulky logs, scratch plots (gitignored)
-├── notebooks/
-│   ├── TrustRAG_Colab.ipynb         # Phase 2C T4 notebook (real C1/C2 smoke tests)
-│   ├── TrustRAG_Phase3_Colab.ipynb  # Original Phase 3 T4 notebook (archived run: chunk_id collision issue)
-│   ├── TrustRAG_Phase3D_Colab.ipynb # Corrected Phase 3D T4 notebook (unique IDs, warmup, CUDA sync, provenance)
-│   ├── TrustRAG_Phase4_Colab.ipynb  # Phase 4 T4 notebook (dev-only NLI verification & C3-C6 smoke)
-│   ├── TrustRAG_Phase4B_Colab.ipynb # Phase 4B T4 notebook (sequential 3-model NLI comparison, dev v1.1)
-│   ├── TrustRAG_Phase4C_Colab.ipynb # Phase 4C T4 notebook (citations, sufficiency & C1-C6, dev v1.1)
-│   ├── TrustRAG_Phase5_Colab.ipynb  # Phase 5 T4 notebook (unmasked 64-case dev v1.1 feature collection)
-│   ├── TrustRAG_Phase5B_Colab.ipynb # Phase 5B T4 notebook (192 dev v1.2 regeneration runs)
-│   ├── TrustRAG_Phase6_Pilot_Colab.ipynb # Phase 6 dev-only pilot notebook (48 runs, test split forbidden)
-│   ├── TrustRAG_Phase7_Final_Colab.ipynb # Phase 7 final 1,200-run notebook (completed on T4)
-│   └── TrustRAG_Phase9A_EndToEnd_Colab.ipynb # Phase 9A genuine end-to-end T4 demo (custom docs/questions)
-├── scripts/                         # Session env & Colab ZIP export helpers
-├── src/trustrag/                    # Modular Python package (scaffolding)
-├── tests/                           # Unit & integration tests (mock LLM allowed here only)
-├── ui/                              # Streamlit research demo (Phase 8)
-├── .env.example                     # D-drive cache & model template (no secrets)
-├── .gitignore                       # Tracks annotations/code/artifacts; excludes weights/caches
-├── RESEARCH_DESIGN.md               # Full methodology, hypotheses, metrics & limitations
-├── requirements.txt                 # Open-source dependencies (not yet installed)
-└── ROADMAP.md                       # Phased plan (Phase 1, 2A complete; Phase 2B pending approval)
+├── configs/                # Local CPU, Colab T4, calibration & frozen Phase 5E YAML configs
+├── data/                   # Paired dev/test benchmarks + independent Northport demo corpus
+├── docs/                   # Architecture, design plans, research report PDF/MD & 10 figures
+├── experiments/            # Frozen manifests, templates & verified Phase 2C–11A artifacts
+├── notebooks/              # Reproducible Google Colab T4 notebooks (outputs cleared)
+├── scripts/                # Analysis, bootstrap, figure, PDF & ZIP export scripts
+├── src/trustrag/           # Modular retrieval, generation, verification & uncertainty package
+├── tests/                  # 121+ automated offline unit & integration tests (44 SHA-256 guards)
+└── ui/                     # Offline-first dual-audience Streamlit + Plotly dashboard
 ```
 
-## Hardware & Development Configuration
-
-Sole active repository: **`D:\TrustRAG`** (do **not** modify the legacy `C:\Users\mdabd\TrustRAG` directory).
-
-| Setting | Value |
-| --- | --- |
-| Project Directory | `D:\TrustRAG` |
-| Virtual Environment | `D:\TrustRAG\venv` (Python `3.12.6`) |
-| Processor | Intel Core i5-1235U |
-| System RAM | 8 GB |
-| GPU / CUDA | Intel UHD integrated graphics / **CUDA unavailable** (CPU-only PyTorch) |
-| Hugging Face Cache | `D:\TrustRAG_cache\huggingface` (`HF_HOME`) |
-| Ollama Models | `D:\TrustRAG_cache\ollama_models` (`OLLAMA_MODELS`) |
-| pip Cache | `D:\TrustRAG_cache\pip` (`PIP_CACHE_DIR`) |
-| Temporary Files | `D:\TrustRAG_cache\tmp` (`TMP`, `TEMP`) |
-
-Cache variables must be **applied at runtime** (process-scoped during installation, Ollama startup, and Python execution prior to ML imports)—not merely documented in `.env.example`. See [docs/installation_plan.md](docs/installation_plan.md) and [docs/architecture.md](docs/architecture.md).
-
-## Initial Model Selection (Hardware-Aware, Subject to Pilot)
-
-| Role | Initial Model | Notes |
-| --- | --- | --- |
-| Embeddings | `BAAI/bge-small-en-v1.5` | Compact local embedding model |
-| Reranker | `cross-encoder/ms-marco-MiniLM-L-6-v2` | Lightweight CPU cross-encoder |
-| NLI Verifier / Conflict Detector | `cross-encoder/nli-deberta-v3-small` | Compact NLI encoder for sequential CPU use |
-| Generator (via Ollama) | `qwen2.5:1.5b` | Fits 8 GB RAM alongside OS & sequential models |
-
-Models are loaded **sequentially** (unloaded between stages) to stay within 8 GB RAM. Experiment runners will support **checkpointing and resumption**. Optional **Google Colab** execution is documented for heavier runs (e.g., sensitivity studies or larger generators).
-
-## Cloud Execution Workflow (Google Colab Tesla T4 GPU)
-
-For GPU-accelerated runs (verified: Tesla T4 15 GB VRAM, CUDA available, PyTorch `2.14.1+cu130`, 12.67 GB RAM), TrustRAG provides a portable HF Transformers backend (`Qwen/Qwen2.5-1.5B-Instruct` FP16) alongside the local Ollama backend:
-
-1. **Export portable source ZIP (excludes `.git`, `.env`, credentials, `venv`, caches, weights):**
-   ```powershell
-   & D:\TrustRAG\venv\Scripts\python.exe scripts\build_colab_zip.py
-   ```
-   Produces `D:\TrustRAG_exports\TrustRAG_colab_src.zip`.
-2. **Open [notebooks/TrustRAG_Colab.ipynb](notebooks/TrustRAG_Colab.ipynb) in Google Colab** (`Runtime → Change runtime type → T4 GPU`).
-3. **Run Cells 1–9 sequentially:** verifies CUDA PyTorch, mounts Google Drive (with automatic fallback to temporary `/content/TrustRAG_runs` if Drive auth fails), uploads & extracts the ZIP, installs only missing cloud deps while pinning Colab's existing CUDA PyTorch, runs offline `pytest`, loads `Qwen/Qwen2.5-1.5B-Instruct` (FP16) + `BAAI/bge-small-en-v1.5`, runs real `C1`/`C2` baseline smoke tests (answerable, unanswerable, contradictory), logs answers/evidence/answer & refusal citations/latency/RAM/VRAM, and exports results (auto-downloading locally when running on temporary storage).
-4. **Verified initial smoke test:** Real Tesla T4 results (`6` records, `is_mock=false`) are preserved untouched at [experiments/artifacts/phase2c_c1_c2_smoke.jsonl](experiments/artifacts/phase2c_c1_c2_smoke.jsonl) and analyzed in [experiments/artifacts/phase2c_smoke_report.md](experiments/artifacts/phase2c_smoke_report.md).
-5. **Methodology parity:** [configs/colab.yaml](configs/colab.yaml) preserves the exact 6 configurations, 50 base test questions, 200 paired test cases, 1,200 planned evaluations, and `adaptive_retrieval.enabled: false`. Never mix Colab GPU latency with local CPU latency inside the same comparison table.
-
-## Planning & Design Documents
-
-- [data/benchmarks/README.md](data/benchmarks/README.md) — Provisional paired dev (`64`) & test (`200`) benchmarks, validation metrics, and mandatory manual-review checklist
-- [RESEARCH_DESIGN.md](RESEARCH_DESIGN.md) — Research questions, verified related work, hypotheses, benchmark design, metrics, statistics, limitations
-- [docs/architecture.md](docs/architecture.md) — System flows for all 6 configurations, adaptive track, retrieval provenance, sequential loading, cache enforcement
-- [docs/installation_plan.md](docs/installation_plan.md) — Staged CPU-only PyTorch & dependency installation plan
-- [docs/pilot_plan.md](docs/pilot_plan.md) — Pilot benchmark plan for speed, memory, cache size, and quality before full 1,200-run study
-- [ROADMAP.md](ROADMAP.md) — Phased implementation plan (Phase 1–3 local complete; Phase 3 Colab run pending approval)
-- [experiments/templates/failure_analysis_template.csv](experiments/templates/failure_analysis_template.csv) — Blank template for manual analysis of ~30 failed cases
-
-## Environment Notes
-
-- Local environment (`D:\TrustRAG\venv`) has CPU-only PyTorch (`2.16.0+cpu`, `CUDA: False`) and `faiss-cpu` (`1.16.1`) installed; see [experiments/artifacts/pip_freeze_phase2b.txt](experiments/artifacts/pip_freeze_phase2b.txt).
-- Local commands must dot-source [scripts/set_session_env.ps1](scripts/set_session_env.ps1) so caches stay on `D:\TrustRAG_cache\*`.
-- Copy `.env.example` to `.env` for local overrides (`.env` is gitignored).
-- Local model weights and Ollama are **not** installed locally; no permanent system settings have been modified.
-
-## Reproducibility & Research Integrity
-
-- Mock generation is restricted strictly to **software unit/integration testing** and must **never** be represented as experimental findings.
-- No API keys, credentials, virtual environments, large datasets, caches, or model weights are tracked in Git.
-- Lightweight benchmark annotations, evaluation scripts, failure-analysis templates, and reproducible experiment metadata/manifests are tracked in Git.
-- No benchmark metrics or experimental findings are reported until real runs complete and are logged.
+*Note:* Local development targets a Windows 11 CPU-only laptop (8 GB RAM) with caches redirected to `D:\TrustRAG_cache\*` via `scripts\set_session_env.ps1`. Mock LLM/NLI backends are restricted strictly to automated software tests.

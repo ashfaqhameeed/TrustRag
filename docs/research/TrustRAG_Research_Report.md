@@ -2,8 +2,8 @@
 
 **Author:** Hameed Ashfaq  
 **Document Type:** Independent Exploratory Technical Report (not peer-reviewed)  
-**Repository Baseline Commit:** `3add5b4` (local Git history; Phase 7 run provenance: `7108cfe`; Phase 9A run provenance: `a5cc2a1`)  
-**Date:** December 2026
+**Repository Baseline Commit:** `c134d1c` (local Git history; Phase 7 run provenance: `7108cfe`; Phase 9A run provenance: `a5cc2a1`)  
+**Version:** v1.0 Release-Readiness Revision (Phase 11A) · **Date:** December 2026
 
 > **AI-Assistance & Research Integrity Disclosure:** This is an **independent, exploratory, AI-assisted research project** — not a peer-reviewed publication, with no claimed institutional affiliation, supervisor, or university endorsement. AI assistants contributed to software implementation, benchmark drafting and reconciliation, automated rubric-proxy scoring, failure triage notes, figure generation, and manuscript editing under the author's direction. All quantitative figures derive directly from genuine non-mock Google Colab Tesla T4 artifacts protected by 44 SHA-256 checksums. Raw Phase 7 records retain `factual_correct: null` and `evidence_supported_correct: null`; correctness and calibration figures use **automated rubric-alias proxies** (`human_verified: false`, `confirmatory: false`).
 
@@ -15,7 +15,7 @@ Retrieval-Augmented Generation (RAG) reduces reliance on parametric memory, yet 
 
 We evaluated **six configurations (`C1`–`C6`)** on **50 unique questions across 200 paired evidence scenarios** (`complete`, `partial`, `missing`, `contradictory`; **1,200** genuine Tesla T4 runs using `Qwen/Qwen2.5-1.5B-Instruct` FP16 and `MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli`). Using **10,000-resample paired question-group bootstrap 95% CIs** and non-destructive tie-aware risk–coverage addenda (Phase 8B / 10B), full TrustRAG (`C3`) improved Refusal F1 from `0.125` (`C2`, AI with prompt-only checks) to **`0.823`**, withheld **`49 of 50 (98%)`** contradictory-source answers versus **`0 of 50 (0%)`** for `C2`, and reduced tie-aware AURC from `0.7372` (constructed binary `C2` baseline) to **`0.4775`** (`ΔAURC = -0.2597 [-0.2879, -0.2261]`) for `+292.5 ms` (`+16.2%`) mean latency. Trade-offs were substantial: overall coverage fell from `95.0%` to **`42.5%`**, complete-evidence false refusal reached **`6 of 50 (12.0%)`**, lexical evidence sufficiency (`C3` vs. `C4`) showed **null ranking gain** (tie-aware `ΔAURC = +0.0046 [-0.0050, +0.0165]`), and dev-fitted temperature sharpening (`T = 0.3715`) **worsened held-out `C3` Brier score from `0.2102` (raw) to `0.2406`** (`+0.0304`), while ECE improved slightly (`0.2949 → 0.2857`).
 
-In a separate **qualitative end-to-end live demonstration (`n = 16` independent Northport queries + `1` custom solar inverter query)** using Hybrid RRF (`BAAI/bge-small-en-v1.5` + `BM25`), coverage dropped to **`6.25%` (`1/16`)** with **`75.0%` (`3/4`)** supported false refusals: two (`DEMO01`, `DEMO03`) caused by off-topic conflicting pairs entering `top_k_context=4`, and one (`DEMO04`) by false native generator abstention. Across all 16 demos, **`10 of 16`** involved native generator abstention (`9` challenging + `DEMO04`). TrustRAG does not eliminate hallucinations, guarantee truth, outperform all existing systems, or claim production readiness.
+In a separate **qualitative end-to-end live demonstration (`n = 16` independent Northport queries + `1` custom solar inverter query)** using Hybrid RRF (`BAAI/bge-small-en-v1.5` + `BM25`), coverage dropped to **`6.25%` (`1/16`)**, and **three of four supported end-to-end questions were wrongly refused (`75.0%` FRR)**: two (`DEMO01`, `DEMO03`) caused by off-topic conflicting pairs entering `top_k_context=4`, and one (`DEMO04`) by false native generator abstention. Across all 16 demos, **`10 of 16`** involved native generator abstention (`9` challenging + `DEMO04`). All uncertainty outputs are **model-derived risk scores**, not reliable probabilities of truth. TrustRAG does not eliminate hallucinations, guarantee truth, outperform all existing systems, or claim production readiness.
 
 **Keywords:** Retrieval-Augmented Generation, Evidence Verification, Uncertainty-Aware Abstention, Contradiction Detection, Natural Language Inference, Selective Classification, Calibration, Reproducibility.
 
@@ -33,14 +33,14 @@ Small frozen models instructed to abstain still struggle with misleading or conf
 
 > **Primary Research Question:** Which verification mechanisms improve RAG reliability under different evidence-quality conditions, and what are their trade-offs in answer accuracy, coverage, and computational cost?
 
-Phase 2A (`RESEARCH_DESIGN.md`, committed prior to Phase 7 held-out testing) documented six **exploratory falsifiable hypotheses** — *not* formally preregistered confirmatory hypotheses:
+Dated Git history confirms `RESEARCH_DESIGN.md` Section 4 committed `H1`–`H6` at **`fe90ce5` (`2026-12-24T00:15:37+05:30`, Phase 2A)** — before Phase 7 held-out execution and audit (`f3050c5`, `2026-12-25T23:47:27+05:30`) — with identical wording across `fe90ce5..HEAD`. They remain **exploratory** (not formally preregistered confirmatory hypotheses), and minor metric/host adjustments are disclosed explicitly:
 
-- **H1 (Prompt vs. Verification under Conflict):** Under `contradictory` evidence, prompt-only checks (`C2`) still answer frequently, while contradiction detection (`C3` vs. `C6`) improves conflict refusal. *Observed:* Supported on controlled test (`C2`: `0/50` refused; `C3`: `49/50` withheld).
-- **H2 (Evidence Sufficiency Value):** Pre-generation sufficiency (`C3` vs. `C4`) improves abstention on `partial`/`missing` contexts. *Observed:* Mixed / null ranking benefit (tie-aware `ΔAURC = +0.0046 [-0.0050, +0.0165]`).
-- **H3 (Claim Verification & Grounding):** Post-generation NLI claim verification (`C3` vs. `C5`) reduces unsupported answers. *Observed:* Supported in this setting (tie-aware `ΔAURC = -0.0813 [-0.1289, -0.0303]`).
-- **H4 (Over-Refusal & Coverage Trade-off):** Full TrustRAG (`C3`) lowers selective risk and AURC vs. `C1`/`C2` at the cost of lower coverage. *Observed:* Supported (`C3` cov. `42.5%`, `FRR = 12.0%`).
-- **H5 (Calibration Quality):** Dev-calibrated composite uncertainty outperforms raw heuristics or ablations on Brier/ECE. *Observed:* **Disproved on held-out `C3` Brier** (`0.2102` raw → `0.2406` calibrated; `C4` achieved lower `0.1882`).
-- **H6 (Compute Cost Trade-off):** Verification adds measurable latency relative to `C1`/`C2`. *Observed:* `+292.5 ms` (`+16.2%`) mean overhead vs. `C2` on Tesla T4.
+- **H1 (Prompt vs. Verification under Conflict):** Under `contradictory` evidence, prompt-only checks (`C2`) still answer frequently, while contradiction detection (`C3` vs. `C6`) lowers wrong-answer rate / raises conflict F1. *Observed:* Supported on controlled test (`C2`: `0/50` refused; `C3`: `49/50` withheld; case-level Conflict F1 `0.970`, pair-level `0.951`).
+- **H2 (Evidence Sufficiency Value):** Originally formulated for refusal recall on `missing`/`partial` and early-abstention latency (`C3` vs. `C4`). *Observed:* Mixed / not supported on ranking or latency (`C3` lowered complete FRR `0.300 → 0.120`, yet tie-aware `ΔAURC = +0.0046 [-0.0050, +0.0165]` and `soft_signal` gating removed early-abstention generation savings).
+- **H3 (Claim Verification & Grounding):** Originally formulated for unsupported claim rate and citation correctness (`C3` vs. `C5`). *Observed:* Supported in this experimental setting (tie-aware `ΔAURC = -0.0813 [-0.1289, -0.0303]`; citation NLI was disabled in `C5` alongside claim NLI).
+- **H4 (Over-Refusal & Coverage Trade-off):** Full TrustRAG (`C3`) lowers selective risk and AURC vs. `C1`/`C2` at lower coverage. *Observed:* Supported (`C3` cov. `42.5%`, `FRR = 12.0%`), though absolute served proxy-correct answers fell `50 → 44` (`C2 → C3`).
+- **H5 (Calibration Quality):** Originally formulated for both Brier score and ECE (`C3` vs. raw / ablations). *Observed:* **Not supported on Brier / mixed on ECE** — dev-fitted `T = 0.3715` worsened held-out `C3` Brier (`0.2102` raw → `0.2406` calibrated; `C4` achieved `0.1882`), while `C3` ECE improved slightly (`0.2949 → 0.2857`).
+- **H6 (Compute Cost Trade-off):** Originally targeted **CPU** latency (`qwen2.5:1.5b` / `nli-deberta-v3-small`). *Observed (adapted to Colab Tesla T4 GPU):* `+292.5 ms` (`+16.2%`) mean overhead vs. `C2` (`2,093.0` vs. `1,800.5 ms`). Local 8 GB CPU latency for the full `1,200`-run suite was not benchmarked.
 
 *Separate post-hoc exploratory question (Phase 9A/9C):* How cleanly does the frozen fixed-context policy transfer to open-corpus Hybrid RRF retrieval? *Observed:* Severe over-refusal (`6.25%` coverage, `75%` supported FRR) under off-topic conflict pollution.
 
@@ -124,6 +124,7 @@ Notice the **multiplicative** scaling `0.85 * s_conflict` (not a constant flat `
   - **Candidate factual proxy:** `(not prompt_abstained) and rubric_alias_match(generated_candidate_text)` (`n=200` eligible per config).
   - **Candidate evidence-supported proxy (`proxy_candidate_evidence_supported_correct`):** `(condition == "complete") and cand_fact_ok` — used for threshold-free `Brier*`/`ECE*`/`AUROC*`/`AURC*`.
   - **Served unsupported-answer proxy:** `1 − (served_ev_supported / answered)` over answered outputs — **not** an independently human-verified hallucination rate!
+  - **What `SelAcc*`, `AUROC*`, and `AURC*` actually measure:** Because only `complete`-evidence answers matching the rubric satisfy the automated evidence-support proxy, these metrics substantially reflect **answerability discrimination combined with rubric-alias matching**, not pure factual accuracy or verified hallucination rates. Uncertainty outputs are **model-derived risk scores**, not reliable probabilities of truth.
   - **Target-shift caveat:** Development calibration fitted `T` on **AI-reviewed** dev targets (`n = 50`), whereas held-out generalization was scored with **automated rubric-alias proxies** (`n = 200`). That target-definition difference partly confounds dev-vs.-test calibration shifts.
 
 ---
@@ -157,16 +158,21 @@ Phase 7 ran `1,200` evaluations in 6 resumable batches (`37.3 min`, Tesla T4, `g
 ![Figure 3. Headline Configuration Comparison](figures/fig03_config_comparison.png)
 ![Figure 4. Abstention Rate by Evidence Condition](figures/fig04_condition_abstention.png)
 
-| Config | Cov. | Abstain | SelAcc* | Unsup.* | Ref. F1 | FRR (`comp`) | Conflict F1 | Cal. Brier* | Cal. ECE* | AUROC* | Tie-Aware AURC† | Mean ms |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `C1` | `1.000` | `0.000` | `0.245` | `0.755` | `0.000` | `0.000` | `0.000` | `0.7550` | `0.7550` | `0.5000` | `0.7550` | `1,209.6` |
-| `C2` | `0.950` | `0.050` | `0.263` | `0.737` | `0.125` | `0.000` | `0.000` | `0.7000` | `0.7000` | `0.5333` | `0.7372` | `1,800.5` |
-| **`C3`** | **`0.425`** | **`0.575`** | **`0.518`** | **`0.482`** | **`0.823`** | `0.120` | **`0.970`** | `0.2406` | `0.2857` | **`0.8945`** | `0.4775` | `2,093.0` |
-| `C4` | `0.335` | `0.665` | `0.522` | `0.478` | `0.834` | `0.300` | `0.970` | **`0.1882`** | **`0.2331`** | `0.8925` | **`0.4729`** | `2,059.3` |
-| `C5` | `0.695` | `0.305` | `0.352` | `0.647` | `0.569` | `0.020` | `0.970` | `0.4191` | `0.4518` | `0.8231` | `0.5588` | `1,992.9` |
-| `C6` | `0.265` | `0.735` | `0.491` | `0.509` | `0.828` | `0.480` | `0.000` | `0.2804` | `0.3427` | `0.7513` | `0.6165` | `2,003.7` |
+| Config | Cov. | Abstain | EvOk/Srv* | SelAcc* | Unsup.* | Ref. F1 | FRR (`comp`) | BalAcc | Conf. F1 (Case/Pair) | Cal. Brier* | Cal. ECE* | AUROC* | Tie-Aware AURC† | Mean ms |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| *Always Refuse* | `0.000` | `1.000` | `0 / 0` | `—` | `—` | **`0.857`** | `1.000` | `0.500` | `—` | `—` | `—` | `—` | `—` | `—` |
+| `C1` | `1.000` | `0.000` | `49 / 200` | `0.245` | `0.755` | `0.000` | `0.000` | `0.500` | `0.000 / 0.000` | `0.7550` | `0.7550` | `0.5000` | `0.7550` | `1,209.6` |
+| `C2` | `0.950` | `0.050` | `50 / 190` | `0.263` | `0.737` | `0.125` | `0.000` | `0.533` | `0.000 / 0.000` | `0.7000` | `0.7000` | `0.5333` | `0.7372` | `1,800.5` |
+| **`C3`** | **`0.425`** | **`0.575`** | **`44 / 85`** | **`0.518`** | **`0.482`** | `0.823` | `0.120` | **`0.803`** | **`0.970 / 0.951`** | `0.2406` | `0.2857` | **`0.8945`** | `0.4775` | `2,093.0` |
+| `C4` | `0.335` | `0.665` | `35 / 67` | `0.522` | `0.478` | `0.834` | `0.300` | `0.743` | `0.970 / 0.951` | **`0.1882`** | **`0.2331`** | `0.8925` | **`0.4729`** | `2,059.3` |
+| `C5` | `0.695` | `0.305` | `49 / 139` | `0.352` | `0.647` | `0.569` | `0.020` | `0.690` | `0.970 / 0.951` | `0.4191` | `0.4518` | `0.8231` | `0.5588` | `1,992.9` |
+| `C6` | `0.265` | `0.735` | `26 / 53` | `0.491` | `0.509` | `0.828` | `0.480` | `0.670` | `0.000 / 0.000` | `0.2804` | `0.3427` | `0.7513` | `0.6165` | `2,003.7` |
 
-At matched coverage (`0.250–0.500`), `C3` achieved `0.640 / 0.571 / 0.518 / 0.480` vs. `0.263` for `C2` (`+21.7` to `+37.7 pp`, automated support proxy).
+**Post-hoc Always Refuse Baseline, Balanced Accuracy & Absolute Utility ([phase11a_posthoc_statistical_addendum.json](../../experiments/artifacts/phase11a_posthoc_statistical_addendum.json)):**
+- *Why Always Refuse beats `C3` on Refusal F1:* Because `150 of 200 (75%)` scenarios belong to the abstain class, an analytical Always Refuse baseline achieves **`Refusal P = 0.750`**, **`R = 1.000`**, and **`F1 = 0.857143`** (`FRR = 100%`, `0` answers served, selective accuracy undefined). **Balanced decision accuracy** — `0.5 × ((1 − FRR) + refusal_recall)` — corrects for this imbalance: `Always Refuse` and `C1` sit at chance (**`0.500`**), `C2` reaches **`0.533`**, and **`C3` leads at `0.803`** (`C4=0.743`, `C5=0.690`, `C6=0.670`).
+- *Absolute answer utility trade-off (`C2` vs. `C3`):* `C3` blocked **`99`** defective-context answers (`140 → 41`), while reducing total served answers from `190` to `85` (`−105`), served **evidence-supported proxy-correct** answers from **`50/190` to `44/85` (`−6`)**, and served **factual-alias proxy-correct** answers from **`137/190` to `62/85` (`−75`, largely parametric guesses under partial/missing/contradictory evidence)**.
+- *Exact Conflict F1 definition:* Phase 7's reported `0.970` (`TP=48, FP=1, FN=2`) is **case-level** binary detection (`condition == "contradictory"` vs. `has_conflict OR status == REFUSE_CONFLICTING_SOURCES`). Post-hoc **passage-pair-level** evaluation directly against `conflict_pairs_gold` yields **`0.9505`** (`TP=48, FP=3, FN=2, P=0.9412, R=0.9600`) for `C3`, `C4`, and `C5`. Note `ConflictDetector` uses `threshold=0.65` for `has_conflict`, whereas `CompositeUncertaintyEstimator` triggers its override at `0.55`.
+- *Matched-coverage counterfactual native-abstention audit:* `matched_coverage_comparison()` ranks all `200` scenarios (including native prompt abstentions) by `confidence_for_eval`. Across `0.250–0.500` (`C3`: `0.640 / 0.571 / 0.518 / 0.480` vs. `C2`: `0.263`), **zero** native abstentions enter the top-`k` slice for any configuration. At `0.750` (`k=150`), however, `C3`, `C4`, and **`C5` (`6` native abstentions)** counterfactually include native abstentions (because `r_raw = 0.75` ranks above some high-conflict cases at `0.85 × s_conflict > 0.75`), and at `1.000` all non-`C1` configs include all `10`.
 
 ---
 
@@ -192,7 +198,7 @@ Dev-fitted temperature sharpening (`C3` `T = 0.3715`) **worsened held-out Brier 
 | `C3 − C5` | `+0.254 [+0.198, +0.311]` | `+0.100 [+0.020, +0.200]` | **`-0.0813 [-0.1289, -0.0303]`** | `-0.0715 [-0.1252, -0.0282]` |
 | `C3 − C6` | `-0.006 [-0.059, +0.046]` | `-0.360 [-0.500, -0.220]` | **`-0.1390 [-0.1727, -0.1010]`** | `-0.1383 [-0.1703, -0.0967]` |
 
-**Confounding note:** Independently fitted temperatures (`C3=0.3715`, `C4=0.6310`, `C5=0.6310`, `C6=3.1623`) **can confound threshold-dependent ablation comparisons** (especially `FRR` and `Refusal F1` at the shared `0.30` cutoff — notably explaining why `C6`'s flattening `T = 3.1623` amplified complete `FRR` to `48%`). Threshold-free `AUROC` and tie-aware `AURC` provide cleaner component comparisons.
+**Confounding note:** Independently fitted temperatures (`C3=0.3715`, `C4=0.6310`, `C5=0.6310`, `C6=3.1623`) **confound causal interpretation of threshold-dependent ablation differences** (especially `FRR` and `Refusal F1` at the shared `0.30` cutoff — e.g., `C6`'s flattening `T = 3.1623` amplified complete `FRR` to `48%`). Do not attribute threshold-dependent differences solely to the ablated module; threshold-free `AUROC` and tie-aware `AURC` provide cleaner component comparisons.
 
 ---
 
@@ -237,7 +243,7 @@ The offline-first Streamlit + Plotly dashboard (`ui/app.py`) delivers **18 verif
 
 Limitations include AI-assisted labels (`human_verified=false`), small synthetic samples, automated-vs.-AI target shift, independently fitted `T` confounding thresholded ablations, calibration deterioration (`C3` Brier `0.2102 → 0.2406`), unconditional off-topic conflict pollution (`7/12` retrieved, `2/4` supported FRRs), `DEMO04` generator abstention, unpinned HF model commit SHAs, and unpatched minor regex/meta-clause quirks. Future directions (question-scoped conflict detection, relevance-aware filtering, learned answerability, better claim/citation parsing, bounded calibration, larger human-annotated multi-model benchmarks) remain strictly reserved for fresh held-out evaluation.
 
-TrustRAG demonstrates meaningful reliability gains over prompt-only abstention under controlled fixed-context conditions while transparently surfacing calibration fragility, mixed lexical-sufficiency gains, and severe end-to-end over-refusal under noisy retrieval.
+TrustRAG demonstrates meaningful reliability gains over prompt-only abstention under controlled fixed-context conditions while transparently surfacing calibration fragility, mixed lexical-sufficiency gains, and severe end-to-end over-refusal under noisy retrieval. **The independent 16-query demo had a 75% supported false refusal rate (3/4): two cases from off-topic conflicts and one from native generator abstention.** TrustRAG does not eliminate hallucinations, guarantee truth, outperform all existing systems, or claim production readiness.
 
 ---
 

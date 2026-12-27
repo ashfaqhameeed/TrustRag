@@ -98,7 +98,7 @@ class NumberedCanvas(canvas.Canvas):
                 self.setFont("Helvetica", 7.6)
                 self.setFillColor(MUTED)
                 self.drawString(0.68 * inch, h - 0.42 * inch, "TrustRAG Research Report  ·  Hameed Ashfaq")
-                self.drawRightString(w - 0.68 * inch, h - 0.42 * inch, "Independent Exploratory Technical Report (Phase 10B)")
+                self.drawRightString(w - 0.68 * inch, h - 0.42 * inch, "Independent Exploratory Technical Report (v1.0 · Phase 11A)")
                 self.line(0.68 * inch, 0.50 * inch, w - 0.68 * inch, 0.50 * inch)
                 self.drawString(0.68 * inch, 0.37 * inch, "human_verified=false · confirmatory=false · automated rubric proxies")
                 self.drawRightString(w - 0.68 * inch, 0.37 * inch, f"Page {pnum} of {total}")
@@ -220,6 +220,7 @@ def build_pdf() -> int:
     addendum = json.loads((ART / "phase8b_statistical_addendum.json").read_text(encoding="utf-8"))
     p10b = json.loads((ART / "phase10b_tie_aware_bootstrap_addendum.json").read_text(encoding="utf-8"))
     p9c = json.loads((ART / "phase9c_metrics_summary.json").read_text(encoding="utf-8"))
+    p11a = json.loads((ART / "phase11a_posthoc_statistical_addendum.json").read_text(encoding="utf-8"))
     custom = json.loads((ART / "phase9a_custom_query_result.json").read_text(encoding="utf-8"))
     with (ART / "phase7_failure_analysis_30.csv").open(encoding="utf-8") as fh:
         failures = list(csv.DictReader(fh))
@@ -240,17 +241,17 @@ def build_pdf() -> int:
 
     # ---- TITLE PAGE + COMPACT ABSTRACT (~260 words) ----
     story.append(Spacer(1, 0.25 * inch))
-    story.append(Paragraph("INDEPENDENT EXPLORATORY TECHNICAL REPORT  ·  DECEMBER 2026  ·  PHASE 10B REVISION", st["eyebrow"]))
+    story.append(Paragraph("INDEPENDENT EXPLORATORY TECHNICAL REPORT  ·  DECEMBER 2026  ·  V1.0 (PHASE 11A)", st["eyebrow"]))
     story.append(Paragraph(
         "TrustRAG: A Controlled Evaluation of Evidence Verification and Uncertainty-Aware Abstention in Retrieval-Augmented Generation",
         st["title"],
     ))
-    story.append(Paragraph("Empirical Ablations, Tie-Aware Risk–Coverage, Calibration Shift &amp; End-to-End Transfer Audit", st["subtitle"]))
+    story.append(Paragraph("Empirical Ablations, Tie-Aware Risk–Coverage, Balanced Decision Accuracy &amp; End-to-End Transfer Audit", st["subtitle"]))
     story.append(Table([[""]], colWidths=[7.14 * inch], style=[("LINEABOVE", (0, 0), (-1, 0), 2.0, TEAL)]))
     story.append(Spacer(1, 7))
     story.append(Paragraph(
         "<b>Author:</b> Hameed Ashfaq &nbsp;|&nbsp; <b>Status:</b> Independent, Exploratory, Not Peer-Reviewed &nbsp;|&nbsp; "
-        "<b>Baseline Commit:</b> <font name='Courier'>3add5b4</font><br/>"
+        "<b>Baseline Commit:</b> <font name='Courier'>c134d1c</font><br/>"
         "<b>Phase 7 Controlled Run:</b> 1,200 Tesla T4 evals (<font name='Courier'>7108cfe</font>) &nbsp;|&nbsp; "
         "<b>Phase 9A E2E Demo:</b> 17 Tesla T4 runs (<font name='Courier'>a5cc2a1</font>) &nbsp;|&nbsp; "
         "<b>Integrity:</b> 44 SHA-256 hashes · 121 passing tests",
@@ -293,10 +294,12 @@ def build_pdf() -> int:
     ))
     story.append(Paragraph(
         "In a separate <b>qualitative end-to-end demonstration (16 independent Northport queries + 1 custom solar inverter query)</b> "
-        "using Hybrid RRF (BAAI/bge-small-en-v1.5 + BM25), coverage dropped to <b>6.25% (1/16)</b> with <b>75.0% (3/4)</b> supported "
-        "false refusals: two (DEMO01, DEMO03) caused by unrelated conflicting pairs entering top-4 retrieval, and one (DEMO04) by false "
-        "native generator abstention. Across all 16 demos, <b>10 of 16</b> involved native generator abstention (9 challenging + DEMO04). "
-        "TrustRAG does not eliminate hallucinations, guarantee truth, outperform all existing systems, or claim production readiness.",
+        "using Hybrid RRF (BAAI/bge-small-en-v1.5 + BM25), coverage dropped to <b>6.25% (1/16)</b>, and <b>three of four supported "
+        "end-to-end questions were wrongly refused (75.0% FRR)</b>: two (DEMO01, DEMO03) from unrelated conflicting pairs entering "
+        "top-4 retrieval, and one (DEMO04) from false native generator abstention. Across all 16 demos, <b>10 of 16</b> involved "
+        "native generator abstention (9 challenging + DEMO04). All uncertainty outputs are <b>model-derived risk scores</b>, not "
+        "reliable probabilities of truth. TrustRAG does not eliminate hallucinations, guarantee truth, outperform all existing systems, "
+        "or claim production readiness.",
         st["body"],
     ))
     story.append(Spacer(1, 5))
@@ -350,17 +353,20 @@ def build_pdf() -> int:
     ))
     story.append(Spacer(1, 3))
     story.append(Paragraph(
-        "Six falsifiable <b>exploratory hypotheses</b> were documented in <font name='Courier'>RESEARCH_DESIGN.md</font> (Phase 2A, "
-        "committed prior to Phase 7 held-out testing). They are exploratory — <i>not</i> formally preregistered confirmatory studies:",
+        "Dated Git history confirms <font name='Courier'>RESEARCH_DESIGN.md</font> Section 4 committed <b>H1–H6</b> at "
+        "<font name='Courier'>fe90ce5</font> (2026-12-24T00:15:37+05:30, Phase 2A) — before Phase 7 held-out execution and audit "
+        "(<font name='Courier'>f3050c5</font>, 2026-12-25T23:47:27+05:30) — with identical wording across "
+        "<font name='Courier'>fe90ce5..HEAD</font>. They remain exploratory (<i>not</i> formally preregistered confirmatory studies), "
+        "with minor metric/host adaptations noted below:",
         st["body"],
     ))
     for h_txt in [
-        "<b>H1 (Prompt vs. Verification under Conflict):</b> Under contradictory evidence, prompt-only checks (C2) still answer frequently while conflict detection (C3 vs. C6) improves refusal. <i>Observed:</i> Supported on controlled test (C2: 0/50 refused; C3: 49/50 withheld).",
-        "<b>H2 (Evidence Sufficiency Value):</b> Pre-generation sufficiency (C3 vs. C4) improves abstention on partial/missing contexts. <i>Observed:</i> Mixed / null ranking benefit (tie-aware ΔAURC = +0.0046 [−0.0050, +0.0165]).",
-        "<b>H3 (Claim Verification):</b> Post-generation claim NLI verification (C3 vs. C5) reduces unsupported answers. <i>Observed:</i> Supported in this setting (tie-aware ΔAURC = −0.0813 [−0.1289, −0.0303]).",
-        "<b>H4 (Over-Refusal &amp; Coverage Trade-off):</b> Full TrustRAG (C3) lowers selective risk and AURC vs. C1/C2 at lower coverage. <i>Observed:</i> Supported (cov. 42.5%, complete FRR 12.0%).",
-        "<b>H5 (Calibration Quality):</b> Dev-calibrated composite uncertainty beats raw heuristics or ablations on Brier/ECE. <i>Observed:</i> <b>Disproved on held-out C3 Brier</b> (0.2102 raw → 0.2406 calibrated; C4 achieved 0.1882).",
-        "<b>H6 (Compute Cost Trade-off):</b> Verification adds measurable latency over C1/C2. <i>Observed:</i> +292.5 ms (+16.2%) mean overhead vs. C2 on Tesla T4. (Phase 9A/9C open-corpus transfer was evaluated separately as a post-hoc exploratory demo.)",
+        "<b>H1 (Prompt vs. Verification under Conflict):</b> Under contradictory evidence, prompt-only checks (C2) still answer frequently while conflict detection (C3 vs. C6) improves refusal/conflict F1. <i>Observed:</i> Supported on controlled test (C2: 0/50 refused; C3: 49/50 withheld; Conflict F1 0.970 case / 0.951 pair).",
+        "<b>H2 (Evidence Sufficiency Value):</b> Originally targeted refusal recall on missing/partial and early-abstention latency (C3 vs. C4). <i>Observed:</i> Mixed / not supported on ranking or latency (FRR improved 0.300 → 0.120, tie-aware ΔAURC = +0.0046 [−0.0050, +0.0165]; soft_signal gating skipped early stops).",
+        "<b>H3 (Claim Verification):</b> Originally targeted unsupported claim rate and citation correctness (C3 vs. C5). <i>Observed:</i> Supported in this setting (tie-aware ΔAURC = −0.0813 [−0.1289, −0.0303]; citation NLI disabled alongside claim NLI in C5).",
+        "<b>H4 (Over-Refusal &amp; Coverage Trade-off):</b> Full TrustRAG (C3) lowers selective risk and AURC vs. C1/C2 at lower coverage. <i>Observed:</i> Supported (cov. 42.5%, complete FRR 12.0%; served proxy-correct answers fell 50 → 44 vs. C2).",
+        "<b>H5 (Calibration Quality):</b> Originally targeted both Brier and ECE (C3 vs. raw / ablations). <i>Observed:</i> <b>Not supported on Brier / mixed on ECE</b> (C3 Brier worsened 0.2102 → 0.2406 and C4 scored 0.1882, while C3 ECE improved slightly 0.2949 → 0.2857).",
+        "<b>H6 (Compute Cost Trade-off):</b> Originally targeted <b>CPU</b> latency; adapted to Tesla T4 GPU. <i>Observed:</i> +292.5 ms (+16.2%) mean overhead vs. C2 (full 1,200-run local CPU latency not benchmarked).",
     ]:
         story.append(Paragraph(f"• {h_txt}", st["bullet"]))
 
@@ -481,7 +487,10 @@ def build_pdf() -> int:
         "<b>Candidate factual proxy</b> = <font name='Courier'>(not prompt_abstained) and rubric_alias_match(candidate)</font> (n=200/cfg). "
         "<b>Candidate evidence-supported proxy</b> = <font name='Courier'>(condition=='complete') and cand_fact_ok</font> (threshold-free "
         "Brier*, ECE*, AUROC*, AURC*). <b>Unsupported-answer proxy</b> = fraction of served answers failing evidence-supported proxy "
-        "(<b>not</b> an independently verified hallucination rate). Crucially, dev calibration fitted <i>T</i> on <b>AI-reviewed</b> dev "
+        "(<b>not</b> an independently verified hallucination rate). Because only <font name='Courier'>complete</font>-evidence "
+        "answers matching the rubric satisfy this proxy, <b>SelAcc*, AUROC*, and AURC* substantially reflect answerability "
+        "discrimination combined with answer matching</b>, and uncertainty outputs are <b>model-derived risk scores</b>, not "
+        "reliable probabilities of truth. Crucially, dev calibration fitted <i>T</i> on <b>AI-reviewed</b> dev "
         "targets (n=50), whereas held-out generalization used <b>automated rubric-alias proxies</b> (n=200) — a target-definition shift "
         "that partially confounds dev-vs.-test calibration comparisons.",
         st,
@@ -525,33 +534,71 @@ def build_pdf() -> int:
     story.append(Paragraph("14. Controlled Experimental Results (1,200 Runs)", st["h1"]))
     m = metrics["metrics_by_config"]
     tie = addendum["tie_aware_risk_coverage"]
+    ar = p11a["always_refuse_baseline"]
+    pm = p11a["metrics_by_config"]
+    ut = p11a["c2_vs_c3_absolute_utility_tradeoff"]
     main_rows = [[
-        Paragraph("Cfg", st["th"]), Paragraph("Cov.", st["th"]), Paragraph("Abst.", st["th"]), Paragraph("SelAcc*", st["th"]),
-        Paragraph("Unsup.*", st["th"]), Paragraph("Ref. F1", st["th"]), Paragraph("FRR", st["th"]), Paragraph("Conf. F1", st["th"]),
-        Paragraph("Brier*", st["th"]), Paragraph("ECE*", st["th"]), Paragraph("AUROC*", st["th"]), Paragraph("AURC†", st["th"]), Paragraph("Mean ms", st["th"]),
+        Paragraph("Cfg", st["th"]), Paragraph("Cov.", st["th"]), Paragraph("EvOk/Srv*", st["th"]), Paragraph("SelAcc*", st["th"]),
+        Paragraph("Ref. F1", st["th"]), Paragraph("FRR", st["th"]), Paragraph("BalAcc", st["th"]),
+        Paragraph("Conf. F1<br/>(C/P)", st["th"]), Paragraph("Brier*", st["th"]), Paragraph("ECE*", st["th"]),
+        Paragraph("AUROC*", st["th"]), Paragraph("AURC†", st["th"]), Paragraph("ms", st["th"]),
     ]]
+    main_rows.append([
+        Paragraph("<i>AlwRef</i>", st["td"]),
+        Paragraph("0.000", st["td"]),
+        Paragraph("0/0", st["td"]),
+        Paragraph("—", st["td"]),
+        Paragraph(f"<b>{ar['refusal_f1']:.3f}</b>", st["td"]),
+        Paragraph(f"{ar['false_refusal_rate']:.3f}", st["td"]),
+        Paragraph(f"{ar['balanced_decision_accuracy']:.3f}", st["td"]),
+        Paragraph("—", st["td"]),
+        Paragraph("—", st["td"]),
+        Paragraph("—", st["td"]),
+        Paragraph("—", st["td"]),
+        Paragraph("—", st["td"]),
+        Paragraph("—", st["td"]),
+    ])
     for cid in CFG_ORDER:
         cm = m[cid]
+        ps = pm[cid]
         cal = cm["candidate_proxy_calibration"]
+        c_case = ps["conflict_f1_case_level"]["f1"]
+        c_pair = ps["conflict_f1_pair_level"]["f1"]
         main_rows.append([
             Paragraph(f"<b>{CFG_SHORT[cid]}</b>" if cid == "C3_trustrag_full" else CFG_SHORT[cid], st["td"]),
             Paragraph(f"{cm['coverage']:.3f}", st["td"]),
-            Paragraph(f"{cm['abstain_rate']:.3f}", st["td"]),
+            Paragraph(f"{ps['served_ev_supported_proxy_count']}/{ps['served_answers_total']}", st["td"]),
             Paragraph(f"{cm['proxy_selective_accuracy']:.3f}", st["td"]),
-            Paragraph(f"{cm['proxy_unsupported_answer_rate']:.3f}", st["td"]),
             Paragraph(f"{cm['refusal_f1']:.3f}", st["td"]),
             Paragraph(f"{cm['false_refusal_rate']:.3f}", st["td"]),
-            Paragraph(f"{cm['contradiction_f1']:.3f}", st["td"]),
+            Paragraph(f"<b>{ps['balanced_decision_accuracy']:.3f}</b>" if cid == "C3_trustrag_full" else f"{ps['balanced_decision_accuracy']:.3f}", st["td"]),
+            Paragraph(f"{c_case:.2f}/{c_pair:.2f}", st["td"]),
             Paragraph(f"{cal['brier']:.4f}", st["td"]),
             Paragraph(f"{cal['ece']:.4f}", st["td"]),
             Paragraph(f"{cal['auroc']:.4f}", st["td"]),
             Paragraph(f"{tie[cid]['aurc_tie_aware']:.4f}", st["td"]),
             Paragraph(f"{cm['latency_mean_ms']:.0f}", st["td"]),
         ])
-    story.append(_styled_table(main_rows, [0.40 * inch, 0.50 * inch, 0.50 * inch, 0.58 * inch, 0.57 * inch, 0.54 * inch, 0.50 * inch, 0.58 * inch, 0.57 * inch, 0.55 * inch, 0.60 * inch, 0.60 * inch, 0.65 * inch]))
-    story.append(Paragraph("Table 2. Main Phase 7 controlled results (n = 200 each). *Automated rubric-alias proxy. †Tie-aware expected AURC (Phase 8B / 10B).", st["caption"]))
+    story.append(_styled_table(main_rows, [0.48 * inch, 0.48 * inch, 0.58 * inch, 0.53 * inch, 0.50 * inch, 0.46 * inch, 0.52 * inch, 0.62 * inch, 0.55 * inch, 0.52 * inch, 0.58 * inch, 0.58 * inch, 0.74 * inch]))
+    story.append(Paragraph("Table 2. Main Phase 7 controlled results (n = 200 each) plus analytical Always Refuse baseline. *Automated rubric-alias proxy (not verified accuracy). †Tie-aware expected AURC (Phase 8B / 10B). Conf. F1 shows case-level / passage-pair-level.", st["caption"]))
+    story.append(Paragraph(
+        f"<b>Post-Hoc Baseline, Utility Trade-Off &amp; Metric Clarifications (Phase 11A):</b> Because 150/200 (75%) scenarios belong "
+        f"to the abstain class, analytical <i>Always Refuse</i> achieves Refusal P={ar['refusal_precision']:.2f}, R={ar['refusal_recall']:.2f}, "
+        f"<b>F1={ar['refusal_f1']:.6f}</b> (higher than C3!), FRR=100%, and <b>BalAcc={ar['balanced_decision_accuracy']:.2f}</b>. "
+        f"Balanced decision accuracy (0.5×[(1−FRR)+Refusal Recall]) corrects for this imbalance: <b>C3 leads at {pm['C3_trustrag_full']['balanced_decision_accuracy']:.3f}</b>. "
+        f"Absolute utility trade-off (C3 vs. C2): C3 blocked {abs(ut['delta_C3_minus_C2_unanswerable_answered'])} defective-context answers "
+        f"({ut['C2_unanswerable_answered_count']}→{ut['C3_unanswerable_answered_count']}) while serving "
+        f"<b>{ut['C3_served_ev_supported_proxy_count']}/{ut['C3_served_total']}</b> vs. <b>{ut['C2_served_ev_supported_proxy_count']}/{ut['C2_served_total']}</b> "
+        f"ev-supported proxy-correct answers ({ut['delta_C3_minus_C2_ev_supported_proxy_served']:+d}) and "
+        f"{ut['C3_served_factual_proxy_count']} vs. {ut['C2_served_factual_proxy_count']} factual-alias proxy-correct answers "
+        f"({ut['delta_C3_minus_C2_factual_proxy_served']:+d}). "
+        f"<b>Conflict F1:</b> case-level {pm['C3_trustrag_full']['conflict_f1_case_level']['f1']:.4f} (has_conflict @0.65 OR conflict refusal) vs. "
+        f"pair-level {pm['C3_trustrag_full']['conflict_f1_pair_level']['f1']:.4f} (against conflict_pairs_gold). "
+        f"<b>Matched coverage:</b> ranks all 200 items — 0 native abstentions enter top-k at 0.250–0.500, while C3/C4/C5 counterfactually include native abstentions at 0.750 (e.g., C5: 6) and all non-C1 configs at 1.000.",
+        st["meta"],
+    ))
     story.append(_fig_block("fig03_config_comparison.png", "Figure 3. Headline configuration comparison (C1–C6, n = 200 scenarios each).", st, width_in=6.15))
-    story.append(_fig_block("fig04_condition_abstention.png", "Figure 4. Abstention rate by evidence condition (n = 50 per bar).", st, width_in=6.15))
+    story.append(_fig_block("fig04_condition_abstention.png", "Figure 4. Abstention rate by evidence condition across all six configurations C1–C6 (n = 50 per bar).", st, width_in=6.15))
 
     mc = metrics["matched_coverage_tie_aware"]
     mc_rows = [[Paragraph("Target Cov.", st["th"])] + [Paragraph(CFG_SHORT[c], st["th"]) for c in CFG_ORDER]]
@@ -565,7 +612,7 @@ def build_pdf() -> int:
     story.append(_fig_block("fig05_risk_coverage.png", "Figure 5. Tie-aware expected risk–coverage curves (C1 constant and C2 binary constructed scores remain flat across tied groups).", st, width_in=5.95))
     story.append(_fig_block("fig06_calibration_reliability.png", "Figure 6. Held-out reliability diagrams and pre- vs. post-calibration Brier shift (C3 worsened 0.2102 → 0.2406 under T = 0.3715).", st, width_in=6.25))
     story.append(Paragraph(
-        "<b>Key Negative Finding (H5 Disproved for C3):</b> Temperature scaling preserved ranking (AUROC 0.8945, AURC 0.4775), "
+        "<b>Key Negative Finding (H5 Not Supported on Brier / Mixed on ECE):</b> Temperature scaling preserved ranking (AUROC 0.8945, AURC 0.4775), "
         "yet C3's dev-fitted temperature (T = 0.3715, n = 50 AI-reviewed dev targets) <b>worsened held-out Brier from 0.2102 "
         "(raw) to 0.2406 (+0.0304)</b> while ECE improved marginally (0.2949 → 0.2857). Inside C3's 0.90–1.00 bin (n = 64, mean "
         "confidence 0.987), the automated support proxy agreed on only <b>35 of 64 (54.7%)</b> scenarios.",
@@ -616,9 +663,9 @@ def build_pdf() -> int:
     story.append(_styled_table(b_rows, [0.76 * inch, 1.15 * inch, 1.15 * inch, 1.15 * inch, 1.50 * inch, 1.43 * inch]))
     story.append(Paragraph("Table 5. Reconciled Phase 10B tie-aware paired bootstrap 95% CIs alongside historical Phase 7 order-dependent estimates.", st["caption"]))
     story.append(Paragraph(
-        "<b>Confounding Note:</b> Independently fitted temperatures (C3=0.3715, C4=0.6310, C5=0.6310, C6=3.1623) can confound "
-        "threshold-dependent ablation comparisons (especially FRR and Refusal F1 at the shared 0.30 cutoff — notably amplifying "
-        "C6's complete FRR to 48%). Threshold-free AUROC and tie-aware AURC provide cleaner component comparisons: C3 vs. C4 "
+        "<b>Confounding Note:</b> Independently fitted temperatures (C3=0.3715, C4=0.6310, C5=0.6310, C6=3.1623) <b>confound "
+        "causal interpretation of threshold-dependent ablation differences</b> (especially FRR and Refusal F1 at the shared 0.30 cutoff "
+        "— e.g., C6's flattening T = 3.1623 amplified complete FRR to 48%). Threshold-free AUROC and tie-aware AURC provide cleaner component comparisons: C3 vs. C4 "
         "is null (+0.0046 [−0.0050, +0.0165]), while C3 materially beats C5 (−0.0813) and C6 (−0.1390).",
         st["body"],
     ))
@@ -638,13 +685,14 @@ def build_pdf() -> int:
         Paragraph("Category", st["th"]), Paragraph("Decision", st["th"]), Paragraph("Complete AI-Assisted Diagnostic Note (not human-verified)", st["th"]),
     ]]
     for row in failures:
+        note_clean = _esc(row["ai_diagnostic_note"]).replace("-&gt;", "→").replace("  ", " ")
         f_rows.append([
             Paragraph(_esc(row["failure_id"]), st["td"]),
             Paragraph(_esc(row["example_id"]), st["td_left"]),
             Paragraph(_esc(CFG_SHORT.get(row["config_id"], row["config_id"])), st["td"]),
             Paragraph(_esc(row["sampling_category"].replace("_", " ")), st["td_left"]),
             Paragraph(_esc(READABLE_STATUS.get(row["predicted_status"], row["predicted_status"])), st["td"]),
-            Paragraph(_esc(row["ai_diagnostic_note"]), st["td_left"]),
+            Paragraph(note_clean, st["td_left"]),
         ])
     story.append(_styled_table(f_rows, [0.36 * inch, 0.90 * inch, 0.33 * inch, 1.24 * inch, 0.95 * inch, 3.36 * inch], pad_v=1.9))
     story.append(Paragraph("Table 6. Complete untruncated 30-case stratified failure sample (repeats header cleanly across pages).", st["caption"]))
@@ -750,8 +798,9 @@ def build_pdf() -> int:
         "on refusal F1 (0.823 vs. 0.125), conflict withholding (49/50 vs. 0/50), and tie-aware AURC (0.4775 vs. 0.7372; "
         "Δ = −0.2597 [−0.2879, −0.2261]) for +16.2% mean latency. Equally essential are the negative and mixed findings: lexical "
         "evidence sufficiency yielded null ranking gain (C3 vs. C4), aggressive dev temperature sharpening worsened held-out C3 Brier "
-        "(0.2102 → 0.2406), and unconditional pairwise conflict checks over noisy retrieval caused a 75% supported FRR in the "
-        "independent 16-query demo (2/4 off-topic conflict, 1/4 generator abstention; 10/16 native abstentions overall). TrustRAG "
+        "(0.2102 → 0.2406), and unconditional pairwise conflict checks over noisy retrieval produced severe over-refusal. "
+        "<b>The independent 16-query demo had a 75% supported false refusal rate (3/4): two cases from off-topic conflicts "
+        "and one from native generator abstention</b> (10/16 native abstentions overall). TrustRAG "
         "does not eliminate hallucinations, guarantee truth, outperform all systems, or claim production readiness.",
         st["body"],
     ))
@@ -787,10 +836,11 @@ def build_pdf() -> int:
     story.append(Paragraph(
         "# Linux / macOS (from repository root):<br/>"
         "ruff check src tests scripts ui &amp;&amp; pytest -v<br/>"
-        "python scripts/compute_phase10b_tie_aware_cis.py &amp;&amp; python scripts/generate_phase10_figures.py<br/>"
+        "python scripts/analyze_phase11a_release.py &amp;&amp; python scripts/generate_phase10_figures.py<br/>"
         "python scripts/build_phase10_pdf.py &amp;&amp; streamlit run ui/app.py<br/>"
-        "# Windows PowerShell (D:\\TrustRAG\\venv):<br/>"
-        "D:\\TrustRAG\\venv\\Scripts\\python.exe -m pytest -v  |  D:\\TrustRAG\\venv\\Scripts\\streamlit.exe run ui\\app.py",
+        "# Windows PowerShell (from repository root, separate commands):<br/>"
+        ".\\venv\\Scripts\\python.exe -m pytest -v<br/>"
+        ".\\venv\\Scripts\\streamlit.exe run ui\\app.py",
         st["code"],
     ))
     story.append(Paragraph(

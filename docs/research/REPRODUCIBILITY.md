@@ -45,27 +45,26 @@ python scripts/build_phase10_pdf.py
 streamlit run ui/app.py
 ```
 
-### Windows PowerShell (`D:\TrustRAG\venv`)
+### Windows PowerShell (from repository root)
 
 ```powershell
-Set-Location D:\TrustRAG
-
 # Lint + complete offline test suite (includes all 44 SHA-256 artifact checks)
-D:\TrustRAG\venv\Scripts\ruff.exe check src tests scripts ui
-D:\TrustRAG\venv\Scripts\python.exe -m pytest -v
+.\venv\Scripts\ruff.exe check src tests scripts ui
+.\venv\Scripts\python.exe -m pytest -v
 
 # Regenerate statistical analysis & addenda (read-only over raw artifacts)
-D:\TrustRAG\venv\Scripts\python.exe scripts\analyze_phase7_results.py
-D:\TrustRAG\venv\Scripts\python.exe scripts\build_phase8b_addendum.py
-D:\TrustRAG\venv\Scripts\python.exe scripts\analyze_phase9c_end_to_end.py
-D:\TrustRAG\venv\Scripts\python.exe scripts\compute_phase10b_tie_aware_cis.py
+.\venv\Scripts\python.exe scripts\analyze_phase7_results.py
+.\venv\Scripts\python.exe scripts\build_phase8b_addendum.py
+.\venv\Scripts\python.exe scripts\analyze_phase9c_end_to_end.py
+.\venv\Scripts\python.exe scripts\compute_phase10b_tie_aware_cis.py
+.\venv\Scripts\python.exe scripts\analyze_phase11a_release.py
 
 # Regenerate publication figures & research report PDF
-D:\TrustRAG\venv\Scripts\python.exe scripts\generate_phase10_figures.py
-D:\TrustRAG\venv\Scripts\python.exe scripts\build_phase10_pdf.py
+.\venv\Scripts\python.exe scripts\generate_phase10_figures.py
+.\venv\Scripts\python.exe scripts\build_phase10_pdf.py
 
 # Launch offline dual-audience dashboard (no GPU or API keys required)
-D:\TrustRAG\venv\Scripts\streamlit.exe run ui\app.py
+.\venv\Scripts\streamlit.exe run ui\app.py
 ```
 
 ## 4. Key Provenance Checksums (44 Total Enforced in `tests/unit/test_phase6a_prep.py`)
