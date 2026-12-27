@@ -25,7 +25,7 @@ See `requirements.txt` and `ui/requirements-dashboard.txt` for version constrain
 
 - **Controlled dev/test benchmarks (`data/benchmarks/`):** Original compact synthetic factual and stress-test passages authored/reconciled during TrustRAG development with AI assistance (`human_verified: false`). No external copyrighted benchmark datasets (e.g., Natural Questions, HotpotQA, Wikipedia bulk dumps) are bundled inside the repository. Note that individual factual test items reference general encyclopedic facts alongside AI-suggested reference URLs listed inside `data/benchmarks/test/test_v1_1_reference_review_worksheet.csv`.
 - **Independent end-to-end demo corpus (`data/demo/`):** Fully fictional synthetic *Northport* documents and the *Model S-400* solar inverter query created solely for Phase 9A qualitative evaluation.
-- **Unresolved attribution check:** 42 of 50 test reference URLs remain marked pending live URL verification and human factual sign-off (`test_v1_1_reference_review_worksheet.csv`).
+- **Automated URL vs. human factual verification:** In Phase 11B, automated HTTP reachability checks were run on the `42` previously pending benchmark reference URLs (see `experiments/artifacts/phase11b_reference_url_check.json`). Automated HTTP reachability checks **do not** constitute human factual verification; all `50` test items remain `human_verified=false` pending human sign-off.
 
 ## 4. Academic Method Attribution (Non-Novelty Notice)
 

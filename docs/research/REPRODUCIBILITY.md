@@ -67,7 +67,9 @@ streamlit run ui/app.py
 .\venv\Scripts\streamlit.exe run ui\app.py
 ```
 
-## 4. Key Provenance Checksums (44 Total Enforced in `tests/unit/test_phase6a_prep.py`)
+## 4. Key Provenance Checksums & Cross-Platform EOL Policy
+
+Repository `.gitattributes` disables automatic EOL conversion (`-text`) on all protected artifacts, frozen benchmarks, and frozen policy manifests. All **`44`** original historical SHA-256 digests are preserved verbatim alongside canonical LF-normalized digests in `experiments/manifests/protected_artifacts_integrity_manifest.json` (`32` historically LF, `12` historically CRLF, `0` non-EOL content diffs). Verification helpers live in `src/trustrag/utils/integrity.py` and are enforced in `tests/unit/test_phase6a_prep.py` and `tests/unit/test_phase11b_integrity.py` (any substantive 1-byte or whitespace edit fails verification).
 
 | Artifact | SHA-256 |
 | --- | --- |

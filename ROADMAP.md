@@ -2,7 +2,7 @@
 
 Project: **TrustRAG: A Controlled Evaluation of Evidence Verification and Uncertainty-Aware Abstention in Retrieval-Augmented Generation**
 
-Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and must not be modified).
+Active repository: `D:\TrustRAG` (legacy C-drive working copy is frozen and must not be modified).
 
 ---
 
@@ -386,6 +386,11 @@ Active repository: `D:\TrustRAG` (legacy `C:\Users\mdabd\TrustRAG` is frozen and
 - [x] **Post-hoc statistical addendum (`scripts/analyze_phase11a_release.py` → `experiments/artifacts/phase11a_posthoc_statistical_addendum.json`):** Analytical Always Refuse baseline (`Refusal F1 = 0.857143`, `FRR = 100%`, `BalAcc = 0.500`), balanced decision accuracy (`C1=0.500`, `C2=0.533`, `C3=0.803`, `C4=0.743`, `C5=0.690`, `C6=0.670`), absolute served proxy counts (`C2: 50/190` vs `C3: 44/85` ev-supported, `137/190` vs `62/85` factual, `140 → 41` unanswerable answered), case-level (`0.970`) vs passage-pair-level (`0.951`) Conflict F1, and matched-coverage counterfactual native-abstention audit (`0` at `0.250–0.500`; `C3/C4/C5` include native abstentions at `0.750`).
 - [x] **Manuscript, figure & PDF updates:** Added `C4` to Figure 4, normalized arrow typography in Table 6 (`F08`), updated PDF running header to `v1.0 · Phase 11A`, reconciled `H1–H6` against dated `RESEARCH_DESIGN.md` (`fe90ce5`, 2026-12-24), replaced "H5 disproved" with "H5 not supported on Brier / mixed on ECE", clarified model-derived risk scores and answerability+matching proxy semantics, removed causal claims on thresholded ablations, corrected Windows PowerShell commands to separate lines, and visually inspected all 13 final pages (`2,252.2 KB`, `25` outlines, `66` links).
 - [x] **Governance, security & licensing:** Completed full 36-commit Git history secret scan (`0` secret hits, `0` forbidden files), documented third-party model/library licenses (`THIRD_PARTY_NOTICES.md`) and pending license choice (`LICENSE_PROPOSAL.md`), added `CITATION.cff` and `CHANGELOG.md`, refreshed `README.md`, and validated fresh isolated local clone. **Awaiting author approval for `v1.0` publication / `v2.0` planning.**
+
+**Completed Phase 11B Cross-Platform Reproducibility & Final Release Hardening (2026-12-27):**
+- [x] **Cross-platform EOL integrity:** Added `.gitattributes` (`-text` on protected paths), `src/trustrag/utils/integrity.py`, and `experiments/manifests/protected_artifacts_integrity_manifest.json` preserving all `44` original historical SHA-256 digests verbatim (`32` LF, `12` CRLF, `0` non-EOL diffs vs. `HEAD`). Added tampering & LF/CRLF regression tests (`tests/unit/test_phase11b_integrity.py`).
+- [x] **Licenses adopted:** Added `LICENSE` (**MIT**) for original code and `LICENSE-DATA.md` (**CC BY 4.0**) for original documentation, figures, and eligible synthetic research artifacts; updated `CITATION.cff`, `THIRD_PARTY_NOTICES.md`, `LICENSE_PROPOSAL.md`, and `README.md`.
+- [x] **Path sanitization & audits:** Replaced personal user-home paths in `ROADMAP.md` and `docs/installation_plan.md` without rewriting Git history; ran automated HTTP liveness checks on `42` pending benchmark reference URLs (`experiments/artifacts/phase11b_reference_url_check.json`: `33` HTTP 200, `8` bot-gated/403, `1` HTTP 202 — not human fact verification); documented dependency/HF-revision pinning gaps (`experiments/artifacts/phase11b_pinning_audit.json`).
 
 ---
 

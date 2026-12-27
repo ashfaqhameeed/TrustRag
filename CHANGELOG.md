@@ -2,7 +2,22 @@
 
 All notable milestones of this independent exploratory research prototype are recorded below. Commit hashes refer to the local `main` branch (`D:\TrustRAG`).
 
-## [1.0.0-exploratory] — Phase 11A Release Readiness (2026-12-27)
+## [1.0.0-exploratory] — Phase 11B Final Release Hardening (2026-12-27)
+
+### Added
+- `.gitattributes` policy (`* text=auto eol=lf`, `-text` on protected artifact/benchmark/frozen-policy paths, CRLF preserved for `*.ps1`).
+- Canonical LF hashing helper (`src/trustrag/utils/integrity.py`) and manifest (`experiments/manifests/protected_artifacts_integrity_manifest.json`) preserving all `44` historical SHA-256 digests verbatim (`32` LF, `12` CRLF, `0` non-EOL content diffs vs. `HEAD`).
+- Regression tests (`tests/unit/test_phase11b_integrity.py`) covering exact match, LF/CRLF canonical match, 1-char/whitespace/status tampering failures, missing files, `.gitattributes`, licenses, and personal-path hygiene.
+- Formal adopted licenses: `LICENSE` (**MIT License** for original code) and `LICENSE-DATA.md` (**CC BY 4.0** for original docs, figures & eligible synthetic research artifacts).
+- Automated HTTP reachability check (`scripts/verify_reference_urls.py`, `experiments/artifacts/phase11b_reference_url_check.json`) across the `42` previously pending benchmark reference URLs (`33` HTTP 200 clean, `8` bot-gated/403 incl. `T039` HTTP 200 conservative flag, `1` HTTP 202; **not** human factual verification).
+- Dependency and model-revision pinning audit (`experiments/artifacts/phase11b_pinning_audit.json`).
+
+### Changed
+- Updated `tests/unit/test_phase6a_prep.py` and `ui/data_loader.py` to preserve historical digests verbatim while verifying pure EOL-only canonical LF matches across platforms (exposing `Match Mode` in the dashboard).
+- Sanitized remaining personal filesystem paths (`ROADMAP.md`, `docs/installation_plan.md`) without rewriting Git history.
+- Updated `CITATION.cff`, `README.md`, `THIRD_PARTY_NOTICES.md`, `LICENSE_PROPOSAL.md`, and `docs/research/REPRODUCIBILITY.md`.
+
+## [1.0.0-exploratory-rc1] — Phase 11A Release Readiness (`af14299`, 2026-12-27)
 
 ### Added
 - Post-hoc statistical analysis script (`scripts/analyze_phase11a_release.py`) and artifact (`experiments/artifacts/phase11a_posthoc_statistical_addendum.json`): analytical Always Refuse baseline (`Refusal F1 = 0.857143`, `BalAcc = 0.500`), balanced decision accuracy (`C3 = 0.803`), absolute served answer counts (`C2: 50/190` vs `C3: 44/85` automated evidence-supported proxy), case-level (`0.970`) vs passage-pair-level (`0.951`) Conflict F1, and matched-coverage counterfactual native-abstention audit.

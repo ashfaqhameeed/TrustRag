@@ -670,13 +670,20 @@ def verify_artifact_integrity(
     paths: Mapping[str, Path] | None = None,
     expected_hashes: Mapping[str, str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Compute live SHA-256 verification status for key protected artifacts."""
+    """Compute live SHA-256 verification status (exact bytes + canonical LF EOL check)."""
     p = dict(ARTIFACT_PATHS)
     if paths:
         p.update(paths)
     exp = dict(EXPECTED_KEY_HASHES)
     if expected_hashes:
         exp.update(expected_hashes)
+
+    manifest_path = REPO_ROOT / "experiments/manifests/protected_artifacts_integrity_manifest.json"
+    canon_map: dict[str, str] = {}
+    if manifest_path.is_file():
+        mdata = json.loads(manifest_path.read_text(encoding="utf-8")).get("artifacts", {})
+        canon_map = {k: str(v["canonical_lf_sha256"]) for k, v in mdata.items()}
+
     rows: list[dict[str, Any]] = []
     for key, target_sha in exp.items():
         fpath = p[key]
@@ -688,18 +695,30 @@ def verify_artifact_integrity(
                     "Repository Path": rel,
                     "Expected SHA-256": target_sha,
                     "Actual SHA-256": "MISSING",
+                    "Match Mode": "missing",
                     "Status": "MISSING",
                 }
             )
             continue
-        actual = compute_sha256(fpath)
+        actual_raw = compute_sha256(fpath)
+        if actual_raw == target_sha:
+            status, mode = "VERIFIED", "exact_bytes"
+        else:
+            raw_bytes = fpath.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+            actual_lf = hashlib.sha256(raw_bytes).hexdigest()
+            expected_lf = canon_map.get(rel)
+            if expected_lf and actual_lf == expected_lf:
+                status, mode = "VERIFIED", "canonical_lf_eol_only"
+            else:
+                status, mode = "MISMATCH", "mismatch"
         rows.append(
             {
                 "Artifact": fpath.name,
                 "Repository Path": rel,
                 "Expected SHA-256": target_sha,
-                "Actual SHA-256": actual,
-                "Status": "VERIFIED" if actual == target_sha else "MISMATCH",
+                "Actual SHA-256": actual_raw,
+                "Match Mode": mode,
+                "Status": status,
             }
         )
     return rows

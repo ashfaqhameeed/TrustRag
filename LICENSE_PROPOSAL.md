@@ -1,6 +1,6 @@
-# License Proposal & Asset Separation (Pending Author Approval)
+# License Policy & Asset Separation (Adopted in Phase 11B)
 
-> **Status:** No binding `LICENSE` file has been added yet. **Author approval is required** before selecting and publishing a formal license grant (e.g., when pushing to a public GitHub repository).
+> **Status:** **Adopted by author approval in Phase 11B (2026-12-27).** See [LICENSE](LICENSE) (MIT License) and [LICENSE-DATA.md](LICENSE-DATA.md) (CC BY 4.0). Historical proposal retained below for audit continuity.
 
 ## Recommended Licensing Split
 

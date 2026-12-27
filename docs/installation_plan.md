@@ -6,7 +6,7 @@
 
 | Item | Specification |
 | --- | --- |
-| Repository | `D:\TrustRAG` (sole active repo; do not modify `C:\Users\mdabd\TrustRAG`) |
+| Repository | `D:\TrustRAG` (sole active repo; do not modify legacy C-drive copy) |
 | Virtual Environment | `D:\TrustRAG\venv` (Python `3.12.6`) |
 | Processor | Intel Core i5-1235U |
 | System RAM | 8 GB |
@@ -146,7 +146,7 @@ Recommended headroom before starting Phase 2B downloads: **≥ 10 GB free on `D:
 
 - [ ] `torch.cuda.is_available()` is `False` (CPU-only wheel confirmed)
 - [ ] `HF_HOME`, `OLLAMA_MODELS`, `PIP_CACHE_DIR`, `TMP`, `TEMP` all resolve to `D:\TrustRAG_cache\*` in both shell and Python (`src/trustrag/utils/env.py`)
-- [ ] `C:\Users\mdabd\.cache\huggingface` and `C:\Users\mdabd\.ollama` did **not** grow during downloads
+- [ ] `%USERPROFILE%\.cache\huggingface` and `%USERPROFILE%\.ollama` did **not** grow during downloads
 - [ ] `faiss-cpu` imports (or NumPy fallback selected & documented)
 - [ ] `pip freeze` saved to `experiments/artifacts/`
 - [ ] All unit tests (mock client only, clearly marked test-only) pass

@@ -6,6 +6,7 @@ authors:
   - family-names: "Ashfaq"
     given-names: "Hameed"
 version: "1.0.0-exploratory"
+license: "MIT"
 date-released: "2026-12-27"
 keywords:
   - "retrieval-augmented generation"
@@ -23,5 +24,7 @@ abstract: >-
   custom live inference runs. All correctness metrics rely on automated rubric-alias
   proxies (human_verified=false, confirmatory=false, not peer-reviewed).
 notes: >-
-  License selection pending author approval (see LICENSE_PROPOSAL.md and
-  THIRD_PARTY_NOTICES.md). No public repository URL or DOI has been assigned yet.
+  Original source code is licensed under MIT (LICENSE); original documentation,
+  figures, and eligible synthetic research artifacts are licensed under CC BY 4.0
+  (LICENSE-DATA.md). Third-party models, packages, and datasets retain upstream
+  licenses (THIRD_PARTY_NOTICES.md). No public repository URL or DOI assigned yet.

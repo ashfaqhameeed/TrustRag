@@ -30,6 +30,7 @@ from trustrag.evaluation.study_analysis import (
     token_f1,
 )
 from trustrag.generation.llm_client import MockLLMClient
+from trustrag.utils.integrity import load_integrity_manifest, verify_protected_artifact
 from trustrag.verification.nli_backend import MockNLIBackend
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -95,12 +96,34 @@ def _sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+INTEGRITY_MANIFEST_PATH = (
+    REPO_ROOT / "experiments/manifests/protected_artifacts_integrity_manifest.json"
+)
+
+
 def test_all_44_protected_artifact_and_benchmark_hashes_unchanged() -> None:
+    """Verify all 44 protected artifacts preserve historical provenance & canonical LF integrity."""
     assert len(PROTECTED_HASHES) == 44
-    for rel, expected in PROTECTED_HASHES.items():
-        path = REPO_ROOT / rel
-        assert path.is_file(), f"Missing protected file: {rel}"
-        assert _sha256(path) == expected, f"Hash mismatch for protected file: {rel}"
+    manifest = load_integrity_manifest(INTEGRITY_MANIFEST_PATH)
+    assert len(manifest) == 44
+    assert set(manifest.keys()) == set(PROTECTED_HASHES.keys())
+
+    for rel, expected_hist in PROTECTED_HASHES.items():
+        entry = manifest[rel]
+        assert entry["historical_original_sha256"] == expected_hist, (
+            f"Historical provenance hash altered for: {rel}"
+        )
+        res = verify_protected_artifact(
+            REPO_ROOT / rel,
+            rel_path=rel,
+            expected_historical_sha256=expected_hist,
+            expected_canonical_lf_sha256=entry["canonical_lf_sha256"],
+        )
+        assert res.ok, (
+            f"Integrity check failed for {rel}: status={res.status}, "
+            f"actual_lf={res.actual_canonical_lf_sha256}, "
+            f"expected_lf={res.expected_canonical_lf_sha256}"
+        )
 
 
 def test_hardened_test_benchmark_integrity_and_zero_leakage() -> None:

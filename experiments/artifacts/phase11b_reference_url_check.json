@@ -1,0 +1,833 @@
+{
+  "schema_version": "phase11b_reference_url_check_v1",
+  "timestamp_utc": "2026-12-27T16:47:55.251882+00:00",
+  "verification_scope": "Automated HTTP reachability check ONLY for the 42 previously pending benchmark reference URLs. Does NOT verify factual correctness of passages or replace human sign-off.",
+  "human_fact_verified": false,
+  "previously_search_verified_count": 8,
+  "checked_pending_count": 42,
+  "status_counts": {
+    "all_reachable_200": 33,
+    "blocked_or_bot_gated": 8,
+    "http_202": 1
+  },
+  "results": [
+    {
+      "base_question_id": "T002",
+      "gold_answer": "443",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://www.iana.org/assignments/service-names-port-numbers?search=https+443",
+          "http_status": 200,
+          "final_url": "https://www.iana.org/assignments/service-names-port-numbers?search=https+443",
+          "content_type": "text/html; charset=UTF-8",
+          "page_title": "Service Name and Transport Protocol Port Number Registry",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T003",
+      "gold_answer": "128 bits",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://datatracker.ietf.org/doc/rfc8200/",
+          "http_status": 200,
+          "final_url": "https://datatracker.ietf.org/doc/rfc8200/",
+          "content_type": "text/html; charset=utf-8",
+          "page_title": "RFC 8200 - Internet Protocol, Version 6 (IPv6) Specification",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T004",
+      "gold_answer": "Linus Torvalds",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git.html",
+          "http_status": 200,
+          "final_url": "https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git.html",
+          "content_type": "text/html; charset=utf-8",
+          "page_title": "Git - A Short History of Git",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T005",
+      "gold_answer": "256 bits",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://www.nist.gov/pml/time-and-frequency-division/time-services/nist-authenticated-ntp-service",
+          "http_status": 200,
+          "final_url": "https://www.nist.gov/pml/time-and-frequency-division/time-services/nist-authenticated-ntp-service",
+          "content_type": "text/html; charset=utf-8",
+          "page_title": "NIST Authenticated NTP Service | NIST",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T006",
+      "gold_answer": "404",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://datatracker.ietf.org/doc/html/rfc9110",
+          "http_status": 200,
+          "final_url": "https://datatracker.ietf.org/doc/html/rfc9110",
+          "content_type": "text/html; charset=utf-8",
+          "page_title": "RFC 9110 - HTTP Semantics",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T007",
+      "gold_answer": "64 bits",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://docs.oracle.com/cd/E19957-01/806-3568/ncg_math.html",
+          "http_status": 200,
+          "final_url": "https://docs.oracle.com/cd/E19957-01/806-3568/ncg_math.html",
+          "content_type": "text/html",
+          "page_title": "IEEE Arithmetic",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T008",
+      "gold_answer": "UTF-8",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://www.rfc-editor.org/info/rfc3629/",
+          "http_status": 200,
+          "final_url": "https://www.rfc-editor.org/info/rfc3629/",
+          "content_type": "text/html;charset=utf-8",
+          "page_title": "RFC 3629: UTF-8, a transformation format of ISO 10646 | RFC Editor",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T009",
+      "gold_answer": "Python",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://docs.python.org/3/faq/general.html",
+          "http_status": 200,
+          "final_url": "https://docs.python.org/3/faq/general.html",
+          "content_type": "text/html",
+          "page_title": "General Python FAQ &#8212; Python 3.15.3 documentation",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T010",
+      "gold_answer": "Domain Name System",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://www.rfc-editor.org/info/rfc1034/",
+          "http_status": 200,
+          "final_url": "https://www.rfc-editor.org/info/rfc1034/",
+          "content_type": "text/html;charset=utf-8",
+          "page_title": "RFC 1034: Domain names - concepts and facilities | RFC Editor",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T011",
+      "gold_answer": "79",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "blocked_or_bot_gated",
+      "urls": [
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/element/79",
+          "http_status": 200,
+          "final_url": "https://pubchem.ncbi.nlm.nih.gov/element/79",
+          "content_type": "text/html; charset=utf-8",
+          "page_title": "Checking your browser - reCAPTCHA",
+          "bot_or_access_gate_detected": true,
+          "automated_status": "blocked_or_bot_gated",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T012",
+      "gold_answer": "Isaac Newton",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "blocked_or_bot_gated",
+      "urls": [
+        {
+          "url": "https://www.si.edu/exhibitions/isaac-newton-and-principia-three-hundred-years-event-exhib-3996",
+          "http_status": 403,
+          "final_url": "https://www.si.edu/exhibitions/isaac-newton-and-principia-three-hundred-years-event-exhib-3996",
+          "content_type": "text/html; charset=UTF-8",
+          "page_title": "Smithsonian request verification",
+          "bot_or_access_gate_detected": true,
+          "automated_status": "blocked_or_bot_gated",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T013",
+      "gold_answer": "100 degrees Celsius",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://www.nist.gov/pml/owm/si-units-temperature",
+          "http_status": 200,
+          "final_url": "https://www.nist.gov/pml/owm/si-units-temperature",
+          "content_type": "text/html; charset=utf-8",
+          "page_title": "SI Units \u2013 Temperature | NIST",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T014",
+      "gold_answer": "electron",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://openstax.org/books/anatomy-and-physiology/pages/2-1-elements-and-atoms-the-building-blocks-of-matter",
+          "http_status": 200,
+          "final_url": "https://openstax.org/books/anatomy-and-physiology/pages/2-1-elements-and-atoms-the-building-blocks-of-matter",
+          "content_type": "text/html",
+          "page_title": "2.1 Elements and Atoms: The Building Blocks of Matter - Anatomy and Physiology | OpenStax",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T015",
+      "gold_answer": "W",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "blocked_or_bot_gated",
+      "urls": [
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/element/74",
+          "http_status": 200,
+          "final_url": "https://pubchem.ncbi.nlm.nih.gov/element/74",
+          "content_type": "text/html; charset=utf-8",
+          "page_title": "Checking your browser - reCAPTCHA",
+          "bot_or_access_gate_detected": true,
+          "automated_status": "blocked_or_bot_gated",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T016",
+      "gold_answer": "Planck constant",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://openstax.org/books/physics/pages/21-2-einstein-and-the-photoelectric-effect",
+          "http_status": 200,
+          "final_url": "https://openstax.org/books/physics/pages/21-2-einstein-and-the-photoelectric-effect",
+          "content_type": "text/html",
+          "page_title": "21.2 Einstein and the Photoelectric Effect - Physics | OpenStax",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T017",
+      "gold_answer": "nitrogen",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "blocked_or_bot_gated",
+      "urls": [
+        {
+          "url": "https://www.noaa.gov/jetstream/atmosphere",
+          "http_status": 403,
+          "final_url": "https://www.noaa.gov/jetstream/atmosphere",
+          "content_type": "text/html",
+          "page_title": "ERROR: The request could not be satisfied",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "blocked_or_bot_gated",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T018",
+      "gold_answer": "ohm",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://www.nist.gov/pml/owm/si-units-electric-current",
+          "http_status": 200,
+          "final_url": "https://www.nist.gov/pml/owm/si-units-electric-current",
+          "content_type": "text/html; charset=utf-8",
+          "page_title": "SI Units \u2013 Electric Current | NIST",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T019",
+      "gold_answer": "neon",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "blocked_or_bot_gated",
+      "urls": [
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/element/Ne",
+          "http_status": 200,
+          "final_url": "https://pubchem.ncbi.nlm.nih.gov/element/Ne",
+          "content_type": "text/html; charset=utf-8",
+          "page_title": "Checking your browser - reCAPTCHA",
+          "bot_or_access_gate_detected": true,
+          "automated_status": "blocked_or_bot_gated",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T020",
+      "gold_answer": "299,792 kilometers per second",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://www.nist.gov/pml/owm/si-units-length",
+          "http_status": 200,
+          "final_url": "https://www.nist.gov/pml/owm/si-units-length",
+          "content_type": "text/html; charset=utf-8",
+          "page_title": "SI Units \u2013 Length | NIST",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T021",
+      "gold_answer": "Venus",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://science.nasa.gov/venus/",
+          "http_status": 200,
+          "final_url": "https://science.nasa.gov/venus/",
+          "content_type": "text/html; charset=UTF-8",
+          "page_title": "Venus",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T022",
+      "gold_answer": "1990",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://science.nasa.gov/mission/hubble/",
+          "http_status": 200,
+          "final_url": "https://science.nasa.gov/mission/hubble/",
+          "content_type": "text/html; charset=UTF-8",
+          "page_title": "Hubble Space Telescope - NASA Science",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T023",
+      "gold_answer": "Mariana Trench",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://www.ncei.noaa.gov/news/planet-postcard-mariana-trench",
+          "http_status": 200,
+          "final_url": "https://www.ncei.noaa.gov/news/planet-postcard-mariana-trench",
+          "content_type": "text/html; charset=UTF-8",
+          "page_title": "Planet Postcard: The Mariana Trench | News | National Centers for Environmental Information (NCEI)",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T025",
+      "gold_answer": "Sahara",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://education.nationalgeographic.org/resource/africa-physical-geography/",
+          "http_status": 200,
+          "final_url": "https://education.nationalgeographic.org/resource/africa-physical-geography/",
+          "content_type": "text/html; charset=utf-8",
+          "page_title": "Africa: Physical Geography",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T027",
+      "gold_answer": "Ursa Minor",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://science.nasa.gov/solar-system/what-is-the-north-star-and-how-do-you-find-it/",
+          "http_status": 200,
+          "final_url": "https://science.nasa.gov/solar-system/what-is-the-north-star-and-how-do-you-find-it/",
+          "content_type": "text/html; charset=UTF-8",
+          "page_title": "What is the North Star and How Do You Find It? - NASA Science",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T028",
+      "gold_answer": "Lake Baikal",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "blocked_or_bot_gated",
+      "urls": [
+        {
+          "url": "https://whc.unesco.org/en/list/754/",
+          "http_status": 403,
+          "final_url": "https://whc.unesco.org/en/list/754/",
+          "content_type": "text/html; charset=UTF-8",
+          "page_title": "Just a moment...",
+          "bot_or_access_gate_detected": true,
+          "automated_status": "blocked_or_bot_gated",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T029",
+      "gold_answer": "Sun-Earth L2",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://science.nasa.gov/mission/webb/orbit/",
+          "http_status": 200,
+          "final_url": "https://science.nasa.gov/mission/webb/orbit/",
+          "content_type": "text/html; charset=UTF-8",
+          "page_title": "Orbit - NASA Science",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T030",
+      "gold_answer": "Mohorovicic discontinuity",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "http_202",
+      "urls": [
+        {
+          "url": "https://www.usgs.gov/publications/seismic-velocity-structure-continental-lithosphere-controlled-source-data",
+          "http_status": 202,
+          "final_url": "https://www.usgs.gov/publications/seismic-velocity-structure-continental-lithosphere-controlled-source-data",
+          "content_type": "text/html; charset=UTF-8",
+          "page_title": "",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "http_202",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T031",
+      "gold_answer": "mitochondrion",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation",
+          "http_status": 200,
+          "final_url": "https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation",
+          "content_type": "text/html",
+          "page_title": "7.4 Oxidative Phosphorylation - Biology 2e | OpenStax",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T032",
+      "gold_answer": "23 pairs",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://www.genome.gov/about-genomics/fact-sheets/Chromosomes-Fact-Sheet",
+          "http_status": 200,
+          "final_url": "https://www.genome.gov/about-genomics/fact-sheets/Chromosomes-Fact-Sheet",
+          "content_type": "text/html; charset=UTF-8",
+          "page_title": "Chromosomes Fact Sheet",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T033",
+      "gold_answer": "Alexander Fleming",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://wwwnc.cdc.gov/eid/article/23/5/16-1556_article/",
+          "http_status": 200,
+          "final_url": "https://wwwnc.cdc.gov/eid/article/23/5/16-1556_article/",
+          "content_type": "text/html; charset=utf-8",
+          "page_title": "The Discovery of Penicillin\u2014New Insights After More Than 75 Years of Clinical Use - Volume 23, Number 5\u2014May 2017 - Emerging Infectious Diseases journal - CDC",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T034",
+      "gold_answer": "cytosine",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet",
+          "http_status": 200,
+          "final_url": "https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet",
+          "content_type": "text/html; charset=UTF-8",
+          "page_title": "Deoxyribonucleic Acid (DNA) Fact Sheet",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T035",
+      "gold_answer": "hemoglobin",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes",
+          "http_status": 200,
+          "final_url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes",
+          "content_type": "text/html",
+          "page_title": "18.3 Erythrocytes - Anatomy and Physiology 2e | OpenStax",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T036",
+      "gold_answer": "insulin",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-9-the-endocrine-pancreas",
+          "http_status": 200,
+          "final_url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-9-the-endocrine-pancreas",
+          "content_type": "text/html",
+          "page_title": "17.9 The Endocrine Pancreas - Anatomy and Physiology 2e | OpenStax",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T037",
+      "gold_answer": "liver",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder",
+          "http_status": 200,
+          "final_url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder",
+          "content_type": "text/html",
+          "page_title": "23.6 Accessory Organs in Digestion: The Liver, Pancreas, and Gallbladder - Anatomy and Physiology 2e | OpenStax",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T038",
+      "gold_answer": "mitral valve",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
+          "http_status": 200,
+          "final_url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
+          "content_type": "text/html",
+          "page_title": "19.1 Heart Anatomy - Anatomy and Physiology 2e | OpenStax",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T039",
+      "gold_answer": "Edward Jenner",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "blocked_or_bot_gated",
+      "urls": [
+        {
+          "url": "https://www.who.int/health-topics/smallpox",
+          "http_status": 200,
+          "final_url": "https://www.who.int/health-topics/smallpox",
+          "content_type": "text/html; charset=utf-8",
+          "page_title": "Smallpox",
+          "bot_or_access_gate_detected": true,
+          "automated_status": "blocked_or_bot_gated",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T040",
+      "gold_answer": "vitamin C",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "blocked_or_bot_gated",
+      "urls": [
+        {
+          "url": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/",
+          "http_status": 403,
+          "final_url": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/",
+          "content_type": "text/html; charset=UTF-8",
+          "page_title": "Just a moment...",
+          "bot_or_access_gate_detected": true,
+          "automated_status": "blocked_or_bot_gated",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T041",
+      "gold_answer": "1987",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://ozone.unep.org/treaties/montreal-protocol",
+          "http_status": 200,
+          "final_url": "https://ozone.unep.org/treaties/montreal-protocol",
+          "content_type": "text/html; charset=UTF-8",
+          "page_title": "The Montreal Protocol on Substances that Deplete the Ozone Layer | Ozone Secretariat",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T044",
+      "gold_answer": "Golden Gate Bridge",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://www.goldengate.org/exhibits/facts-and-figures-about-the-bridge/",
+          "http_status": 200,
+          "final_url": "https://www.goldengate.org/exhibits/facts-and-figures-about-the-bridge/",
+          "content_type": "text/html; charset=utf-8",
+          "page_title": "Facts & Figures About the Bridge - Exhibits Area 1 | Golden Gate",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T046",
+      "gold_answer": "1919",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://history.state.gov/historicaldocuments/frus1919Parisv11/d272",
+          "http_status": 200,
+          "final_url": "https://history.state.gov/historicaldocuments/frus1919Parisv11/d272",
+          "content_type": "text/html;charset=utf-8",
+          "page_title": "Historical Documents - Office of the Historian",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        },
+        {
+          "url": "https://history.state.gov//historicaldocuments/frus1919Parisv13/ch28",
+          "http_status": 200,
+          "final_url": "https://history.state.gov//historicaldocuments/frus1919Parisv13/ch28",
+          "content_type": "text/html;charset=utf-8",
+          "page_title": "Historical Documents - Office of the Historian",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T048",
+      "gold_answer": "France",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://www.nps.gov/stli/learn/historyculture/places_creating_statue.htm",
+          "http_status": 200,
+          "final_url": "https://www.nps.gov/stli/learn/historyculture/places_creating_statue.htm",
+          "content_type": "text/html;charset=UTF-8",
+          "page_title": "Creating the Statue of Liberty - Statue Of Liberty National Monument (U.S. National Park Service)",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        },
+        {
+          "url": "https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm",
+          "http_status": 200,
+          "final_url": "https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm",
+          "content_type": "text/html;charset=UTF-8",
+          "page_title": "Statue of Liberty Facts - Statue Of Liberty National Monument (U.S. National Park Service)",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    },
+    {
+      "base_question_id": "T050",
+      "gold_answer": "Kelvin",
+      "verification_method": "automated_http_reachability_check_ONLY",
+      "human_fact_verified": false,
+      "overall_url_status": "all_reachable_200",
+      "urls": [
+        {
+          "url": "https://www.nist.gov/si-redefinition/kelvin-introduction",
+          "http_status": 200,
+          "final_url": "https://www.nist.gov/si-redefinition/kelvin-introduction",
+          "content_type": "text/html; charset=utf-8",
+          "page_title": "Kelvin: Introduction | NIST",
+          "bot_or_access_gate_detected": false,
+          "automated_status": "reachable_http_200",
+          "human_fact_verified": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+# Cross-platform line-ending policy for TrustRAG
+# Normalize standard source code, configs, and docs to LF everywhere.
+* text=auto eol=lf
+
+# Windows PowerShell scripts keep CRLF for maximum PS 5.1 compatibility.
+*.ps1 text eol=crlf
+
+# Binary files: never perform EOL conversion or text diffs.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.zip binary
+*.safetensors binary
+*.pt binary
+*.pth binary
+*.bin binary
+*.faiss binary
+*.pkl binary
+
+# Protected research artifacts, frozen benchmarks, and frozen policy manifests:
+# Disable automatic EOL conversion (-text) so Git never alters raw artifact bytes
+# on checkout or archive across Windows, Linux, and macOS.
+# See experiments/manifests/protected_artifacts_integrity_manifest.json for both
+# historical original SHA-256 digests and canonical LF-normalized SHA-256 digests.
+experiments/artifacts/** -text
+experiments/configs/** -text
+experiments/manifests/** -text
+data/benchmarks/** -text
+configs/frozen_policy_phase5e.yaml -text

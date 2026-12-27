@@ -7,7 +7,7 @@
 
 - **Research Report:** [PDF (13 pages, camera-ready)](docs/research/TrustRAG_Research_Report.pdf) · [Markdown](docs/research/TrustRAG_Research_Report.md) · [Executive Summary](docs/research/Executive_Summary.md)
 - **Reproducibility & Citations:** [REPRODUCIBILITY.md](docs/research/REPRODUCIBILITY.md) · [references.bib](docs/research/references.bib) (`16` verified entries) · [CITATION.cff](CITATION.cff)
-- **Release Governance:** [CHANGELOG.md](CHANGELOG.md) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) · [LICENSE_PROPOSAL.md](LICENSE_PROPOSAL.md) *(pending author approval)*
+- **Release Governance:** [CHANGELOG.md](CHANGELOG.md) · [LICENSE (MIT)](LICENSE) · [LICENSE-DATA.md (CC BY 4.0)](LICENSE-DATA.md) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) · [Integrity Manifest](experiments/manifests/protected_artifacts_integrity_manifest.json)
 - **Design & Architecture:** [RESEARCH_DESIGN.md](RESEARCH_DESIGN.md) · [docs/architecture.md](docs/architecture.md) · [ROADMAP.md](ROADMAP.md)
 
 ## What Was Evaluated
