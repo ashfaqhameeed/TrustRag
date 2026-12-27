@@ -4,8 +4,9 @@ Supports two viewing modes over the exact same verified Phase 7 artifacts:
 - Simple Mode (default): plain-English experience for non-technical readers.
 - Research Mode (advanced): full 8-page scientific evaluation interface + glossary.
 
-Launch from D:\\TrustRAG:
-    D:\\TrustRAG\\venv\\Scripts\\streamlit.exe run ui\\app.py
+Launch from repository root:
+    streamlit run ui/app.py
+    # Windows PowerShell: .\\venv\\Scripts\\streamlit.exe run ui\\app.py
 """
 
 from __future__ import annotations
@@ -159,7 +160,7 @@ def main() -> None:
         data = _cached_load_data()
     except ArtifactLoadError as exc:
         st.error(f"Could not load TrustRAG experimental artifacts: {exc}")
-        st.info("Verify you launched Streamlit from `D:\\TrustRAG` and all Phase 7 files exist in `experiments/artifacts/`.")
+        st.info("Verify you launched Streamlit from the repository root and all Phase 7 files exist in `experiments/artifacts/`.")
         return
     except Exception as exc:
         st.error(f"Unexpected error initializing dashboard ({exc.__class__.__name__}): {exc}")

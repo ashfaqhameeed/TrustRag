@@ -1,0 +1,15 @@
+# Lightweight Streamlit Community Cloud dependencies for ui/app.py (TrustRAG v1.0).
+# Preserves all 18 dashboard views (offline replay + keyword-only BM25 preview +
+# backend status detection) WITHOUT installing PyTorch, Transformers, FAISS,
+# sentence-transformers, scikit-learn, SciPy, or downloading any model weights.
+streamlit>=1.38,<2.0
+plotly>=5.22,<7.0
+pandas>=2.2,<4.0
+numpy>=1.26,<3.0
+httpx>=0.27
+# Lightweight deps imported by ui/ask_view.py -> trustrag.end_to_end / BM25 preview:
+pydantic>=2.7,<3.0
+pyyaml>=6.0.1
+python-dotenv>=1.0.1
+psutil>=5.9
+rank-bm25>=0.2.2
