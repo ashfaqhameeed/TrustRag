@@ -313,5 +313,21 @@
       "blob_sha256_head": "43fcb1bfa244bf28c6eddc4a5039febd81943301cc440dd92bbbbdf611601a84",
       "zero_substantive_diff_worktree_vs_head": true
     }
+  },
+  "additional_frozen_benchmarks": {
+    "data/benchmarks/test/paired_test_200_v1_1_hardened.jsonl": {
+      "historical_original_sha256": "4f6bfa7a9fced028a5f02a0b9ab7cc4678c39bbbae928691b1aa84e26a415fea",
+      "historical_original_eol": "crlf",
+      "canonical_lf_sha256": "7e57c1f4bd9cb56a739e1bd54ce42c916128a7e37713a38d4ddfd490c78f31cb",
+      "blob_sha256_head": "7e57c1f4bd9cb56a739e1bd54ce42c916128a7e37713a38d4ddfd490c78f31cb",
+      "zero_substantive_diff_worktree_vs_head": true
+    },
+    "data/benchmarks/test/paired_test_200_v1_2_frozen.jsonl": {
+      "historical_original_sha256": "c9d60d2d0d8f3d06bd9512567bdc8dd0d7273bebe78a64c12c33bd81390d9c47",
+      "historical_original_eol": "crlf",
+      "canonical_lf_sha256": "3ee465c9432fd1271f10fa75d948cdb5323e025ef7f6c9bc86f22fdf8a6905c4",
+      "blob_sha256_head": "3ee465c9432fd1271f10fa75d948cdb5323e025ef7f6c9bc86f22fdf8a6905c4",
+      "zero_substantive_diff_worktree_vs_head": true
+    }
   }
 }

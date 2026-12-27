@@ -11,6 +11,7 @@ from trustrag.evaluation.benchmark_validator import (
     load_benchmark_jsonl,
     validate_paired_benchmarks,
 )
+from trustrag.utils.integrity import verify_protected_artifact
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 V12_PATH = REPO_ROOT / "data/benchmarks/test/paired_test_200_v1_2_frozen.jsonl"
@@ -35,9 +36,29 @@ def _sha256(path: Path) -> str:
 
 
 def test_test_v1_2_hashes_and_parent_preservation() -> None:
-    assert _sha256(ORIG_PATH) == EXPECTED_ORIG_SHA
-    assert _sha256(V11_PATH) == EXPECTED_V11_SHA
-    assert _sha256(V12_PATH) == EXPECTED_V12_SHA
+    manifest_raw = json.loads(
+        (REPO_ROOT / "experiments/manifests/protected_artifacts_integrity_manifest.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    all_entries = {
+        **manifest_raw["artifacts"],
+        **manifest_raw.get("additional_frozen_benchmarks", {}),
+    }
+    for rel, path, expected_hist in (
+        ("data/benchmarks/test/paired_test_200.jsonl", ORIG_PATH, EXPECTED_ORIG_SHA),
+        ("data/benchmarks/test/paired_test_200_v1_1_hardened.jsonl", V11_PATH, EXPECTED_V11_SHA),
+        ("data/benchmarks/test/paired_test_200_v1_2_frozen.jsonl", V12_PATH, EXPECTED_V12_SHA),
+    ):
+        entry = all_entries[rel]
+        assert entry["historical_original_sha256"] == expected_hist
+        res = verify_protected_artifact(
+            path,
+            rel_path=rel,
+            expected_historical_sha256=expected_hist,
+            expected_canonical_lf_sha256=entry["canonical_lf_sha256"],
+        )
+        assert res.ok, f"Benchmark integrity failed for {rel}: {res}"
 
 
 def test_test_v1_2_integrity_zero_leakage_and_balance() -> None:

@@ -681,8 +681,10 @@ def verify_artifact_integrity(
     manifest_path = REPO_ROOT / "experiments/manifests/protected_artifacts_integrity_manifest.json"
     canon_map: dict[str, str] = {}
     if manifest_path.is_file():
-        mdata = json.loads(manifest_path.read_text(encoding="utf-8")).get("artifacts", {})
-        canon_map = {k: str(v["canonical_lf_sha256"]) for k, v in mdata.items()}
+        raw_m = json.loads(manifest_path.read_text(encoding="utf-8"))
+        for section in ("artifacts", "additional_frozen_benchmarks"):
+            for k, v in raw_m.get(section, {}).items():
+                canon_map[k] = str(v["canonical_lf_sha256"])
 
     rows: list[dict[str, Any]] = []
     for key, target_sha in exp.items():
@@ -706,7 +708,7 @@ def verify_artifact_integrity(
         else:
             raw_bytes = fpath.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
             actual_lf = hashlib.sha256(raw_bytes).hexdigest()
-            expected_lf = canon_map.get(rel)
+            expected_lf = canon_map.get(rel.replace("\\", "/"))
             if expected_lf and actual_lf == expected_lf:
                 status, mode = "VERIFIED", "canonical_lf_eol_only"
             else:
